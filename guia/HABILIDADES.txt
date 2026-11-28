@@ -107,6 +107,6 @@ loop | repetir uma tarefa em intervalos
 ----------------------
 GitHub (MCP) | ler e alterar este repositório, PRs
 Higgsfield (MCP) | gerar imagem, vídeo, voz e 3D por IA (gasta créditos do Higgsfield)
-Synthesia (MCP) | vídeo por agente (Syren): manda roteiro + gravação/telas e ele monta voz pt-BR, música e motion; plano grátis com marca d'água e poucos créditos; testado no Rotina em 28/11/2026 (ver projetos/rotina/PASSO-A-PASSO.md, item 10)
+Synthesia (MCP) | vídeo por agente (Syren): manda roteiro + gravação/telas e ele monta voz pt-BR, música e motion; plano grátis com marca d'água e poucos créditos; testado no Rotina em 28/11/2026: o Daniel preferiu o nosso vídeo em HTML (motion-video-director); não usar como caminho principal (ver projetos/rotina/PASSO-A-PASSO.md, item 10)
 MotionSmith (MCP) | motion design (Director: plano, animação, voz ElevenLabs, sons, render no computador do usuário). Endereço https://motionsmith.miftahul.com/api/mcp. Precisa de assinatura paga (a partir de US$ 5,96/mês); sem ela só lista os motores. Conectado em 04/11/2026, ainda sem assinatura. Skill grátis v3.0.0 achada: research_notes/MotionSmith 2026-11/notas.md
 Google AI Studio (Gemini) | voz Gemini TTS e música Lyria. A chave NÃO fica no repositório: fica no container em /root/.config/rotina/gemini.key e precisa ser passada de novo em cada container novo.

@@ -33,3 +33,7 @@
   - botões (button-animation): toque 0,96 + ondulação, troca de rótulo em sequência (o velho sai, depois o novo entra, com blur 4 px), botão 3D que afunda, destaque deslizante com mola 650/40/0,5, tremor de erro de 6 px, anel de gradiente girando dentro da borda real do botão e brilho passando;
   - **regra 1 na prática:** ícones que se juntam num total não podem passar por cima do número; o número só aparece depois que eles somem.
 - **Armadilha de canvas:** `<canvas>` com `inset: 0` não estica (é elemento substituído). A granulação da v7 cobria só um quarto do quadro; precisa de `width` e `height` explícitos.
+
+## 28/11/2026: comparação com o Synthesia Syren
+
+- O mesmo roteiro e a mesma gravação do app foram enviados ao Syren (agente de vídeo do Synthesia). O Daniel não gostou e preferiu a v8 feita aqui em HTML ("ficou bem melhor"). Para vídeos de app dele, este caminho (composição em HTML + gravação real + som sintetizado) é o principal.

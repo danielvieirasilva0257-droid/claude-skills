@@ -188,6 +188,7 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as habilid
 10. **Teste do Synthesia Syren (28/11/2026)**, pelo conector do Synthesia (plano grátis). Prévia salva em `rotina-video/v7/rotina-syren-preview.mp4` (540×960, com marca d'água); o vídeo fica no "My Videos" do Synthesia, projeto "Rotina — promo vertical (Reels/TikTok)".
    - **Enviado ao Syren:** a gravação do app feita para a v7 (montada em mp4 de 45 s a partir dos quadros do screencast, `ffmpeg -f concat` com as durações reais) e 6 telas cheias; o roteiro das 15 falas; as 4 regras do editor; as cores do app. Escolhas do Daniel: promo do Rotina, sem apresentador, gravação real do app, estilo livre.
    - **Resultado:** ~12 min de produção. 62 s (o Syren não acelerou a fala: as 15 falas pedem 56 s no ritmo dele), voz "Roberta" pt-BR, música gerada, fundo escuro com manchas vermelhas e verdes, celular com a gravação cortada em 11 pedaços e recortes grandes da interface com glow.
+   - **Veredito do Daniel:** não gostou; prefere o nosso caminho em HTML/código (v8), que ficou bem melhor. Para os próximos vídeos do Rotina, usar a composição em HTML da skill `motion-video-director`, não o Syren.
    - **Limites vistos:** a música não abaixa sob a voz; a tela do celular congela 1,5 a 4 s quando o pedaço da gravação é curto; na abertura, o celular mostra a tela de Hábitos enquanto a fala é do salário; marca d'água do plano grátis; os créditos grátis quase acabaram depois de um vídeo.
 
 ## Comandos (dentro de `rotina-video/`)
