@@ -1,6 +1,6 @@
 ---
 name: diagrama-geometria-capilar
-description: Diagrama técnico 2D de corte masculino (barbearia) para treinamento. Desenha uma base de cabeça limpa em 3 vistas (perfil, costas, frente), divisões pretas tracejadas e projeções azuis que saem do contorno e mostram a geometria do corte (redonda, quadrada, triangular, graduação, camadas). Feito por código (SVG) com conferência automática das regras; prompt para gerador de imagem só como alternativa.
+description: Diagrama técnico 2D de corte masculino (barbearia) para treinamento. Desenha uma base de cabeça real (escaneamento 3D de um homem adulto, HUTUBS) em 3 vistas (perfil, costas, frente), divisões pretas tracejadas e projeções azuis que saem do contorno e mostram a geometria do corte (redonda, quadrada, triangular, graduação, camadas). Feito por código (SVG) com conferência automática das regras; prompt para gerador de imagem só como alternativa.
 ---
 
 # Diagrama técnico de geometria capilar masculina 2D (v3)
@@ -24,12 +24,13 @@ O diagrama é um **mapa de execução**, não uma ilustração de penteado. Ele 
 ## 2. Como executar
 
 **Caminho padrão: desenho por código (SVG).**
-- `scripts/diagrama.py` desenha as três vistas e calcula cada linha azul a partir do contorno: ponto de partida, direção e onde termina.
+- `assets/base_cranio.json` é a base da cabeça: contornos das três vistas tirados de uma cabeça real escaneada em 3D (item 4).
+- `scripts/diagrama.py` desenha as três vistas sobre essa base e calcula cada linha azul a partir do contorno: ponto de partida, direção e onde termina.
 - O mesmo script **confere todas as linhas** e escreve, por vista, "N linhas azuis, 0 violações". Com qualquer violação, ele termina com erro.
 - `scripts/render.js` transforma o SVG em PNG com o Chromium que já está no container.
 
 ```bash
-python3 scripts/diagrama.py --geometria quadrada --saida diagrama.svg   # ou redonda
+python3 scripts/diagrama.py --geometria quadrada --saida diagrama.svg   # ou redonda (usa assets/base_cranio.json)
 node scripts/render.js diagrama.svg diagrama.png 2                      # 2 = nitidez dobrada
 ```
 
@@ -46,18 +47,24 @@ Confirme com o Daniel (pergunte só o que faltar):
 3. **Divisões** que a técnica usa (item 6).
 4. **Modo:** limpo, sem texto (padrão), ou treinamento, com números e legenda (só se pedir).
 
-## 4. Base da cabeça
+## 4. Base da cabeça (crânio real, não desenhado à mão)
 
-- Cabeça masculina em 2D, proporcional:
-  - altura do topo ao queixo ≈ 1,2 × a profundidade da testa à nuca;
-  - largura ≈ 2/3 da altura;
-  - olhos na metade da altura;
-  - orelha entre a sobrancelha e a base do nariz.
-- Fundo branco; contorno preto contínuo; orelhas, rosto e pescoço conforme a vista; pescoço terminando em base de manequim.
-- Sem cabelo, sem preenchimento, sem sombra, sem textura, sem 3D.
-- Espaço livre em volta da cabeça para as projeções.
-- **A base é a mesma em todo diagrama** (está no script). Nunca deformar a cabeça para caber o desenho.
-- Nas vistas de frente e de costas, a orelha fica **atrás** do contorno da cabeça: o contorno passa por cima dela.
+- **De onde vem:** o escaneamento 3D da cabeça de um homem adulto, o voluntário **pp76** do banco HUTUBS (TU Berlin, licença CC BY 4.0; crédito em `assets/CREDITO-BASE.txt`).
+  - A pessoa usava touca, então o couro cabeludo é liso: é o formato do crânio, sem cabelo.
+  - As medidas dele estão perto da média masculina do banco: cabeça com 15,3 cm de largura, 20,5 cm de profundidade e 58,8 cm de circunferência.
+- **Como a base foi feita** (`scripts/base_cranio.py`):
+  1. A cabeça é alinhada: orelhas niveladas e plano de Frankfurt (canal do ouvido até a borda de baixo do olho) na horizontal.
+  2. Ela é projetada nas três vistas **na mesma escala**: topo, olhos, orelhas e queixo ficam na mesma altura nas três.
+  3. O contorno é tirado da silhueta real e simplificado.
+  4. Frente e costas são simetrizadas (média do lado esquerdo com o direito), porque é um modelo de treinamento.
+  5. O pescoço é completado, porque o escaneamento corta logo abaixo do queixo.
+  6. A orelha do perfil é redesenhada com a altura, a largura e a rotação medidas nesse voluntário (6,1 × 3,0 cm, 17°).
+  7. A linha do queixo na frente vem do próprio escaneamento (onde o queixo fica na frente do pescoço).
+  8. Olhos, sobrancelhas, nariz e boca são traços finos nas alturas medidas.
+- **Marcos guardados na base** (usados nas regiões e divisões): topo, linha do cabelo na testa (método Loomis: metade entre a sobrancelha e o topo), sobrancelha, olhos, ponta e base do nariz, queixo, alto e baixo da orelha, linha parietal (parte mais larga do crânio), occipital e linha da nuca (2,5 cm abaixo do lóbulo).
+- **Regras que continuam:** fundo branco, contorno preto contínuo, sem cabelo, sem sombra, sem textura, sem 3D, espaço livre em volta. **A base é a mesma em todo diagrama**: nunca deformar a cabeça.
+- Nas vistas de frente e de costas, a orelha fica **atrás** do contorno da cabeça (o contorno passa por cima dela).
+- **Trocar a base** (outra cabeça ou outro voluntário): baixar as malhas do HUTUBS (os comandos estão no começo de `scripts/base_cranio.py`) e rodar `python3 scripts/base_cranio.py --malha ppNN_3DheadMesh.ply --orelha ALTURA LARGURA ROTACAO --saida assets/base_cranio.json`. Mostrar ao Daniel antes de trocar.
 
 ## 5. Função de cada vista
 
@@ -102,7 +109,7 @@ Para acrescentar uma geometria, defina no script (`plan()`) a direção de cada 
 
 ## 8. Organização e estilo
 
-- Perfil, costas e frente lado a lado, nessa ordem, na mesma escala (painéis de 600 × 660 px; arquivo de 1800 × 660 px).
+- Perfil, costas e frente lado a lado, nessa ordem, na mesma escala (painéis de 600 × 600 px; arquivo de 1800 × 600 px; cabeça com uns 300 px do topo ao queixo).
 - **Contorno:** preto `#111`, 3 px.
 - **Detalhes** (rosto, orelha por dentro): preto, 1,8 px.
 - **Divisões:** preto `#111`, 2,2 px, tracejado 7/6.

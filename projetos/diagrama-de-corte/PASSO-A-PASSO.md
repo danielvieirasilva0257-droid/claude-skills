@@ -39,6 +39,19 @@ python3 scripts/diagrama.py --geometria quadrada --saida diagrama.svg   # escrev
 node scripts/render.js diagrama.svg diagrama.png 2                      # PNG com o Chromium do container
 ```
 
+### 29/11/2026: base refeita com crânio real
+1. O Daniel pediu para pesquisar modelos de crânio e refazer. Pesquisa em `research_notes/Diagrama de corte 2026-11/modelos-de-cranio.md`.
+2. Base nova: escaneamento 3D da cabeça do voluntário **pp76** do banco **HUTUBS** (TU Berlin, CC BY 4.0, baixado do espelho no Hugging Face), alinhado no plano de Frankfurt e projetado nas três vistas na mesma escala.
+3. Novos scripts no rascunho da skill: `scripts/base_cranio.py` (faz a base), `scripts/mesh_tools.py` (lê a malha e alinha) e `scripts/diagrama.py` (agora lê `assets/base_cranio.json`). Testes: quadrada e redonda com 0 violações. Imagens de antes e depois enviadas ao Daniel.
+
+**Comandos:**
+```bash
+pip install opencv-python-headless
+curl -L -o meshes.zip https://huggingface.co/datasets/Emulated-Inc/hrtf-from-head-meshes/resolve/main/meshes.zip && unzip -q meshes.zip
+python3 scripts/base_cranio.py --malha "3D head meshes/pp76_3DheadMesh.ply" --saida assets/base_cranio.json
+python3 scripts/diagrama.py --geometria quadrada --saida diagrama.svg && node scripts/render.js diagrama.svg diagrama.png 2
+```
+
 ## Aprendizados
 - Não existe um padrão universal de símbolos: cada escola cria a sua legenda. A nossa precisa ser fixa e aparecer em todo diagrama.
 - O mínimo de vistas é frente, perfil, costas e topo.
@@ -47,6 +60,7 @@ node scripts/render.js diagrama.svg diagrama.png 2                      # PNG co
 - Gerador de imagem erra regras geométricas exatas (linha que começa no contorno, não cruza a cabeça). Desenho por código acerta sempre e dá para conferir automaticamente.
 - Uma região só pode ser projetada numa vista em que ela fica na borda do desenho. É por isso que cada vista tem uma função (perfil: topo e costas; costas e frente: laterais e topo).
 - Nas vistas de frente e de costas, desenhar a orelha antes da cabeça, para o contorno da cabeça passar por cima dela.
+- Base de cabeça boa = escaneamento 3D real: as três vistas saem da mesma cabeça e ficam coerentes entre si. Desenho à mão deixa proporções de boneco.
 
 ## Habilidades usadas e úteis (abra só a que precisar)
 

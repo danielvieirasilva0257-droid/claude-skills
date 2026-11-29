@@ -1,0 +1,8 @@
+base_cranio.json: contornos 2D derivados da malha 3D "pp76_3DheadMesh.ply" do
+HUTUBS HRTF database, Technische Universität Berlin
+(F. Brinkmann, M. Dinakaran, R. Pelzer, J. J. Wohlgemuth, F. Seipel, D. Voss, P. Grosche, S. Weinzierl, 2019),
+https://doi.org/10.14279/depositonce-8487
+Licença: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+Mudanças: cabeça alinhada (plano de Frankfurt), projetada em 3 vistas, contorno simplificado,
+vistas de frente e de costas simetrizadas, pescoço completado, orelha do perfil redesenhada com as medidas do voluntário.
+Feito com scripts/base_cranio.py.
