@@ -27,11 +27,26 @@ python3 -I -c "import re,html;t=open('pagina.htm',encoding='latin-1').read();t=r
 montage -font DejaVu-Sans -pointsize 15 -label "1. legenda" img1.gif -label "2. legenda" img2.gif -tile 3x -geometry 440x440+14+14 prancha.png
 ```
 
+### 29/11/2026: skill do ChatGPT recebida e proposta da v3
+1. O Daniel mandou a skill "Diagrama Técnico de Geometria Capilar Masculina 2D" (v2, feita no ChatGPT). Ela **chegou cortada** no item 8 (negative prompt). O texto original foi guardado em `research_notes/Diagrama de corte 2026-11/skill-chatgpt-v2-original.md`.
+2. Ideia principal da v3: desenhar **por código (SVG)** em vez de pedir a um gerador de imagem. Cada linha azul é calculada a partir do contorno: começa nele, vai para fora e termina na linha de corte. Um conferidor no script garante que nenhuma linha cruza o crânio ou a orelha.
+3. Testes feitos: geometria quadrada e redonda, três vistas, 0 violações. As imagens foram enviadas ao Daniel.
+4. Proposta enviada para aprovação. Cópia de segurança em `research_notes/Diagrama de corte 2026-11/rascunho-skill-v3/` (com `scripts/diagrama.py` e `scripts/render.js`).
+
+**Comandos:**
+```bash
+python3 scripts/diagrama.py --geometria quadrada --saida diagrama.svg   # escreve "N linhas azuis, 0 violacoes" por vista
+node scripts/render.js diagrama.svg diagrama.png 2                      # PNG com o Chromium do container
+```
+
 ## Aprendizados
 - Não existe um padrão universal de símbolos: cada escola cria a sua legenda. A nossa precisa ser fixa e aparecer em todo diagrama.
 - O mínimo de vistas é frente, perfil, costas e topo.
 - O material das escolas grandes (Pivot Point, Sassoon, Milady, Paul Mitchell) é pago ou fechado. A melhor fonte aberta é a Mimas (Creative Commons BY-NC-SA).
 - Tentar entrar em site que bloqueia acesso automático (fingindo ser navegador) é recusado pelo modo automático: não tentar.
+- Gerador de imagem erra regras geométricas exatas (linha que começa no contorno, não cruza a cabeça). Desenho por código acerta sempre e dá para conferir automaticamente.
+- Uma região só pode ser projetada numa vista em que ela fica na borda do desenho. É por isso que cada vista tem uma função (perfil: topo e costas; costas e frente: laterais e topo).
+- Nas vistas de frente e de costas, desenhar a orelha antes da cabeça, para o contorno da cabeça passar por cima dela.
 
 ## Habilidades usadas e úteis (abra só a que precisar)
 
@@ -42,7 +57,7 @@ montage -font DejaVu-Sans -pointsize 15 -label "1. legenda" img1.gif -label "2. 
 | Criar a skill do diagrama a partir da skill do ChatGPT do Daniel | skill-creator (plataforma) | `anthropic-skills:skill-creator` |
 
 ## Próximo passo
-1. Receber a skill de diagrama que o Daniel fez no ChatGPT.
-2. Juntar a skill com a pesquisa e propor a versão para o Claude (escrever no scratchpad, enviar e **esperar aprovação** antes de salvar em `skills/`).
-3. Decidir com o Daniel: masculino (barbearia), feminino ou os dois; número de vistas; estilo do desenho (traço técnico ou ilustração colorida).
-4. Fazer o primeiro diagrama de teste de um corte simples (por exemplo, o masculino curto com graduação plana) e revisar com ele.
+1. **Esperar a aprovação da skill v3.** Aprovada: mover o rascunho para `skills/design/diagrama-geometria-capilar/`, apagar o rascunho, criar o `APRENDIZADOS.md` e pôr a skill no `guia/HABILIDADES.txt`.
+2. Pedir ao Daniel o fim da skill original (o negative prompt), se ele tiver.
+3. Ele precisa definir: quais divisões a técnica usa em cada vista (as da frente foram um palpite); a receita de triangular, graduação e camadas; se o treinamento terá uma versão com números e legenda.
+4. Fazer o diagrama de um corte real dele e revisar.
