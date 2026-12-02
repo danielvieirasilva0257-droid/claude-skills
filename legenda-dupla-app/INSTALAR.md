@@ -1,0 +1,43 @@
+# Legenda Dupla 0.1.0 (protótipo): como instalar e testar
+
+## Instalar (uns 3 minutos)
+
+1. **Baixe o APK no celular:** `legenda-dupla-0.1.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
+3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
+4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
+5. Abra o app **Legenda Dupla** (ícone escuro com duas barras, uma branca e uma amarela).
+
+Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não precisa desinstalar, porque todas as versões usam a mesma assinatura.
+
+## Usar
+
+- O app abre o YouTube normal, dentro dele. Navegue, pesquise e escolha um vídeo **em inglês**.
+- Embaixo do vídeo aparece o painel escuro com a **legenda dupla**: inglês em branco e português em amarelo. A linha que está tocando fica destacada e a palavra falada fica marcada em amarelo.
+- **Toque em qualquer palavra em inglês:** o vídeo volta para o momento em que ela é falada e continua tocando. Ele não pausa no fim da frase.
+- Durante a propaganda o toque não funciona de propósito. Espere o anúncio acabar.
+- **Arraste a barra do painel** (onde fica o texto de status) para cima ou para baixo para mudar o tamanho do vídeo e da legenda. Um toque rápido nela recolhe ou abre o painel, o que ajuda a ver comentários e vídeos relacionados.
+- **A− / A+** mudam o tamanho da letra.
+- **Do app do YouTube:** em um vídeo, toque em **Compartilhar → "Ver com legenda dupla"**. O vídeo abre direto aqui.
+- A tela cheia é a do próprio YouTube. Nela a legenda dupla não aparece, porque não podemos cobrir o player.
+
+## Os 3 testes de risco (o mais importante desta versão)
+
+Faça nesta ordem e, no fim, toque em **ⓘ → Copiar** e cole o texto na conversa com o Claude.
+
+1. **Login:** toque no ícone de conta do YouTube (canto de cima) e entre na sua conta do Google.
+   - Se aparecer *"Este navegador ou app pode não ser seguro"*, o Google recusou o login dentro do app. Anote isso. O app continua funcionando sem login, só sem a sua conta.
+2. **Legenda:** abra um vídeo em inglês com legenda, como uma palestra TED ou um vídeo de canal americano grande.
+   - Espere uns segundos. O status deve mostrar "Inglês + português".
+   - Se aparecer o pedido para tocar no **CC**, toque no botão CC do vídeo uma vez. Depois pode desligar.
+3. **Tempo por palavra:** toque numa palavra no meio de uma frase e veja se o vídeo volta exatamente nela.
+   - O ⓘ mostra o resultado: "Tempo exato por palavra" (o melhor), "Legenda humana alinhada" (ótimo) ou "Só tempo por frase" (aproximado).
+
+Teste uns 3 vídeos diferentes: um com legenda só automática, um com legenda feita por pessoas e um vídeo longo.
+
+## O que esta versão ainda não faz
+
+- Sem legenda dupla em tela cheia deitada.
+- Sem salvar palavras, flashcards ou exportar para o Anki.
+- Vídeos sem nenhuma legenda em inglês não funcionam. O plano C para eles é transcrever com o Whisper.
+- Se o YouTube não mandar o português, o app traduz no próprio celular com o tradutor gratuito do Google (ML Kit). Na primeira vez ele baixa uns 30 MB.

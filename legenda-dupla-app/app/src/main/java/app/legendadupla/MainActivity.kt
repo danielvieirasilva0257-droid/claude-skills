@@ -1,0 +1,502 @@
+package app.legendadupla
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.LinearSmoothScroller
+import androidx.recyclerview.widget.RecyclerView
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class MainActivity : Activity() {
+
+    private lateinit var root: FrameLayout
+    private lateinit var main: LinearLayout
+    private lateinit var web: WebView
+    private lateinit var panel: LinearLayout
+    private lateinit var header: View
+    private lateinit var status: TextView
+    private lateinit var list: RecyclerView
+    private lateinit var full: FrameLayout
+    private lateinit var adapter: SubtitleAdapter
+    private val translator by lazy { OfflineTranslator() }
+    private val ui = Handler(Looper.getMainLooper())
+    private val prefs by lazy { getSharedPreferences("ld", MODE_PRIVATE) }
+
+    private val logLines = ArrayDeque<String>()
+    private var bridgeJs = ""
+
+    // page / caption state
+    private var watchVid: String? = null
+    private var expanded = true
+    private var lines: List<Line> = emptyList()
+    private var captionState = "Nenhum vídeo aberto ainda."
+    private var timingState = "—"
+    private var tracksState = "—"
+    private var ptState = "—"
+
+    // playback clock (interpolated between the page's timeupdate events)
+    private var lastT = 0.0
+    private var lastAt = 0L
+    private var playing = false
+    private var rate = 1.0
+    private var inAd = false
+    private var userScrollAt = 0L
+
+    // layout split
+    private var naturalWebPx = 0
+    private var userWebPx = 0
+
+    private var customView: View? = null
+    private var customCallback: WebChromeClient.CustomViewCallback? = null
+
+    @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        root = findViewById(R.id.root)
+        main = findViewById(R.id.main)
+        web = findViewById(R.id.web)
+        panel = findViewById(R.id.panel)
+        header = findViewById(R.id.header)
+        status = findViewById(R.id.status)
+        list = findViewById(R.id.list)
+        full = findViewById(R.id.full)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            if (customView == null) v.setPadding(b.left, b.top, b.right, b.bottom) else v.setPadding(0, 0, 0, 0)
+            insets
+        }
+
+        adapter = SubtitleAdapter { w -> seekTo(w) }
+        adapter.textScale = prefs.getFloat("scale", 1f)
+        list.layoutManager = LinearLayoutManager(this)
+        list.adapter = adapter
+        list.itemAnimator = null
+        list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(rv: RecyclerView, s: Int) {
+                if (s == RecyclerView.SCROLL_STATE_DRAGGING) userScrollAt = SystemClock.uptimeMillis()
+            }
+        })
+
+        findViewById<View>(R.id.btn_smaller).setOnClickListener { scaleText(-0.1f) }
+        findViewById<View>(R.id.btn_bigger).setOnClickListener { scaleText(0.1f) }
+        findViewById<View>(R.id.btn_diag).setOnClickListener { showDiagnostics() }
+        findViewById<View>(R.id.btn_toggle).setOnClickListener { expanded = !expanded; applyLayout() }
+        userWebPx = prefs.getInt("webPx", 0)
+        setupDrag()
+
+        bridgeJs = assets.open("bridge.js").bufferedReader().use { it.readText() }
+        setupWebView()
+
+        val shared = youtubeUrlFrom(intent)
+        web.loadUrl(shared ?: "https://m.youtube.com/")
+        applyLayout()
+        ui.post(clock)
+    }
+
+    // ---------------- WebView ----------------
+
+    @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
+    private fun setupWebView() {
+        val s = web.settings
+        s.javaScriptEnabled = true
+        s.domStorageEnabled = true
+        s.loadWithOverviewMode = true
+        s.useWideViewPort = true
+        CookieManager.getInstance().setAcceptCookie(true)
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
+
+        web.addJavascriptInterface(Bridge(), "LDAndroid")
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(web, bridgeJs, setOf("https://m.youtube.com", "https://www.youtube.com"))
+            log("Injeção no início da página: sim")
+        } else log("Injeção no início da página: não suportada (uso o modo tardio)")
+
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
+                val u = req.url
+                val scheme = u.scheme ?: return true
+                if (scheme != "http" && scheme != "https") return true // intent://, vnd.youtube: … stay here
+                val host = u.host ?: return false
+                if (isInternalHost(host)) return false
+                return try { startActivity(Intent(Intent.ACTION_VIEW, u)); true } catch (e: Exception) { false }
+            }
+
+            override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+                if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) && isYoutube(url)) view.evaluateJavascript(bridgeJs, null)
+            }
+
+            override fun onPageFinished(view: WebView, url: String?) {
+                if (isYoutube(url)) view.evaluateJavascript(bridgeJs, null) // no-op if already there
+                CookieManager.getInstance().flush()
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowCustomView(view: View, callback: CustomViewCallback) = enterFullscreen(view, callback)
+            override fun onHideCustomView() = exitFullscreen()
+        }
+    }
+
+    private fun isYoutube(url: String?): Boolean {
+        val h = try { Uri.parse(url ?: return false).host ?: return false } catch (e: Exception) { return false }
+        return h == "m.youtube.com" || h == "www.youtube.com" || h == "youtube.com"
+    }
+
+    private fun isInternalHost(h: String): Boolean =
+        h.endsWith("youtube.com") || h == "youtu.be" || h.endsWith("google.com") || h.endsWith("google.com.br") ||
+            h.endsWith("gstatic.com") || h.endsWith("googleusercontent.com") || h.endsWith("ytimg.com")
+
+    inner class Bridge {
+        @JavascriptInterface
+        fun post(type: String, json: String) {
+            runOnUiThread {
+                if (!isYoutube(web.url)) return@runOnUiThread
+                try { handle(type, JSONObject(json)) } catch (e: Exception) { log("erro ao ler '$type': ${e.message}") }
+            }
+        }
+    }
+
+    private fun handle(type: String, d: JSONObject) {
+        when (type) {
+            "log" -> log(d.optString("m"))
+            "toast" -> Toast.makeText(this, d.optString("m"), Toast.LENGTH_SHORT).show()
+            "page" -> {
+                val vid = if (d.optBoolean("watch")) d.optString("vid") else null
+                if (vid != watchVid) {
+                    watchVid = vid
+                    lines = emptyList(); adapter.lines = lines
+                    translator.cancel()
+                    naturalWebPx = 0
+                    captionState = if (vid == null) "Fora de um vídeo." else "Procurando legendas…"
+                    timingState = "—"; tracksState = "—"; ptState = "—"
+                    if (vid != null) log("Vídeo aberto: $vid")
+                    setStatus(captionState)
+                    applyLayout()
+                }
+            }
+            "status" -> if (d.optString("vid") == watchVid) setStatus(d.optString("m"))
+            "tracks" -> if (d.optString("vid") == watchVid) {
+                val arr = d.optJSONArray("tracks")
+                val parts = ArrayList<String>()
+                if (arr != null) for (i in 0 until arr.length()) {
+                    val t = arr.getJSONObject(i)
+                    parts.add("${t.optString("lang")}(${t.optString("kind")})")
+                }
+                tracksState = if (parts.isEmpty()) "nenhuma" else parts.joinToString(", ")
+                log("Faixas de legenda: $tracksState")
+            }
+            "fail" -> if (d.optString("vid") == watchVid) {
+                captionState = "✗ " + d.optString("m"); log(captionState); setStatus(d.optString("m"))
+            }
+            "captions" -> if (d.optString("vid") == watchVid) onCaptions(d)
+            "time" -> {
+                lastT = d.optDouble("t", 0.0)
+                lastAt = SystemClock.uptimeMillis()
+                playing = !d.optBoolean("p", true)
+                rate = d.optDouble("r", 1.0)
+                inAd = d.optBoolean("ad", false)
+            }
+            "rect" -> {
+                val density = resources.displayMetrics.density
+                val px = (d.optInt("bottom") * density).toInt() + (2 * density).toInt()
+                if (px != naturalWebPx) { naturalWebPx = px; applyLayout() }
+            }
+        }
+    }
+
+    private fun onCaptions(d: JSONObject) {
+        val vid = d.optString("vid")
+        val asr = d.optString("asr").takeIf { d.has("asr") && !d.isNull("asr") }
+        val man = d.optString("manual").takeIf { d.has("manual") && !d.isNull("manual") }
+        val pt = d.optString("pt").takeIf { d.has("pt") && !d.isNull("pt") }
+        val ptSource = if (d.isNull("ptSource")) null else d.optString("ptSource")
+        val method = d.optString("method")
+        Thread {
+            val res = try { Captions.build(asr, man, pt) } catch (e: Exception) { null }
+            runOnUiThread {
+                if (vid != watchVid) return@runOnUiThread
+                if (res == null || res.lines.isEmpty()) {
+                    captionState = "✗ Legenda veio vazia ou em formato desconhecido."
+                    setStatus("Não consegui ler a legenda deste vídeo."); log(captionState); return@runOnUiThread
+                }
+                lines = res.lines
+                adapter.lines = lines
+                captionState = "✓ Capturada (método: $method; inglês auto: ${if (asr != null) "sim" else "não"}, inglês manual: ${if (man != null) "sim" else "não"})"
+                timingState = when (res.timingKind) {
+                    "palavra" -> "✓ Tempo exato por palavra (${res.timedWords} de ${res.totalWords} palavras)"
+                    "alinhada" -> "✓ Legenda humana alinhada ao tempo exato (${res.timedWords} de ${res.totalWords} palavras exatas, resto estimado)"
+                    else -> "~ Só tempo por frase: o toque volta para um tempo estimado da palavra"
+                }
+                log("Legenda: ${res.lines.size} linhas. $timingState")
+                val missingPt = lines.count { it.pt == null }
+                if (ptSource != null && missingPt < lines.size / 3) {
+                    ptState = if (ptSource == "youtube-humana") "YouTube (tradução humana)" else "YouTube (tradução automática)"
+                    setStatus(headline())
+                } else {
+                    ptState = "tradutor do celular (ML Kit)"
+                    setStatus(headline())
+                    val from = maxOf(0, Captions.lineAt(lines, (lastT * 1000).toLong()))
+                    translator.translateAll(lines, from,
+                        onStatus = { m -> log(m); if (vid == watchVid) setStatus(headline() + " · " + m) },
+                        onLine = { i -> if (vid == watchVid) adapter.translationChanged(i) })
+                }
+            }
+        }.start()
+    }
+
+    private fun headline(): String {
+        val t = when {
+            timingState.startsWith("✓ Tempo exato") -> "toque numa palavra para voltar a ela"
+            timingState.startsWith("✓") -> "toque numa palavra (tempo exato)"
+            else -> "toque numa palavra (tempo aproximado)"
+        }
+        return "Inglês + português · $t"
+    }
+
+    private fun seekTo(w: Word) {
+        if (inAd) { Toast.makeText(this, "Espere o anúncio terminar.", Toast.LENGTH_SHORT).show(); return }
+        val sec = maxOf(0L, w.startMs - 80) / 1000.0
+        web.evaluateJavascript("window.__ld && window.__ld.seek($sec)", null)
+        lastT = sec; lastAt = SystemClock.uptimeMillis(); playing = true
+        userScrollAt = 0
+    }
+
+    // ---------------- highlight clock ----------------
+
+    private val clock = object : Runnable {
+        override fun run() {
+            if (lines.isNotEmpty() && expanded && watchVid != null) {
+                val now = SystemClock.uptimeMillis()
+                val t = lastT + if (playing && !inAd) (now - lastAt) / 1000.0 * rate else 0.0
+                val ms = (t * 1000).toLong()
+                val li = Captions.lineAt(lines, ms)
+                val wi = if (li >= 0) Captions.wordAt(lines[li], ms) else -1
+                if (adapter.setPosition(li, wi) && li >= 0 && now - userScrollAt > 4000) scrollToLine(li)
+            }
+            ui.postDelayed(this, 80)
+        }
+    }
+
+    private fun scrollToLine(i: Int) {
+        val lm = list.layoutManager as LinearLayoutManager
+        val scroller = object : LinearSmoothScroller(this) {
+            override fun calculateDtToFit(viewStart: Int, viewEnd: Int, boxStart: Int, boxEnd: Int, pref: Int): Int =
+                (boxStart + (boxEnd - boxStart) / 5) - viewStart
+        }
+        scroller.targetPosition = i
+        lm.startSmoothScroll(scroller)
+    }
+
+    // ---------------- layout ----------------
+
+    private fun applyLayout() {
+        val lp = web.layoutParams as LinearLayout.LayoutParams
+        if (watchVid == null) {
+            panel.visibility = View.GONE
+            lp.height = 0; lp.weight = 1f
+        } else {
+            panel.visibility = View.VISIBLE
+            list.visibility = if (expanded) View.VISIBLE else View.GONE
+            findViewById<TextView>(R.id.btn_toggle).text = if (expanded) "▾" else "▴"
+            val plp = panel.layoutParams as LinearLayout.LayoutParams
+            if (expanded) {
+                val density = resources.displayMetrics.density
+                val fallback = (56 * density + resources.displayMetrics.widthPixels * 9f / 16f).toInt()
+                val target = if (userWebPx > 0) userWebPx else if (naturalWebPx > 0) naturalWebPx else fallback
+                lp.height = target.coerceIn((140 * density).toInt(), maxOf((140 * density).toInt(), main.height - (140 * density).toInt()))
+                lp.weight = 0f
+                plp.height = 0; plp.weight = 1f
+            } else {
+                lp.height = 0; lp.weight = 1f
+                plp.height = ViewGroup.LayoutParams.WRAP_CONTENT; plp.weight = 0f
+            }
+            panel.layoutParams = plp
+        }
+        web.layoutParams = lp
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupDrag() {
+        var startY = 0f
+        var startH = 0
+        var dragging = false
+        header.setOnTouchListener { _, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> { startY = e.rawY; startH = web.height; dragging = false; true }
+                MotionEvent.ACTION_MOVE -> {
+                    val dy = e.rawY - startY
+                    if (!dragging && kotlin.math.abs(dy) > 12 * resources.displayMetrics.density && expanded) dragging = true
+                    if (dragging) { userWebPx = (startH + dy).toInt(); applyLayout() }
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    if (dragging) prefs.edit().putInt("webPx", userWebPx).apply()
+                    else if (e.eventTime - e.downTime < 300) { expanded = !expanded; applyLayout() }
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun scaleText(delta: Float) {
+        val s = (adapter.textScale + delta).coerceIn(0.8f, 1.6f)
+        adapter.textScale = s
+        prefs.edit().putFloat("scale", s).apply()
+    }
+
+    private fun setStatus(m: String) { status.text = m }
+
+    // ---------------- fullscreen (YouTube's own fullscreen button) ----------------
+
+    private fun enterFullscreen(view: View, cb: WebChromeClient.CustomViewCallback) {
+        if (customView != null) { cb.onCustomViewHidden(); return }
+        customView = view; customCallback = cb
+        full.addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        full.visibility = View.VISIBLE
+        main.visibility = View.GONE
+        root.setPadding(0, 0, 0, 0)
+        WindowInsetsControllerCompat(window, root).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+    }
+
+    private fun exitFullscreen() {
+        val v = customView ?: return
+        full.removeView(v)
+        full.visibility = View.GONE
+        main.visibility = View.VISIBLE
+        customView = null
+        customCallback?.onCustomViewHidden(); customCallback = null
+        WindowInsetsControllerCompat(window, root).show(WindowInsetsCompat.Type.systemBars())
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        ViewCompat.requestApplyInsets(root)
+    }
+
+    // ---------------- diagnostics (the 3 risk tests) ----------------
+
+    private fun loggedIn(): Boolean {
+        val c = CookieManager.getInstance().getCookie("https://www.youtube.com") ?: ""
+        return c.contains("SAPISID=") || c.contains("__Secure-3PAPISID=") || c.contains("LOGIN_INFO=")
+    }
+
+    private fun diagnosticsText(): String = buildString {
+        appendLine("TESTES DE RISCO")
+        appendLine("1) Login na conta do Google: " + if (loggedIn()) "✓ conectado" else "✗ não conectado (toque no ícone de conta do YouTube e entre)")
+        appendLine("2) Legenda do vídeo: $captionState")
+        appendLine("3) Tempo por palavra: $timingState")
+        appendLine()
+        appendLine("Vídeo: ${watchVid ?: "—"}")
+        appendLine("Faixas: $tracksState")
+        appendLine("Tradução: $ptState")
+        appendLine("App ${BuildConfigInfo.version(this@MainActivity)} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}")
+        appendLine("WebView: ${WebViewCompat.getCurrentWebViewPackage(this@MainActivity)?.versionName ?: "?"}")
+        appendLine()
+        appendLine("REGISTRO")
+        logLines.forEach { appendLine(it) }
+    }
+
+    private fun showDiagnostics() {
+        val text = diagnosticsText()
+        val pad = (16 * resources.displayMetrics.density).toInt()
+        val tv = TextView(this).apply { setText(text); setTextIsSelectable(true); setPadding(pad, pad, pad, pad); textSize = 13f }
+        AlertDialog.Builder(this)
+            .setTitle("Diagnóstico")
+            .setView(ScrollView(this).apply { addView(tv) })
+            .setPositiveButton("Copiar") { _, _ ->
+                (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("diagnostico", text))
+                Toast.makeText(this, "Copiado. Cole na conversa com o Claude.", Toast.LENGTH_LONG).show()
+            }
+            .setNeutralButton("Tentar de novo") { _, _ -> web.evaluateJavascript("window.__ld && window.__ld.retry()", null) }
+            .setNegativeButton("Fechar", null)
+            .show()
+    }
+
+    private fun log(m: String) {
+        val line = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date()) + "  " + m
+        logLines.addLast(line)
+        while (logLines.size > 200) logLines.removeFirst()
+        Log.d("LegendaDupla", m)
+    }
+
+    // ---------------- intents, back, lifecycle ----------------
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        youtubeUrlFrom(intent)?.let { web.loadUrl(it) }
+    }
+
+    private fun youtubeUrlFrom(i: Intent?): String? {
+        if (i == null) return null
+        val text = when (i.action) {
+            Intent.ACTION_SEND -> i.getStringExtra(Intent.EXTRA_TEXT)
+            Intent.ACTION_VIEW -> i.dataString
+            else -> null
+        } ?: return null
+        val m = Regex("(?:youtu\\.be/|[?&]v=|/shorts/|/live/)([A-Za-z0-9_-]{11})").find(text) ?: return null
+        return "https://m.youtube.com/watch?v=" + m.groupValues[1]
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        when {
+            customView != null -> exitFullscreen()
+            web.canGoBack() -> web.goBack()
+            else -> @Suppress("DEPRECATION") super.onBackPressed()
+        }
+    }
+
+    override fun onPause() { super.onPause(); CookieManager.getInstance().flush() }
+
+    override fun onDestroy() {
+        ui.removeCallbacksAndMessages(null)
+        translator.close()
+        web.destroy()
+        super.onDestroy()
+    }
+}
+
+object BuildConfigInfo {
+    fun version(a: Activity): String = try {
+        a.packageManager.getPackageInfo(a.packageName, 0).versionName ?: "?"
+    } catch (e: Exception) { "?" }
+}

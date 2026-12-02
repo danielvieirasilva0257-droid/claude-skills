@@ -1,0 +1,81 @@
+# Legenda Dupla (app Android de legenda dupla para o YouTube): passo a passo
+
+**Objetivo:** app Android pessoal (talvez vendido depois) para estudar inglês. Ele abre o YouTube dentro do app, mostra a legenda em inglês com a tradução em português embaixo do vídeo, e cada palavra em inglês pode ser tocada para voltar ao segundo exato em que é falada.
+
+**Materiais:**
+- Pasta no Drive: https://drive.google.com/drive/folders/1oTroPnXedV2VOyPPPAUsyAvNsHBT0hS4
+- Briefing (Google Doc): https://docs.google.com/document/d/1Ncv6Aq6CJcSnZmaS40bADPjZTIr8Qzp3oeuSnwWLSss/edit
+- Pesquisa completa com fontes (doc no Claude): https://claude.ai/artifact/G2vNxW7CHmz7SZ7CifSVcR
+
+**Onde está o código:** branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/` (fora da `main`). APK pronto em `legenda-dupla-app/apk/`; guia de instalação em `legenda-dupla-app/INSTALAR.md`.
+
+**Habilidades usadas:** nenhuma skill do repositório cobre apps Android. Foi tudo feito do zero, em Kotlin.
+
+## 02/12/2026: protótipo 0.1.0 (caminho A)
+
+### O que foi feito
+- **Arquitetura (caminho A):**
+  - WebView com `m.youtube.com` em cima e o **nosso painel nativo embaixo** (RecyclerView), sem cobrir o player.
+  - Sem bloqueio de anúncios. O toque numa palavra é ignorado durante o anúncio.
+  - Nenhum código do NouTube ou LiTube foi copiado (são GPL/AGPL).
+- **`app/src/main/assets/bridge.js`:** script injetado no início da página (`addDocumentStartJavaScript`). Ele:
+  - lê os dados do player (`movie_player.getPlayerResponse()`, `ytInitialPlayerResponse` ou a resposta de `/youtubei/v1/player`);
+  - acha as faixas de legenda e baixa em **json3** a faixa automática (tempo por palavra), a manual (texto com pontuação) e o português (`tlang=pt`, ou faixa humana em pt quando existe);
+  - se o download direto voltar vazio (o YouTube exige o token **pot**), liga o CC pelo próprio player uma vez, captura o pedido do player (que leva o token), reaproveita os parâmetros e desliga o CC de novo;
+  - se mesmo assim falhar, pede ao usuário para tocar no CC uma vez;
+  - manda o tempo do vídeo para o app e faz o `seek` no `<video>` quando o usuário toca numa palavra.
+- **`Captions.kt`:** lê o json3 e:
+  - na legenda automática, usa `tStartMs + tOffsetMs` de cada palavra;
+  - na manual, **alinha as palavras à faixa automática** (casa palavra por palavra, em ordem, com janela de tempo) e interpola o que sobra;
+  - põe cada evento em português na linha em inglês com maior sobreposição de tempo.
+  - Tem 4 testes de unidade.
+- **`MainActivity.kt`:**
+  - divide a tela (altura do vídeo informada pela página, com barra arrastável);
+  - o relógio interpola o tempo entre os eventos `timeupdate` (80 ms) para destacar a palavra falada;
+  - rola sozinho, mas para por 4 s quando o usuário rola a lista;
+  - tela cheia do próprio YouTube;
+  - "Compartilhar → Ver com legenda dupla" a partir do app do YouTube;
+  - tela **ⓘ Diagnóstico** com os 3 testes de risco e o registro, e um botão "Copiar" para o Daniel colar na conversa.
+- **`OfflineTranslator.kt`:** se o YouTube não mandar português, traduz no celular com o ML Kit (grátis, sem limite, baixa uns 30 MB uma vez).
+
+### Testes feitos aqui (no container)
+- **Testes de unidade do json3:** 4 de 4 passaram.
+- **`bridge.js` num YouTube simulado** (servidor local + Playwright), com `legenda-dupla-app/tools/bridge-mock-test.js`:
+  - cenário "download direto" passou;
+  - cenário "exige token pot" passou: capturou o pedido do player e baixou com o token;
+  - o seek foi para o segundo certo;
+  - o seek foi bloqueado durante o anúncio.
+- **O que NÃO deu para testar aqui:** o YouTube real. O IP do container recebe "Sign in to confirm you're not a bot" e a página não traz as legendas. Os 3 testes de risco reais (login, legenda, tempo por palavra) precisam ser feitos no celular do Daniel, pela tela ⓘ.
+
+### Comandos
+```bash
+# SDK (precisa do host dl.google.com: usar o ambiente de nuvem "claude-skills", que já libera)
+mkdir -p /opt/android-sdk/cmdline-tools && cd /opt/android-sdk
+curl -sSfL -o clt.zip https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip
+unzip -q clt.zip -d cmdline-tools && mv cmdline-tools/cmdline-tools cmdline-tools/latest
+yes | cmdline-tools/latest/bin/sdkmanager --licenses
+cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+# build (dentro de legenda-dupla-app/)
+echo "sdk.dir=/opt/android-sdk" > local.properties
+./gradlew --no-daemon testReleaseUnitTest assembleRelease
+# APK: app/build/outputs/apk/release/app-release.apk -> copiar para apk/legenda-dupla-<versão>.apk
+```
+- **Versões:** AGP 8.13.2, Gradle 8.14.3, Kotlin 2.2.21, compile/target SDK 35, minSdk 26 (Android 8).
+- **Assinatura:** chave fixa `app/debug-fixo.keystore` (senha `android`), guardada no repositório para que toda versão nova instale por cima da antiga. Antes de vender, trocar por uma chave de verdade guardada fora do repositório.
+
+### Aprendizados
+- O ML Kit Translate traz uma biblioteca nativa de ~16 MB por tipo de processador. Sem filtro, o APK ficou com **67 MB**. Com `abiFilters` (só ARM), `useLegacyPackaging` e R8, ficou com **13,8 MB**.
+- O YouTube bloqueia IP de servidor ("not a bot"), então os testes com o YouTube real só dão certo no celular.
+- O ambiente de nuvem "Default" não libera `dl.google.com`; o "claude-skills" libera, mas não libera o YouTube. Faça os testes de YouTube antes de trocar de ambiente.
+- Com o R8 ligado, é preciso manter os métodos `@JavascriptInterface` (veja `app/proguard-rules.pro`).
+
+### Próximo passo
+1. O Daniel instala, faz os 3 testes de risco e cola o texto do ⓘ na conversa.
+2. Conforme o resultado:
+   - se o login for recusado, decidir entre usar sem login ou o caminho B (player oficial);
+   - se a captura da legenda falhar, ajustar o `bridge.js` com o registro.
+3. Depois:
+   - legenda em tela cheia deitada (painel ao lado do vídeo, sem cobrir o player);
+   - salvar palavras e frases, e exportar para o Anki;
+   - repetir frase;
+   - Whisper para vídeos sem legenda.

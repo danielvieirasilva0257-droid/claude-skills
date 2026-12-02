@@ -1,0 +1,13 @@
+<resources>
+    <color name="bg">#0E0F12</color>
+    <color name="panel">#15171C</color>
+    <color name="row_active">#1C1F26</color>
+    <color name="line">#262A33</color>
+    <color name="text_strong">#F4F4F2</color>
+    <color name="text_dim">#9A9EA8</color>
+    <color name="pt_strong">#E8C27A</color>
+    <color name="pt_dim">#7D7563</color>
+    <color name="accent">#FFC857</color>
+    <color name="on_accent">#15171C</color>
+    <color name="icon_bg">#15171C</color>
+</resources>
