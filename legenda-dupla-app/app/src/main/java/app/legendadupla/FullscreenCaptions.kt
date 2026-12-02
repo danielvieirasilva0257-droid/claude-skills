@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -13,16 +14,19 @@ import android.widget.TextView
 
 /**
  * Dual subtitles at the bottom of YouTube's own fullscreen (landscape).
- * Tapping the screen shows YouTube's controls and our small "A" button for 3 s;
- * "A" opens the subtitle controls (up/down, size, word highlight, order, show/hide).
+ * Tapping the screen shows YouTube's controls and our small "A" button (top-LEFT, away from
+ * YouTube's buttons) for 3 s; "A" opens the subtitle controls.
+ * While YouTube's seek bar is visible the subtitles move up; when it hides they go back down.
  */
 class FullscreenCaptions(
     private val full: TouchWatchFrame,
     private val prefs: SharedPreferences,
+    private val style: () -> SubStyle,
     private val onWord: (Word) -> Unit,
     private val onFollowChanged: (Boolean) -> Unit,
     private val getSync: () -> Int,
     private val setSync: (Int) -> Unit,
+    private val openStyle: () -> Unit,
 ) {
     private val ctx = full.context
     private val density = ctx.resources.displayMetrics.density
@@ -34,6 +38,7 @@ class FullscreenCaptions(
     private val followBtn: TextView = full.findViewById(R.id.fs_follow)
     private val orderBtn: TextView = full.findViewById(R.id.fs_order)
     private val showBtn: TextView = full.findViewById(R.id.fs_show)
+    private val bgBtn: TextView = full.findViewById(R.id.fs_bg)
     private val syncLabel: TextView = full.findViewById(R.id.fs_sync_label)
     private val ui = Handler(Looper.getMainLooper())
 
@@ -52,25 +57,34 @@ class FullscreenCaptions(
     private var version = 0
     private var drawn = ""
     private var ranges: List<IntRange> = emptyList()
-    private var ytControlsUntil = 0L
+
+    // YouTube controls: the page tells us (JS "ctl") when it can; otherwise we mirror YouTube's
+    // own rule: a tap shows them for ~3 s, a tap while shown hides them.
+    private var ytShownByPage: Boolean? = null
+    private var pageSignalTrusted = false // only after the page reported "shown" once (proves the signal works)
+    private var ytShownUntil = 0L
+    private var raised = false
 
     private val enView get() = if (ptOnTop) bottom else top
     private val ptView get() = if (ptOnTop) top else bottom
 
-    private val hideA = Runnable { if (controls.visibility != View.VISIBLE) btnA.visibility = View.GONE; place() }
+    private val hideA = Runnable { if (controls.visibility != View.VISIBLE) btnA.visibility = View.GONE }
+    private val settle = Runnable { place() }
 
     init {
         full.onAnyTouch = { e -> if (active) onScreenTouch(e) }
         btnA.setOnClickListener { controls.visibility = if (controls.visibility == View.VISIBLE) View.GONE else View.VISIBLE; keepA() }
         full.findViewById<View>(R.id.fs_up).setOnClickListener { offsetDp = (offsetDp + 12).coerceAtMost(220); save(); place(); keepA() }
         full.findViewById<View>(R.id.fs_down).setOnClickListener { offsetDp = (offsetDp - 12).coerceAtLeast(0); save(); place(); keepA() }
-        full.findViewById<View>(R.id.fs_smaller).setOnClickListener { scale = (scale - 0.1f).coerceAtLeast(0.7f); save(); redraw(); keepA() }
-        full.findViewById<View>(R.id.fs_bigger).setOnClickListener { scale = (scale + 0.1f).coerceAtMost(1.8f); save(); redraw(); keepA() }
-        followBtn.setOnClickListener { follow = !follow; save(); onFollowChanged(follow); redraw(); keepA() }
-        orderBtn.setOnClickListener { ptOnTop = !ptOnTop; save(); redraw(); keepA() }
-        showBtn.setOnClickListener { show = !show; save(); redraw(); keepA() }
+        full.findViewById<View>(R.id.fs_smaller).setOnClickListener { scale = (scale - 0.1f).coerceAtLeast(0.7f); save(); refresh(); keepA() }
+        full.findViewById<View>(R.id.fs_bigger).setOnClickListener { scale = (scale + 0.1f).coerceAtMost(1.8f); save(); refresh(); keepA() }
         full.findViewById<View>(R.id.fs_sync_minus).setOnClickListener { setSync(getSync() - 100); labels(); keepA() }
         full.findViewById<View>(R.id.fs_sync_plus).setOnClickListener { setSync(getSync() + 100); labels(); keepA() }
+        followBtn.setOnClickListener { follow = !follow; save(); onFollowChanged(follow); refresh(); keepA() }
+        orderBtn.setOnClickListener { ptOnTop = !ptOnTop; save(); refresh(); keepA() }
+        showBtn.setOnClickListener { show = !show; save(); refresh(); keepA() }
+        bgBtn.setOnClickListener { val st = style(); st.fsBg = !st.fsBg; st.save(prefs); refresh(); keepA() }
+        full.findViewById<View>(R.id.fs_style).setOnClickListener { openStyle() }
         full.findViewById<View>(R.id.fs_close).setOnClickListener { controls.visibility = View.GONE; keepA() }
         setupWordTaps()
         labels()
@@ -88,7 +102,6 @@ class FullscreenCaptions(
                     val l = line
                     val still = kotlin.math.abs(e.rawX - dx) < slop && kotlin.math.abs(e.rawY - dy) < slop
                     if (l != null && still) {
-                        // the English line and half of the gap around it are tappable
                         val loc = IntArray(2)
                         enView.getLocationOnScreen(loc)
                         val pad = enView.height * 0.35f
@@ -105,14 +118,29 @@ class FullscreenCaptions(
     }
 
     private fun onScreenTouch(e: MotionEvent) {
-        // touches on our own controls don't count as "YouTube controls shown"
         if (hitView(controls, e) || hitView(btnA, e) || hitView(caps, e)) return
         if (controls.visibility == View.VISIBLE) controls.visibility = View.GONE
-        ytControlsUntil = System.currentTimeMillis() + 3000
+        val now = SystemClock.uptimeMillis()
+        // same rule as YouTube: tap shows the controls, tap again hides them
+        ytShownUntil = if (now < ytShownUntil) 0L else now + 3000
         btnA.visibility = View.VISIBLE
         keepA()
         place()
+        ui.removeCallbacks(settle)
+        ui.postDelayed(settle, 3050)
+        ui.postDelayed(settle, 450) // re-check shortly after: the page signal may have changed
     }
+
+    /** From the page: YouTube's controls are visible (true), hidden (false) or unknown (null). */
+    fun setYtControls(shown: Boolean?) {
+        if (shown == true) pageSignalTrusted = true
+        ytShownByPage = shown
+        if (shown == false) ytShownUntil = 0L
+        place()
+    }
+
+    private fun ytControlsVisible(): Boolean =
+        if (pageSignalTrusted && ytShownByPage != null) ytShownByPage!! else SystemClock.uptimeMillis() < ytShownUntil
 
     private fun hitView(v: View, e: MotionEvent): Boolean {
         if (v.visibility != View.VISIBLE) return false
@@ -129,6 +157,10 @@ class FullscreenCaptions(
     fun enter() {
         active = true
         drawn = ""
+        ytShownByPage = null
+        pageSignalTrusted = false
+        ytShownUntil = 0L
+        raised = false
         btnA.visibility = View.GONE
         controls.visibility = View.GONE
         caps.visibility = View.INVISIBLE
@@ -139,6 +171,7 @@ class FullscreenCaptions(
     fun exit() {
         active = false
         ui.removeCallbacks(hideA)
+        ui.removeCallbacks(settle)
         caps.visibility = View.INVISIBLE
         btnA.visibility = View.GONE
         controls.visibility = View.GONE
@@ -147,6 +180,7 @@ class FullscreenCaptions(
     /** Called by the app clock (every ~80 ms) while in fullscreen. */
     fun tick(lines: List<Line>, li: Int, wi: Int, ms: Long, inAd: Boolean) {
         if (!active) return
+        if (raised != ytControlsVisible()) place()
         val l = lines.getOrNull(li)
         val visible = show && !inAd && l != null && ms <= l.endMs + 1500
         if (!visible) { caps.visibility = View.INVISIBLE; return }
@@ -158,40 +192,51 @@ class FullscreenCaptions(
 
     fun lineChanged(i: Int) { if (i == lineIdx) { version++; redraw() } }
 
-    fun setFollow(v: Boolean) { follow = v; labels(); redraw() }
+    fun setFollow(v: Boolean) { follow = v; refresh() }
+
+    /** Style, colors or options changed. */
+    fun refresh() { version++; labels(); redraw() }
 
     private fun redraw() {
         labels()
         val l = line ?: return
+        val st = style()
         val w = if (follow) wordIdx else -1
         val key = "$lineIdx/$w/$version/$scale/$ptOnTop/${l.pt?.length}/${l.ptMap?.hashCode()}"
         if (key == drawn) return
         drawn = key
         val maxW = (ctx.resources.displayMetrics.widthPixels * 0.86f).toInt()
-        val en = WordText.en(l, w, ctx.getColor(R.color.on_accent), ctx.getColor(R.color.accent))
+        val en = WordText.en(l, w, st)
         ranges = en.ranges
         enView.text = en.text
         enView.textSize = 22f * scale
-        enView.setTextColor(ctx.getColor(R.color.text_strong))
+        enView.setTextColor(st.en)
         enView.maxWidth = maxW
-        ptView.text = WordText.pt(l, w, ctx.getColor(R.color.on_accent), ctx.getColor(R.color.pt_strong))
+        ptView.text = WordText.pt(l, w, st)
         ptView.textSize = 18f * scale
-        ptView.setTextColor(ctx.getColor(R.color.pt_strong))
+        ptView.setTextColor(st.pt)
         ptView.maxWidth = maxW
+        // background box on/off; without it a soft shadow keeps the text readable on bright video
+        caps.background = if (st.fsBg) ctx.getDrawable(R.drawable.fs_caps_bg) else null
+        val sh = if (st.fsBg) 0f else 6f
+        top.setShadowLayer(sh, 0f, if (st.fsBg) 0f else 1.5f, 0xE6000000.toInt())
+        bottom.setShadowLayer(sh, 0f, if (st.fsBg) 0f else 1.5f, 0xE6000000.toInt())
     }
 
-    /** Above the YouTube seek bar while its controls are showing. */
+    /** Above the YouTube seek bar while its controls are showing, back down when they hide. */
     private fun place() {
+        raised = ytControlsVisible()
         val lp = caps.layoutParams as FrameLayout.LayoutParams
-        val ytBar = if (System.currentTimeMillis() < ytControlsUntil) 64 else 0
-        lp.bottomMargin = ((offsetDp + ytBar) * density).toInt()
-        caps.layoutParams = lp
+        val bar = if (raised) 64 else 0
+        val target = ((offsetDp + bar) * density).toInt()
+        if (lp.bottomMargin != target) { lp.bottomMargin = target; caps.layoutParams = lp }
     }
 
     private fun labels() {
         followBtn.text = if (follow) "Destacar palavras: ligado" else "Destacar palavras: desligado"
         orderBtn.text = if (ptOnTop) "Ordem: português em cima" else "Ordem: inglês em cima"
         showBtn.text = if (show) "Legenda: mostrando" else "Legenda: escondida"
+        bgBtn.text = if (style().fsBg) "Fundo preto: ligado" else "Fundo preto: desligado"
         val v = getSync()
         syncLabel.text = "Sincronia " + (if (v >= 0) "+" else "−") + String.format(java.util.Locale("pt", "BR"), "%.1f s", kotlin.math.abs(v) / 1000.0)
     }

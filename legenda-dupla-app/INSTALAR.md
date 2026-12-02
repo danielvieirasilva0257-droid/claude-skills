@@ -1,8 +1,8 @@
-# Legenda Dupla 0.2.1 (protótipo): como instalar e testar
+# Legenda Dupla 0.3.0 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.2.1.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.3.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -19,16 +19,19 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - **Toque em qualquer ponto da linha em inglês:** cada palavra tem uma área de toque invisível que vai até a metade do espaço até a vizinha, então palavras curtas ("a", "I", "to") também pegam.
 - **Arraste a barra do painel** (onde fica o texto de status) para baixo se quiser ver mais da página. O painel nunca sobe por cima do vídeo. Um toque rápido nela recolhe ou abre o painel, o que ajuda a ver comentários e vídeos relacionados.
 - **A− / A+** mudam o tamanho da letra.
-- **⚙ Ajustes da legenda:** liga ou desliga o destaque das palavras e ajusta a **sincronia do destaque**. Se a palavra acende antes da fala, toque em **+0,1 s**; se acende depois, em **−0,1 s**. O padrão é +0,1 s. Não muda o toque na palavra.
+- **Primeira vez (e uma vez depois desta atualização):** o app abre um tutorial curto com a pergunta "Você já usou o Legenda Dupla?". Para rever, toque em ⚙ → "Ver o tutorial de novo".
+- **Seta do CC:** se o app não conseguir pegar a legenda de um vídeo sozinho, aparece uma seta apontando para o botão CC do YouTube. Toque no vídeo, ligue o CC e desligue de novo. A legenda dupla aparece e a seta some.
+- **A palavra em português só acende quando o equivalente foi confirmado** por uma checagem nos dois sentidos (inglês → português e português → inglês). Se não confirmar, ela não acende, para não acender a palavra errada. O ⓘ mostra a porcentagem confirmada.
+- **⚙ Cores e estilo:** cor do destaque, estilo do destaque (caixa cheia, só o contorno ou só a letra colorida), cor do inglês, cor do português, fundo preto na tela cheia, palavras acendendo e sincronia, com prévia ao vivo.
 - Se o vídeo só tem legenda com tempo por frase (o ⓘ mostra "Só tempo por frase"), a linha fica destacada, mas as palavras não acendem uma a uma, porque o tempo delas seria chute.
 - **Do app do YouTube:** em um vídeo, toque em **Compartilhar → "Ver com legenda dupla"**. O vídeo abre direto aqui.
 - **A palavra em português acende junto:** quando a palavra em inglês acende, a palavra equivalente em português também acende. A ligação é feita por máquina (o tradutor do celular traduz cada palavra e procura na frase), então palavras pequenas como "the" e "of" às vezes acendem no lugar errado.
 
 ## Tela cheia (deitado)
 
-- Use o botão de tela cheia do próprio YouTube. A legenda dupla aparece embaixo, com o **português em cima e o inglês embaixo**.
+- Use o botão de tela cheia do próprio YouTube. A legenda sobe enquanto a barra do vídeo aparece e volta para baixo quando ela some. A legenda dupla aparece embaixo, com o **português em cima e o inglês embaixo**.
 - As palavras em inglês também podem ser tocadas aqui.
-- **Toque na tela:** aparecem os controles do YouTube e, no canto de cima, um botão amarelo **"A"**. Ele some sozinho em uns 3 segundos. Enquanto os controles do YouTube aparecem, a legenda sobe um pouco para não ficar em cima da barra do vídeo.
+- **Toque na tela:** aparecem os controles do YouTube e, no canto de cima **à esquerda**, um botão amarelo **"A"**. Ele some sozinho em uns 3 segundos. Enquanto os controles do YouTube aparecem, a legenda sobe um pouco para não ficar em cima da barra do vídeo.
 - **Toque no "A"** para abrir os controles da legenda:
   - **▲ Subir / ▼ Descer:** muda a altura da legenda na tela;
   - **A− Menor / A+ Maior:** muda o tamanho da letra;
@@ -36,6 +39,8 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
   - **Destacar palavras:** liga ou desliga as palavras acendendo, tanto em inglês quanto em português. Vale também para a tela em pé;
   - **Ordem:** português em cima ou inglês em cima;
   - **Legenda:** mostra ou esconde;
+  - **Fundo preto:** liga ou desliga a caixa escura atrás da legenda;
+  - **Cores e estilo…:** abre a mesma tela do ⚙;
   - **Fechar.**
 - Tudo fica salvo para a próxima vez.
 - Durante o anúncio, a legenda some.
@@ -58,4 +63,4 @@ Teste uns 3 vídeos diferentes: um com legenda só automática, um com legenda f
 
 - Sem salvar palavras, flashcards ou exportar para o Anki.
 - Vídeos sem nenhuma legenda em inglês não funcionam. O plano C para eles é transcrever com o Whisper.
-- Se o YouTube não mandar o português, o app traduz no próprio celular com o tradutor gratuito do Google (ML Kit). Na primeira vez ele baixa uns 30 MB.
+- Se o YouTube não mandar o português, o app traduz no próprio celular com o tradutor gratuito do Google (ML Kit). Na primeira vez ele baixa uns 60 MB (dois tradutores: inglês → português e português → inglês).

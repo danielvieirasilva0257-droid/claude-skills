@@ -179,13 +179,14 @@
       if (ld.token !== token) return;
       if (!cap) {
         ld.pendingVid = vid;
-        post('fail', { vid: vid, m: 'Não consegui a legenda sozinho. Toque no botão CC do vídeo uma vez: eu pego a legenda e você pode desligar o CC depois.' });
+        ld.lastCC = null;
+        post('fail', { vid: vid, code: 'needCC', m: 'Ligue e desligue o CC do YouTube para pegarmos a legenda deste vídeo.' });
         return;
       }
       res = await fetchSet(vid, asr, manual, ptHuman, cap);
       if (ld.token !== token) return;
     }
-    if (!res.ok) { ld.pendingVid = vid; post('fail', { vid: vid, m: 'O YouTube recusou a legenda deste vídeo. Toque no CC uma vez para tentar de novo.' }); return; }
+    if (!res.ok) { ld.pendingVid = vid; ld.lastCC = null; post('fail', { vid: vid, code: 'needCC', m: 'Ligue e desligue o CC do YouTube para pegarmos a legenda deste vídeo.' }); return; }
     post('captions', res);
   }
 
@@ -213,6 +214,32 @@
     if (b > 0 && b !== ld.lastRect) { ld.lastRect = b; post('rect', { bottom: b, vw: window.innerWidth }); }
   }
 
+  // Is YouTube showing its player controls (seek bar)? null = can't tell on this page version.
+  function controlsShown() {
+    var o = document.getElementById('player-control-overlay');
+    if (o && o.classList) return o.classList.contains('fadein');
+    return null;
+  }
+  // Where is YouTube's CC button (viewport CSS px)? Used to point the tutorial arrow at it.
+  function ccRect() {
+    var sels = ['.ytmClosedCaptioningButtonButton', 'button.ytp-subtitles-button', '.ytm-closed-captioning-button button',
+      'button[aria-label*="aption" i]', 'button[aria-label*="egenda" i]', 'button[aria-label*="ubtitle" i]'];
+    for (var i = 0; i < sels.length; i++) {
+      var el = document.querySelector(sels[i]);
+      if (!el) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return { x: r.left + r.width / 2, y: r.top + r.height / 2, found: true };
+    }
+    var p = document.querySelector('#player-container-id') || document.querySelector('.player-container') || player();
+    if (p) { var b = p.getBoundingClientRect(); return { x: b.right - 100, y: b.top + 26, found: false }; }
+    return null;
+  }
+  setInterval(function () {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) { ld.lastCtl = undefined; return; }
+    var c = controlsShown();
+    if (c !== ld.lastCtl) { ld.lastCtl = c; post('ctl', { v: c }); }
+  }, 250);
+
   function tick() {
     var vid = videoIdFromUrl();
     if (vid !== ld.vid) {
@@ -229,6 +256,10 @@
         v.addEventListener('pause', function () { if (!isAd()) log('Vídeo pausou em ' + v.currentTime.toFixed(1) + ' s'); });
       }
       reportRect();
+      if (ld.pendingVid === vid) {
+        var cc = ccRect();
+        if (cc) { var key = Math.round(cc.x) + ',' + Math.round(cc.y); if (key !== ld.lastCC) { ld.lastCC = key; post('cc', cc); } }
+      }
     }
   }
   setInterval(tick, 500);

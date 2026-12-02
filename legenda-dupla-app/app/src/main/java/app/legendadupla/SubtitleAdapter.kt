@@ -10,7 +10,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class SubtitleAdapter(private val onWord: (Word) -> Unit) : RecyclerView.Adapter<SubtitleAdapter.VH>() {
+class SubtitleAdapter(var style: SubStyle, private val onWord: (Word) -> Unit) : RecyclerView.Adapter<SubtitleAdapter.VH>() {
 
     var lines: List<Line> = emptyList()
         set(v) { field = v; currentLine = -1; currentWord = -1; notifyDataSetChanged() }
@@ -68,16 +68,17 @@ class SubtitleAdapter(private val onWord: (Word) -> Unit) : RecyclerView.Adapter
         val active = position == currentLine
         val ctx = h.itemView.context
         val word = if (active && follow) currentWord else -1
-        val en = WordText.en(line, word, ctx.getColor(R.color.on_accent), ctx.getColor(R.color.accent))
+        val en = WordText.en(line, word, style)
         h.en.text = en.text
         h.ranges = en.ranges
         h.line = line
-        h.en.setTextColor(ctx.getColor(if (active) R.color.text_strong else R.color.text_dim))
+        h.en.setTextColor(if (active) style.en else SubStyle.dim(style.en))
         h.en.textSize = 19f * textScale
         h.pt.textSize = 15f * textScale
-        h.pt.text = WordText.pt(line, word, ctx.getColor(R.color.on_accent), ctx.getColor(R.color.pt_strong))
-        h.pt.setTextColor(ctx.getColor(if (active) R.color.pt_strong else R.color.pt_dim))
+        h.pt.text = WordText.pt(line, word, style)
+        h.pt.setTextColor(if (active) style.pt else SubStyle.dim(style.pt, 0.5f))
         h.bar.visibility = if (active) View.VISIBLE else View.INVISIBLE
+        h.bar.setBackgroundColor(style.hl)
         h.itemView.setBackgroundColor(if (active) ctx.getColor(R.color.row_active) else Color.TRANSPARENT)
     }
 
@@ -94,4 +95,6 @@ class SubtitleAdapter(private val onWord: (Word) -> Unit) : RecyclerView.Adapter
     }
 
     fun translationChanged(idx: Int) = notifyItemChanged(idx)
+
+    fun styleChanged() = notifyDataSetChanged()
 }

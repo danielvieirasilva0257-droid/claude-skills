@@ -161,3 +161,57 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 
 ### Aprendizado
 - Para acender a palavra no ritmo da fala, o tempo precisa vir de **palavras faladas de verdade** (legenda automática), nunca de divisão por igual no tempo da frase.
+
+## 02/12/2026: versão 0.3.0 (tela cheia, estilos, equivalência verificada, tutorial)
+
+### Pedidos do Daniel
+1. Na tela cheia, a legenda subia com a barra do YouTube e não voltava para baixo.
+2. O "A" ficava por cima dos botões do YouTube: passar para a esquerda.
+3. O destaque amarelo parecia ter um "gradiente" entre a palavra e o fundo.
+4. Escolher cores, destaque vazado (só o contorno) e ligar ou desligar o fundo preto.
+5. Conferir se a palavra em português que acende é **mesmo** a equivalente.
+6. Tutorial da primeira vez, com "Você já usou?", exemplo animado e o passo a passo do CC, e uma seta artística apontando para o CC sempre que o app não conseguir pegar a legenda sozinho.
+
+### Causas e correções
+1. **Legenda presa no alto:**
+   - O timer de 3 s escondia o "A", mas a legenda só descia se outro toque chegasse depois.
+   - Agora o relógio do app confere em todo quadro se a barra está visível. Um toque mostra e um segundo toque esconde, igual ao YouTube.
+   - O `bridge.js` manda `ctl` (classe `fadein` do `#player-control-overlay`), que só passa a valer depois de dizer "visível" uma vez, para não travar a legenda se o YouTube mudar o site.
+2. **"A" e painel de controles:** agora ficam em `top|start` (esquerda). O painel virou rolável (cabe deitado).
+3. **"Gradiente":** era a **sombra do texto** (`setShadowLayer`), que o Android aplica também ao `BackgroundColorSpan`.
+   - Agora o destaque é um `ReplacementSpan` próprio (`HighlightSpan` em `SubStyle.kt`): caixa arredondada sem sombra, em 3 estilos (caixa cheia, só o contorno, só a letra).
+   - A largura é a da palavra, então o texto não pula quando o destaque anda.
+4. **Cores e estilo** (`SubStyle.kt` + `StyleDialog.kt`, ⚙ na tela em pé e "Cores e estilo…" no "A"):
+   - 8 cores de destaque e 8 cores de texto, separadas para inglês e português;
+   - fundo preto liga e desliga (sem fundo, entra uma sombra suave só no texto);
+   - prévia ao vivo, palavras acendendo, sincronia e "Ver o tutorial de novo".
+5. **Equivalência verificada** (`Align.align`):
+   - **Antes:** quando o glossário não achava a palavra, acendia a **mesma posição** da frase. Era chute, e é o que o Daniel viu.
+   - **Agora:** checagem nos dois sentidos com um segundo modelo ML Kit (PT→EN):
+     - *ida*: o inglês traduzido sozinho bate com o token em português;
+     - *volta*: o token em português traduzido sozinho bate com o inglês;
+     - palavras de conteúdo precisam de uma das duas; palavras funcionais ("the", "of", "is", "a"…) precisam das duas;
+     - **sem confirmação, o português não acende.**
+   - O ⓘ mostra a porcentagem confirmada.
+   - Testes: 6 em `AlignTest`.
+   - O app baixa 60 MB de modelos uma vez.
+6. **Tutorial** (`Onboarding.kt`, flag `onboarding_v1_done`): por ser flag nova, aparece uma vez também para quem só atualizou.
+   - Tela 1: "Você já usou o Legenda Dupla?". "Já usei" fecha o tutorial.
+   - Tela 2: explicação + `DemoVideo` animado com as duas legendas acendendo no estilo escolhido.
+   - Tela 3: passo a passo do CC + `CcDemo` (player desenhado, CC piscando, seta).
+7. **Seta do CC** (`Coach.kt`):
+   - `ArrowView` é um traço curvo que se desenha sozinho (`PathMeasure`), com uma segunda linha de "lápis" deslocada, ponta de flecha e anel pulsando no alvo.
+   - `CoachLayer` deixa todo toque passar (só o "Entendi" é botão), aparece quando o `bridge.js` manda `fail` com `code: 'needCC'` e aponta para o CC achado na página (mensagem `cc`) ou para a posição estimada.
+   - Some quando a legenda chega.
+
+### Ver as telas sem celular (novo)
+- `ScreensTest.kt` (Robolectric 4.14.1, `@GraphicsMode(NATIVE)`) desenha as telas em PNG em `app/build/screens/`. Cópias da 0.3.0 estão em `legenda-dupla-app/telas/`.
+- **O Maven Central respondeu 429 ("muitos pedidos") ao container.** Solução:
+  - usar o espelho do Google (`https://maven-central.storage-download.googleapis.com/maven2/`) primeiro, no `settings.gradle.kts`;
+  - passar `robolectric.dependency.repo.url` com o mesmo espelho no `testOptions`.
+- O simulador pula animações em loop para o fim. No teste, a seta é congelada no meio do ciclo antes da foto.
+
+### Aprendizados
+- **Sombra de texto no Android contamina `BackgroundColorSpan`:** para caixas de destaque limpas, desenhar a caixa num `ReplacementSpan` com um `Paint` próprio.
+- **Celular com "remover animações"** faz um `ValueAnimator` em loop pular para o fim. Se o fim for "apagado", o desenho some. Checar `ValueAnimator.areAnimatorsEnabled()` e mostrar parado.
+- **Para ligar palavras entre línguas, não acender por posição:** só por tradução confirmada. Errar acendendo é pior que não acender.

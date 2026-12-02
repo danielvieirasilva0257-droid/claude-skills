@@ -54,6 +54,11 @@ class MainActivity : Activity() {
     private lateinit var adBanner: TextView
     private lateinit var full: TouchWatchFrame
     private lateinit var fs: FullscreenCaptions
+    private lateinit var style: SubStyle
+    private lateinit var coach: CoachLayer
+    private var onboarding: Onboarding? = null
+    private var ccTarget: android.graphics.PointF? = null
+    private var coachDismissedVid: String? = null
     private lateinit var adapter: SubtitleAdapter
     private val translator by lazy { OfflineTranslator() }
     private val ui = Handler(Looper.getMainLooper())
@@ -110,12 +115,16 @@ class MainActivity : Activity() {
             insets
         }
 
-        adapter = SubtitleAdapter { w -> seekTo(w) }
+        style = SubStyle.load(prefs)
+        adapter = SubtitleAdapter(style) { w -> seekTo(w) }
         adapter.textScale = prefs.getFloat("scale", 1f)
         adapter.follow = prefs.getBoolean("follow", true)
         syncMs = prefs.getInt("sync_ms", 100)
-        fs = FullscreenCaptions(full, prefs, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f },
-            getSync = { syncMs }, setSync = { v -> setSync(v) })
+        fs = FullscreenCaptions(full, prefs, style = { style }, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f },
+            getSync = { syncMs }, setSync = { v -> setSync(v) }, openStyle = { showSettings() })
+        coach = CoachLayer(this)
+        coach.onDismiss = { coachDismissedVid = watchVid }
+        main.addView(coach, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
         list.itemAnimator = null
@@ -141,6 +150,7 @@ class MainActivity : Activity() {
         web.loadUrl(shared ?: "https://m.youtube.com/")
         applyLayout()
         ui.post(clock)
+        if (!prefs.getBoolean("onboarding_v1_done", false)) showOnboarding()
     }
 
     // ---------------- WebView ----------------
@@ -221,6 +231,7 @@ class MainActivity : Activity() {
                     captionState = if (vid == null) "Fora de um vídeo." else "Procurando legendas…"
                     timingState = "—"; tracksState = "—"; ptState = "—"
                     if (vid != null) log("Vídeo aberto: $vid")
+                    coach.hide(); ccTarget = null
                     setStatus(captionState)
                     applyLayout()
                 }
@@ -238,8 +249,15 @@ class MainActivity : Activity() {
             }
             "fail" -> if (d.optString("vid") == watchVid) {
                 captionState = "✗ " + d.optString("m"); log(captionState); setStatus(d.optString("m"))
+                if (d.optString("code") == "needCC") showCoach()
             }
-            "captions" -> if (d.optString("vid") == watchVid) onCaptions(d)
+            "cc" -> {
+                val density = resources.displayMetrics.density
+                ccTarget = android.graphics.PointF(d.optDouble("x").toFloat() * density, d.optDouble("y").toFloat() * density)
+                if (coach.showing) showCoach()
+            }
+            "ctl" -> fs.setYtControls(if (d.isNull("v")) null else d.optBoolean("v"))
+            "captions" -> if (d.optString("vid") == watchVid) { coach.hide(); onCaptions(d) }
             "time" -> {
                 val ad = d.optBoolean("ad", false)
                 if (ad != inAd) { inAd = ad; adBanner.visibility = if (ad && watchVid != null) View.VISIBLE else View.GONE }
@@ -282,8 +300,8 @@ class MainActivity : Activity() {
                     else -> "~ Só tempo por frase: o toque volta para um tempo estimado da palavra"
                 }
                 log("Legenda: ${res.lines.size} linhas. $timingState")
-                // position-only PT links right away; the dictionary refines them in the background
-                lines.forEach { it.ensureMap({ null }, false) }
+                // no PT word lights up until a link is verified by the two-way dictionary check
+                lines.forEach { it.ensureMap({ null }, { null }, false) }
                 val missingPt = lines.count { it.pt == null }
                 val needLines = !(ptSource != null && missingPt < lines.size / 3)
                 ptState = if (!needLines) {
@@ -408,34 +426,37 @@ class MainActivity : Activity() {
     private fun syncLabel() = "Sincronia do destaque: " + (if (syncMs >= 0) "+" else "−") +
         String.format(Locale("pt", "BR"), "%.1f s", kotlin.math.abs(syncMs) / 1000.0)
 
-    /** Portrait settings: word highlight on/off and highlight sync. */
+    /** Colors and style of the subtitles (also opened from the fullscreen "A" panel). */
     private fun showSettings() {
-        val d = resources.displayMetrics.density
-        val pad = (16 * d).toInt()
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad, pad, 0) }
-        val follow = TextView(this).apply { textSize = 16f; setPadding(0, pad / 2, 0, pad / 2) }
-        val sync = TextView(this).apply { textSize = 16f; setPadding(0, pad, 0, pad / 4) }
-        val hint = TextView(this).apply {
-            textSize = 13f
-            text = "Se a palavra acende antes da fala, aumente (+). Se acende depois, diminua (−). Não muda o toque na palavra."
+        StyleDialog(this, prefs, style,
+            getFollow = { adapter.follow },
+            setFollow = { f -> adapter.follow = f; fs.setFollow(f); prefs.edit().putBoolean("follow", f).apply() },
+            getSync = { syncMs }, setSync = { v -> setSync(v) },
+            onChanged = { adapter.styleChanged(); fs.refresh() },
+            onTutorial = { if (customView != null) exitFullscreen(); showOnboarding() }).show()
+    }
+
+    // ---------------- tutorial + CC coach mark ----------------
+
+    private fun showOnboarding() {
+        if (onboarding != null) return
+        val o = Onboarding(this, { style }) {
+            prefs.edit().putBoolean("onboarding_v1_done", true).apply()
+            onboarding?.let { root.removeView(it) }
+            onboarding = null
         }
-        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        fun refresh() {
-            follow.text = if (adapter.follow) "☑  Destacar palavras (inglês e português)" else "☐  Destacar palavras (inglês e português)"
-            sync.text = syncLabel()
-        }
-        follow.setOnClickListener { val f = !adapter.follow; adapter.follow = f; fs.setFollow(f); prefs.edit().putBoolean("follow", f).apply(); refresh() }
-        for ((label, delta) in listOf("−0,1 s" to -100, "+0,1 s" to 100)) {
-            row.addView(android.widget.Button(this).apply {
-                text = label
-                setOnClickListener { setSync(syncMs + delta); refresh() }
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        }
-        box.addView(follow); box.addView(sync); box.addView(row); box.addView(hint)
-        refresh()
-        AlertDialog.Builder(this).setTitle("Legenda").setView(box)
-            .setNeutralButton("Voltar ao padrão") { _, _ -> setSync(100) }
-            .setPositiveButton("OK", null).show()
+        onboarding = o
+        root.addView(o, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
+
+    /** Arrow to YouTube's CC button + steps, when we need the user to toggle CC once. */
+    private fun showCoach() {
+        if (watchVid == null || customView != null || coachDismissedVid == watchVid) return
+        val density = resources.displayMetrics.density
+        val playerBottom = if (naturalWebPx > 0) naturalWebPx else (56 * density + main.width * 9f / 16f).toInt()
+        val t = ccTarget ?: android.graphics.PointF(main.width - 100 * density, playerBottom - main.width * 9f / 16f + 26 * density)
+        coach.show(t.x, t.y, playerBottom + (14 * density).toInt())
+        coach.bringToFront()
     }
 
     // ---------------- fullscreen (YouTube's own fullscreen button) ----------------
@@ -486,6 +507,12 @@ class MainActivity : Activity() {
         appendLine("Faixas: $tracksState")
         appendLine("Tradução: $ptState")
         appendLine(syncLabel())
+        val checked = lines.filter { it.ptMapGlossed }
+        if (checked.isNotEmpty()) {
+            val en = checked.sumOf { it.words.size }
+            val ok = checked.sumOf { it.confirmedCount() }
+            appendLine("Equivalência PT verificada: $ok de $en palavras (${ok * 100 / maxOf(1, en)}%) em ${checked.size} de ${lines.size} linhas analisadas")
+        } else appendLine("Equivalência PT verificada: ainda analisando (o tradutor do celular precisa estar baixado)")
         appendLine("App ${BuildConfigInfo.version(this@MainActivity)} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}")
         appendLine("WebView: ${WebViewCompat.getCurrentWebViewPackage(this@MainActivity)?.versionName ?: "?"}")
         appendLine()

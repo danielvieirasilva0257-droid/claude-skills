@@ -41,31 +41,55 @@ object Align {
         return m >= 4 && commonPrefix(a, b) >= minOf(5, m)
     }
 
+    /** Small words with no clean 1:1 equivalent: they need BOTH checks to agree. */
+    val FUNCTION_WORDS = setOf(
+        "the", "a", "an", "of", "to", "is", "are", "am", "it", "its", "that", "this", "these", "those",
+        "and", "or", "in", "on", "at", "for", "with", "be", "been", "was", "were", "do", "does", "did",
+        "have", "has", "had", "i", "you", "he", "she", "we", "they", "so", "but", "just", "not", "as",
+        "by", "from", "there", "what", "which", "who", "if", "then", "can", "will", "would", "my", "your",
+    )
+
+    private fun tokensOf(s: String?): List<String> =
+        if (s == null) emptyList() else tokenRanges(s).map { strip(s.substring(it)) }.filter { it.isNotEmpty() }
+
     /**
-     * @return for each English word, the index of a Portuguese token in [pt] (or -1 when [pt] is empty).
-     * [gloss] maps the stripped English word to its Portuguese translation (may be missing).
+     * Verified word links. For each English word, the index of the Portuguese token that really
+     * means the same, or -1 when nothing could be confirmed (then nothing lights up in Portuguese).
+     *
+     * A link is confirmed when:
+     *  - forward: the English word translated alone ([gloss]) matches the Portuguese token, or
+     *  - backward: the Portuguese token translated alone back to English ([rev]) matches the English word.
+     * Content words need one check; function words ("the", "of", "is"…) need both.
+     * Among confirmed tokens, the one closest to the expected place in the sentence wins.
      */
-    fun align(enWords: List<String>, pt: String, gloss: (String) -> String?): IntArray {
+    fun align(enWords: List<String>, pt: String, gloss: (String) -> String?, rev: (String) -> String? = { null }): IntArray {
         val ptToks = tokenRanges(pt).map { strip(pt.substring(it)) }
         val nEn = enWords.size
         val nPt = ptToks.size
         val out = IntArray(nEn) { -1 }
         if (nPt == 0 || nEn == 0) return out
-        val window = maxOf(3.0, nPt * 0.5)
+        val window = maxOf(3.0, nPt * 0.6)
+        val back = ptToks.map { tokensOf(if (it.isEmpty()) null else rev(it)) }
         for (i in 0 until nEn) {
-            val expected = (i + 0.5) * nPt / nEn - 0.5
             val en = strip(enWords[i])
-            val targets = ArrayList<String>()
-            gloss(en)?.let { g -> Align.tokenRanges(g).forEach { r -> strip(g.substring(r)).takeIf { it.isNotEmpty() }?.let(targets::add) } }
-            if (en.length >= 4) targets.add(en) // cognates and names: "important"/"importante", "YouTube"
+            if (en.isEmpty()) continue
+            val fwd = ArrayList(tokensOf(gloss(en)))
+            val function = en in FUNCTION_WORDS
+            if (!function && en.length >= 4) fwd.add(en) // cognates and names: "important"/"importante"
+            val expected = (i + 0.5) * nPt / nEn - 0.5
             var best = -1
             var bestD = Double.MAX_VALUE
             for (j in 0 until nPt) {
-                if (targets.none { similar(it, ptToks[j]) }) continue
+                val p = ptToks[j]
+                if (p.isEmpty()) continue
+                val f = fwd.any { similar(it, p) }
+                val r = back[j].any { similar(it, en) }
+                val ok = if (function) f && r else f || r
+                if (!ok) continue
                 val d = kotlin.math.abs(j - expected)
                 if (d <= window && d < bestD) { bestD = d; best = j }
             }
-            out[i] = if (best >= 0) best else Math.round(expected).toInt().coerceIn(0, nPt - 1)
+            out[i] = best
         }
         return out
     }

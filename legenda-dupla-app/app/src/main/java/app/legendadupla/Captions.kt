@@ -15,12 +15,15 @@ class Line(val startMs: Long, var endMs: Long, val words: List<Word>) {
     var ptMapGlossed = false
     val text: String get() = words.joinToString(" ") { it.text }
 
-    fun ensureMap(gloss: (String) -> String?, glossed: Boolean) {
+    fun ensureMap(gloss: (String) -> String?, rev: (String) -> String?, glossed: Boolean) {
         val p = pt ?: return
         if (ptMap != null && (ptMapGlossed || !glossed)) return
-        ptMap = Align.align(words.map { it.text }, p, gloss)
+        ptMap = Align.align(words.map { it.text }, p, gloss, rev)
         ptMapGlossed = glossed
     }
+
+    /** English words with a confirmed Portuguese equivalent (only meaningful once glossed). */
+    fun confirmedCount(): Int = ptMap?.count { it >= 0 } ?: 0
 }
 
 data class CaptionResult(
