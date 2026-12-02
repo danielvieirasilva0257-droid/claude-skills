@@ -26,6 +26,8 @@ class StyleDialog(
     private val style: SubStyle,
     private val getFollow: () -> Boolean,
     private val setFollow: (Boolean) -> Unit,
+    private val getTrMode: () -> String,
+    private val setTrMode: (String) -> Unit,
     private val getSync: () -> Int,
     private val setSync: (Int) -> Unit,
     private val onChanged: () -> Unit,
@@ -82,6 +84,10 @@ class StyleDialog(
 
         section(root, "Palavras acendendo")
         root.addView(chips(listOf("Ligado" to 1, "Desligado" to 0), { if (getFollow()) 1 else 0 }) { setFollow(it == 1) })
+
+        section(root, "Tradução em português")
+        root.addView(chips(listOf("Do celular, frase por frase" to "celular", "Do YouTube" to "youtube"), getTrMode) { setTrMode(it) })
+        root.addView(small("Do celular: cada frase em inglês é traduzida sozinha, então a palavra equivalente em português aparece na mesma linha e acende mais vezes. Do YouTube: tradução do Google com mais contexto, mas às vezes as frases não batem com as do inglês."))
 
         section(root, "Sincronia do destaque")
         val syncRow = LinearLayout(a).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }

@@ -56,9 +56,13 @@ class MainActivity : Activity() {
     private lateinit var fs: FullscreenCaptions
     private lateinit var style: SubStyle
     private lateinit var coach: CoachLayer
+    private lateinit var pOpts: PortraitOptions
+    private var ptFromYoutube: String? = null
     private var onboarding: Onboarding? = null
     private var ccTarget: android.graphics.PointF? = null
     private var coachDismissedVid: String? = null
+    /** a CC toggle is needed, but we wait for the ad to end before pointing at it */
+    private var coachPending = false
     private lateinit var adapter: SubtitleAdapter
     private val translator by lazy { OfflineTranslator() }
     private val ui = Handler(Looper.getMainLooper())
@@ -120,7 +124,7 @@ class MainActivity : Activity() {
         adapter.textScale = prefs.getFloat("scale", 1f)
         adapter.follow = prefs.getBoolean("follow", true)
         syncMs = prefs.getInt("sync_ms", 100)
-        fs = FullscreenCaptions(full, prefs, style = { style }, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f },
+        fs = FullscreenCaptions(full, prefs, style = { style }, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f; if (::pOpts.isInitialized) pOpts.refresh() },
             getSync = { syncMs }, setSync = { v -> setSync(v) }, openStyle = { showSettings() })
         coach = CoachLayer(this)
         coach.onDismiss = { coachDismissedVid = watchVid }
@@ -135,10 +139,10 @@ class MainActivity : Activity() {
             }
         })
 
-        findViewById<View>(R.id.btn_smaller).setOnClickListener { scaleText(-0.1f) }
-        findViewById<View>(R.id.btn_bigger).setOnClickListener { scaleText(0.1f) }
+        pOpts = PortraitOptions(findViewById(R.id.btn_a), status, findViewById(R.id.opts), findViewById(R.id.opts_row),
+            style = { style }, getFollow = { adapter.follow }, setFollow = { f -> setFollow(f) },
+            scaleText = { d -> scaleText(d) }, onStyleChanged = { adapter.styleChanged(); fs.refresh() }, openMore = { showSettings() })
         findViewById<View>(R.id.btn_diag).setOnClickListener { showDiagnostics() }
-        findViewById<View>(R.id.btn_settings).setOnClickListener { showSettings() }
         findViewById<View>(R.id.btn_toggle).setOnClickListener { expanded = !expanded; applyLayout() }
         userWebPx = prefs.getInt("webPx", 0)
         setupDrag()
@@ -231,7 +235,7 @@ class MainActivity : Activity() {
                     captionState = if (vid == null) "Fora de um vídeo." else "Procurando legendas…"
                     timingState = "—"; tracksState = "—"; ptState = "—"
                     if (vid != null) log("Vídeo aberto: $vid")
-                    coach.hide(); ccTarget = null
+                    coach.hide(); ccTarget = null; coachPending = false
                     setStatus(captionState)
                     applyLayout()
                 }
@@ -249,7 +253,8 @@ class MainActivity : Activity() {
             }
             "fail" -> if (d.optString("vid") == watchVid) {
                 captionState = "✗ " + d.optString("m"); log(captionState); setStatus(d.optString("m"))
-                if (d.optString("code") == "needCC") showCoach()
+                if (d.optBoolean("ad", false) && !inAd) { inAd = true; adBanner.visibility = View.VISIBLE }
+                if (d.optString("code") == "needCC") { coachPending = true; showCoach() }
             }
             "cc" -> {
                 val density = resources.displayMetrics.density
@@ -257,10 +262,14 @@ class MainActivity : Activity() {
                 if (coach.showing) showCoach()
             }
             "ctl" -> fs.setYtControls(if (d.isNull("v")) null else d.optBoolean("v"))
-            "captions" -> if (d.optString("vid") == watchVid) { coach.hide(); onCaptions(d) }
+            "captions" -> if (d.optString("vid") == watchVid) { coachPending = false; coach.hide(); onCaptions(d) }
             "time" -> {
                 val ad = d.optBoolean("ad", false)
-                if (ad != inAd) { inAd = ad; adBanner.visibility = if (ad && watchVid != null) View.VISIBLE else View.GONE }
+                if (ad != inAd) {
+                    inAd = ad
+                    adBanner.visibility = if (ad && watchVid != null) View.VISIBLE else View.GONE
+                    if (ad) coach.hide() else if (coachPending) showCoach() // the CC arrow only after the ad
+                }
                 if (ad) return // the time belongs to the ad: keep the subtitles where the video stopped
                 lastT = d.optDouble("t", 0.0)
                 lastAt = SystemClock.uptimeMillis()
@@ -297,23 +306,48 @@ class MainActivity : Activity() {
                 timingState = when (res.timingKind) {
                     "palavra" -> "✓ Tempo exato por palavra (${res.timedWords} de ${res.totalWords} palavras)"
                     "alinhada" -> "✓ Legenda humana alinhada ao tempo exato (${res.timedWords} de ${res.totalWords} palavras exatas, resto estimado)"
-                    else -> "~ Só tempo por frase: o toque volta para um tempo estimado da palavra"
+                    else -> "~ Só tempo por frase (o YouTube não tem legenda automática deste vídeo): palavras acendem no ritmo estimado da fala"
                 }
                 log("Legenda: ${res.lines.size} linhas. $timingState")
-                // no PT word lights up until a link is verified by the two-way dictionary check
-                lines.forEach { it.ensureMap({ null }, { null }, false) }
-                val missingPt = lines.count { it.pt == null }
-                val needLines = !(ptSource != null && missingPt < lines.size / 3)
-                ptState = if (!needLines) {
-                    if (ptSource == "youtube-humana") "YouTube (tradução humana)" else "YouTube (tradução automática)"
-                } else "tradutor do celular (ML Kit)"
-                setStatus(headline())
-                val from = maxOf(0, Captions.lineAt(lines, (lastT * 1000).toLong()))
-                translator.process(lines, from, needLines,
-                    onStatus = { m -> log(m); if (vid == watchVid && needLines) setStatus(headline() + " · " + m) },
-                    onLine = { i -> if (vid == watchVid) { adapter.translationChanged(i); fs.lineChanged(i) } })
+                lines.forEach { it.ptYt = it.pt }
+                ptFromYoutube = ptSource
+                applyTranslationMode()
             }
         }.start()
+    }
+
+    /** "youtube": Portuguese from YouTube; "celular": each English line translated on the phone (exact match line by line). */
+    private fun translationMode() = prefs.getString("tr_mode", "celular") ?: "celular"
+
+    private fun applyTranslationMode() {
+        val vid = watchVid ?: return
+        if (lines.isEmpty()) return
+        translator.cancel()
+        val ytOk = ptFromYoutube != null && lines.count { it.ptYt == null } < lines.size / 3
+        val phone = translationMode() == "celular" || !ytOk
+        // YouTube's Portuguese stays on screen until the phone has translated that line
+        lines.forEach { it.pt = it.ptYt; it.ptFromPhone = false }
+        ptState = when {
+            phone && translationMode() == "celular" -> "do celular, frase por frase (ML Kit)"
+            phone -> "do celular (o YouTube não mandou português)"
+            ptFromYoutube == "youtube-humana" -> "do YouTube (tradução humana)"
+            else -> "do YouTube (tradução automática)"
+        }
+        adapter.styleChanged(); fs.refresh()
+        setStatus(headline())
+        val from = maxOf(0, Captions.lineAt(lines, (lastT * 1000).toLong()))
+        translator.process(lines, from, phone, phoneAll = phone,
+            onStatus = { m -> log(m); if (vid == watchVid && phone) setStatus(headline() + " · " + m) },
+            onLine = { i -> if (vid == watchVid) { adapter.translationChanged(i); fs.lineChanged(i) } },
+            onFail = {
+                // no on-device translator (e.g. no Google Play services): fall back to YouTube's Portuguese
+                if (vid == watchVid && ytOk && phone) { ptState = "do YouTube (tradutor do celular indisponível)"; adapter.styleChanged(); fs.refresh() }
+            })
+    }
+
+    private fun setFollow(f: Boolean) {
+        adapter.follow = f; fs.setFollow(f); prefs.edit().putBoolean("follow", f).apply()
+        if (::pOpts.isInitialized) pOpts.refresh()
     }
 
     private fun headline(): String {
@@ -343,8 +377,7 @@ class MainActivity : Activity() {
                 val t = lastT + if (playing && !inAd) (now - lastAt) / 1000.0 * rate else 0.0
                 val ms = (t * 1000).toLong() - syncMs
                 val li = Captions.lineAt(lines, ms)
-                // with sentence-only timing the word times would be guesses: light the line, not words
-                val wi = if (li >= 0 && timingKind != "frase") Captions.wordAt(lines[li], ms) else -1
+                val wi = if (li >= 0) Captions.wordAt(lines[li], ms) else -1
                 if (inFull) fs.tick(lines, li, wi, ms, inAd)
                 else if (adapter.setPosition(li, wi) && li >= 0 && now - userScrollAt > 4000) scrollToLine(li)
             }
@@ -430,9 +463,10 @@ class MainActivity : Activity() {
     private fun showSettings() {
         StyleDialog(this, prefs, style,
             getFollow = { adapter.follow },
-            setFollow = { f -> adapter.follow = f; fs.setFollow(f); prefs.edit().putBoolean("follow", f).apply() },
+            setFollow = { f -> setFollow(f) },
+            getTrMode = { translationMode() }, setTrMode = { m -> prefs.edit().putString("tr_mode", m).apply(); applyTranslationMode() },
             getSync = { syncMs }, setSync = { v -> setSync(v) },
-            onChanged = { adapter.styleChanged(); fs.refresh() },
+            onChanged = { adapter.styleChanged(); fs.refresh(); pOpts.refresh() },
             onTutorial = { if (customView != null) exitFullscreen(); showOnboarding() }).show()
     }
 
@@ -451,7 +485,7 @@ class MainActivity : Activity() {
 
     /** Arrow to YouTube's CC button + steps, when we need the user to toggle CC once. */
     private fun showCoach() {
-        if (watchVid == null || customView != null || coachDismissedVid == watchVid) return
+        if (watchVid == null || customView != null || coachDismissedVid == watchVid || inAd || !coachPending) return
         val density = resources.displayMetrics.density
         val playerBottom = if (naturalWebPx > 0) naturalWebPx else (56 * density + main.width * 9f / 16f).toInt()
         val t = ccTarget ?: android.graphics.PointF(main.width - 100 * density, playerBottom - main.width * 9f / 16f + 26 * density)

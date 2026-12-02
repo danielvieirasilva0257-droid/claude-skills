@@ -8,7 +8,11 @@ class Word(val text: String, var startMs: Long, var timed: Boolean)
 /** One subtitle line: English words + Portuguese translation. */
 class Line(val startMs: Long, var endMs: Long, val words: List<Word>) {
     var pt: String? = null
-        set(v) { field = v; ptMap = null }
+        set(v) { field = v; ptMap = null; ptMapGlossed = false }
+    /** Portuguese from YouTube (kept so the user can switch between YouTube and the phone's translation). */
+    var ptYt: String? = null
+    /** true once [pt] is the phone's own translation of this exact English line */
+    var ptFromPhone = false
     /** For each English word, index of the matching Portuguese token (see [Align]). */
     var ptMap: IntArray? = null
     /** true once the map used the per-word dictionary (not just the position fallback). */
@@ -89,21 +93,39 @@ object Captions {
         return lines
     }
 
-    /** Lines from manual captions: time only per line, so words are spread by length. */
+    /** Rough syllable count (vowel groups): "practice" = 2, "every" = 3, "a" = 1. */
+    fun syllables(w: String): Int {
+        var n = 0
+        var prevVowel = false
+        for (c in w.lowercase()) {
+            val v = c in "aeiouy"
+            if (v && !prevVowel) n++
+            prevVowel = v
+        }
+        if (w.length > 3 && w.lowercase().endsWith("e") && n > 1) n--
+        return maxOf(1, n)
+    }
+
+    /**
+     * Lines from manual captions: time only per line. Words are placed at a natural speaking pace
+     * (about 4.5 syllables per second) from the start of the line; spare time stays at the end, so the
+     * highlight does not run ahead on slow lines. Only if the line is too short is the pace squeezed.
+     */
     fun linesFromManual(events: List<Event>): List<Line> {
         val lines = ArrayList<Line>()
         for (e in events) {
             val toks = tokens(e.text)
             if (toks.isEmpty()) continue
-            val total = toks.sumOf { it.length + 1 }.toDouble()
-            var acc = 0
             val dur = if (e.durMs > 0) e.durMs else 2000L
-            val words = toks.map { tok ->
-                val w = Word(tok, e.startMs + (dur * 0.9 * acc / total).toLong(), false)
-                acc += tok.length + 1
+            val syl = toks.map { syllables(Align.strip(it).ifEmpty { it }) }
+            val natural = syl.sum() * 1000.0 / 4.5
+            val k = if (natural > dur * 0.95) dur * 0.95 / natural else 1.0
+            var acc = 0
+            val words = toks.mapIndexed { i, tok ->
+                val w = Word(tok, e.startMs + (acc * 1000.0 / 4.5 * k).toLong(), false)
+                acc += syl[i]
                 w
             }
-            words.firstOrNull()?.timed = false
             lines.add(Line(e.startMs, e.startMs + dur, words))
         }
         fixEnds(lines)

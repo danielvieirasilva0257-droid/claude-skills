@@ -215,3 +215,39 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 - **Sombra de texto no Android contamina `BackgroundColorSpan`:** para caixas de destaque limpas, desenhar a caixa num `ReplacementSpan` com um `Paint` próprio.
 - **Celular com "remover animações"** faz um `ValueAnimator` em loop pular para o fim. Se o fim for "apagado", o desenho some. Checar `ValueAnimator.areAnimatorsEnabled()` e mostrar parado.
 - **Para ligar palavras entre línguas, não acender por posição:** só por tradução confirmada. Errar acendendo é pior que não acender.
+
+## 02/12/2026: versão 0.3.1 (destaque de volta, opções no painel em pé, seta só depois do anúncio)
+
+### O que o Daniel viu e pediu
+1. "Destacar palavras" parou de funcionar, e o botão não fazia nada.
+2. No painel em pé: trocar A−/A+ por um "A" com setinha que abre as opções (tamanho, acender ou não, jeito de acender, cores) deslizando para a esquerda; tela cheia continua igual.
+3. A seta do CC não pode aparecer durante o anúncio.
+4. Pergunta: traduzir o inglês direto, em vez de pegar a tradução do YouTube?
+
+### Causas e correções
+1. **Destaque:**
+   - Teste do app inteiro (`AppFlowTest`, Robolectric): com legenda automática, o destaque funcionava.
+   - A causa era a regra da 0.2.1, "sem tempo por palavra, não acender palavra". Nos vídeos do Daniel o app só tinha o tempo da frase (sem faixa automática), então nada acendia e o botão ficava sem efeito.
+   - Isso também explica a reclamação da 0.2.0 (acendia antes da fala): era a estimativa espalhando as palavras pela frase.
+   - Correção, parte 1: o `bridge.js` **pede a faixa automática mesmo quando a página não a lista** (`kind=asr` sobre a URL da faixa manual). Com ela, o tempo de cada palavra é exato.
+   - Correção, parte 2: sem faixa automática nenhuma, as palavras voltam a acender, mas no **ritmo natural da fala**: 4,5 sílabas/s a partir do começo da linha, e a sobra fica no fim (`Captions.linesFromManual` + `syllables`). Antes era espalhado pela duração da frase.
+2. **`PortraitOptions.kt`:** o "A ‹" faz as opções entrarem deslizando da direita por cima do status (260 ms, desaceleração). Saíram os botões A−/A+/⚙ da barra. As opções são:
+   - A−/A+;
+   - Acender ✓/✗;
+   - três amostras "Aa" desenhadas com o próprio `HighlightSpan` (caixa, contorno, letra);
+   - 8 cores do destaque;
+   - "Mais…", que abre o `StyleDialog`.
+3. **Seta do CC:** o `coachPending` espera o fim do anúncio. O aviso `fail` do `bridge.js` traz `ad: isAd()`, porque ele pode chegar antes do primeiro `time`. A seta é escondida se um anúncio começar.
+4. **Tradução:**
+   - Nova opção em "Mais…": **"Do celular, frase por frase" (padrão)** ou "Do YouTube".
+   - Do celular: o ML Kit traduz exatamente aquela linha em inglês, então a palavra equivalente está na mesma linha e a verificação nos dois sentidos confirma mais palavras.
+   - O português do YouTube fica na tela até cada linha ser traduzida (`Line.ptYt`, `ptFromPhone`).
+   - Se o tradutor do celular não existir no aparelho, fica o do YouTube.
+
+### Testes
+- `AppFlowTest`: roda a `MainActivity` de verdade no Robolectric, injeta legenda e tempo, abre o "A" e fotografa o painel. Foto em `legenda-dupla-app/telas/0.3.1-painel-opcoes.png`.
+- O teste precisa de `MlKitContext.initializeIfNeeded(...)`, porque o simulador não inicia o ML Kit sozinho como o celular.
+- Ao todo: 16 testes (6 Align, 5 Captions, 4 telas, 1 fluxo do app).
+
+### Aprendizado
+- **Antes de dizer que uma função "funciona", rodar o app inteiro com dados de verdade.** O teste de fluxo mostrou que o código do destaque estava certo e que o problema era o tipo de legenda do vídeo.

@@ -53,6 +53,8 @@ class CaptionsTest {
         assertEquals(950L, t[0])
         assertTrue(t.zipWithNext().all { (a, b) -> a <= b })
         assertTrue(t.last() < 950 + 3000)
+        // natural pace: "The se-cret is prac-tice," = 6 syllables ≈ 1.3 s, not spread over the 3 s line
+        assertTrue("last word at ${t.last()}", t.last() - 950 < 1300)
     }
 
     @Test fun lookup() {

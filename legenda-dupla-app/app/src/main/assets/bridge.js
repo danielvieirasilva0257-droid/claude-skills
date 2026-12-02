@@ -167,6 +167,15 @@
     var en = tracks.filter(function (t) { return /^en/.test(t.languageCode); });
     var asr = en.filter(function (t) { return t.kind === 'asr'; })[0] || null;
     var manual = en.filter(function (t) { return t.kind !== 'asr'; })[0] || null;
+    if (!asr && manual) {
+      // The auto track (exact time of each word) often exists even when the page lists only the human one: ask for it.
+      try {
+        var u = new URL(manual.baseUrl, location.origin);
+        u.searchParams.set('kind', 'asr'); u.searchParams.set('lang', 'en'); u.searchParams.delete('name'); u.searchParams.delete('vss_id');
+        asr = { baseUrl: u.toString(), languageCode: 'en', kind: 'asr', isTranslatable: true, guessed: true };
+        log('Faixa automática não listada: tentando pedir assim mesmo');
+      } catch (e) {}
+    }
     var ptHuman = tracks.filter(function (t) { return /^pt/.test(t.languageCode) && t.kind !== 'asr'; })[0] || null;
     if (!asr && !manual) { post('fail', { vid: vid, m: 'Este vídeo não tem legenda em inglês.' }); return; }
 
@@ -180,13 +189,13 @@
       if (!cap) {
         ld.pendingVid = vid;
         ld.lastCC = null;
-        post('fail', { vid: vid, code: 'needCC', m: 'Ligue e desligue o CC do YouTube para pegarmos a legenda deste vídeo.' });
+        post('fail', { vid: vid, ad: isAd(), code: 'needCC', m: 'Ligue e desligue o CC do YouTube para pegarmos a legenda deste vídeo.' });
         return;
       }
       res = await fetchSet(vid, asr, manual, ptHuman, cap);
       if (ld.token !== token) return;
     }
-    if (!res.ok) { ld.pendingVid = vid; ld.lastCC = null; post('fail', { vid: vid, code: 'needCC', m: 'Ligue e desligue o CC do YouTube para pegarmos a legenda deste vídeo.' }); return; }
+    if (!res.ok) { ld.pendingVid = vid; ld.lastCC = null; post('fail', { vid: vid, ad: isAd(), code: 'needCC', m: 'Ligue e desligue o CC do YouTube para pegarmos a legenda deste vídeo.' }); return; }
     post('captions', res);
   }
 

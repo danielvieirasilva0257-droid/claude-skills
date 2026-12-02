@@ -32,11 +32,11 @@ class OfflineTranslator {
 
     fun cancel() { generation++ }
 
-    fun process(lines: List<Line>, fromIdx: Int, needLineTranslation: Boolean, onStatus: (String) -> Unit, onLine: (Int) -> Unit) {
+    fun process(lines: List<Line>, fromIdx: Int, needLineTranslation: Boolean, phoneAll: Boolean = false, onStatus: (String) -> Unit, onLine: (Int) -> Unit, onFail: () -> Unit = {}) {
         val gen = ++generation
         val start = {
             val order = lines.indices.sortedBy { if (it >= fromIdx) it - fromIdx else lines.size + it }
-            step(lines, order, 0, gen, onLine)
+            step(lines, order, 0, gen, onLine, phoneAll)
         }
         if (ready) { start(); return }
         onStatus("Baixando o tradutor do celular (1ª vez, ~60 MB)…")
@@ -49,17 +49,17 @@ class OfflineTranslator {
                 onStatus(if (needLineTranslation) "Tradução: no próprio celular" else "Tradutor do celular pronto")
                 start()
             }
-            .addOnFailureListener { onStatus("Tradutor do celular indisponível: ${it.message}") }
+            .addOnFailureListener { onStatus("Tradutor do celular indisponível: ${it.message}"); if (gen == generation) onFail() }
     }
 
-    private fun step(lines: List<Line>, order: List<Int>, k: Int, gen: Int, onLine: (Int) -> Unit) {
+    private fun step(lines: List<Line>, order: List<Int>, k: Int, gen: Int, onLine: (Int) -> Unit, phoneAll: Boolean) {
         if (gen != generation || k >= order.size) return
         val idx = order[k]
         val line = lines[idx]
-        val next = { step(lines, order, k + 1, gen, onLine) }
-        if (line.pt == null) {
+        val next = { step(lines, order, k + 1, gen, onLine, phoneAll) }
+        if (line.pt == null || (phoneAll && !line.ptFromPhone)) {
             enPt.translate(line.text)
-                .addOnSuccessListener { if (gen == generation) { line.pt = it; onLine(idx) } }
+                .addOnSuccessListener { if (gen == generation) { line.pt = it; line.ptFromPhone = true; onLine(idx) } }
                 .addOnCompleteListener { if (gen == generation) glossLine(line, idx, gen, onLine, next) }
             return
         }

@@ -42,19 +42,55 @@
                     android:layout_marginEnd="10dp"
                     android:background="@drawable/grip" />
 
-                <TextView
-                    android:id="@+id/status"
+                <FrameLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/text_dim"
-                    android:textSize="12sp" />
+                    android:clipChildren="true">
 
-                <TextView android:id="@+id/btn_smaller" style="@style/HeaderBtn" android:text="A−" android:contentDescription="Diminuir letra" />
-                <TextView android:id="@+id/btn_bigger" style="@style/HeaderBtn" android:text="A+" android:contentDescription="Aumentar letra" />
-                <TextView android:id="@+id/btn_settings" style="@style/HeaderBtn" android:text="⚙" android:contentDescription="Cores e estilo da legenda" />
+                    <TextView
+                        android:id="@+id/status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/text_dim"
+                        android:textSize="12sp" />
+
+                    <!-- subtitle options: slide in from the right when "A" is tapped -->
+                    <HorizontalScrollView
+                        android:id="@+id/opts"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/panel"
+                        android:scrollbars="none"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/opts_row"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/btn_a"
+                    android:layout_width="52dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/a_btn_bg"
+                    android:clickable="true"
+                    android:contentDescription="Opções da legenda"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="A ‹"
+                    android:textColor="@color/text_strong"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
                 <TextView android:id="@+id/btn_diag" style="@style/HeaderBtn" android:text="ⓘ" android:contentDescription="Diagnóstico" />
                 <TextView android:id="@+id/btn_toggle" style="@style/HeaderBtn" android:text="▾" android:contentDescription="Recolher legenda" />
             </LinearLayout>
