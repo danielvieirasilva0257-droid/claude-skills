@@ -214,6 +214,8 @@
       if (v && v !== ld.video) {
         ld.video = v;
         ['timeupdate', 'play', 'pause', 'seeked', 'ratechange', 'waiting', 'playing'].forEach(function (e) { v.addEventListener(e, sendTime); });
+        // diagnostics: record every pause so unexpected ones show up in the ⓘ log
+        v.addEventListener('pause', function () { if (!isAd()) log('Vídeo pausou em ' + v.currentTime.toFixed(1) + ' s'); });
       }
       reportRect();
     }

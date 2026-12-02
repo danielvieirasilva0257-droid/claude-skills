@@ -45,7 +45,7 @@ import java.util.Locale
 class MainActivity : Activity() {
 
     private lateinit var root: FrameLayout
-    private lateinit var main: LinearLayout
+    private lateinit var main: FrameLayout
     private lateinit var web: WebView
     private lateinit var panel: LinearLayout
     private lateinit var header: View
@@ -109,6 +109,7 @@ class MainActivity : Activity() {
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
         list.itemAnimator = null
+        list.setHasFixedSize(true)
         list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(rv: RecyclerView, s: Int) {
                 if (s == RecyclerView.SCROLL_STATE_DRAGGING) userScrollAt = SystemClock.uptimeMillis()
@@ -236,7 +237,7 @@ class MainActivity : Activity() {
             "rect" -> {
                 val density = resources.displayMetrics.density
                 val px = (d.optInt("bottom") * density).toInt() + (2 * density).toInt()
-                if (px != naturalWebPx) { naturalWebPx = px; applyLayout() }
+                if (kotlin.math.abs(px - naturalWebPx) > 2 * density) { naturalWebPx = px; applyLayout() }
             }
         }
     }
@@ -326,30 +327,26 @@ class MainActivity : Activity() {
 
     // ---------------- layout ----------------
 
+    /** Only moves the panel; the WebView is never resized (resizing made YouTube pause). */
     private fun applyLayout() {
-        val lp = web.layoutParams as LinearLayout.LayoutParams
-        if (watchVid == null) {
-            panel.visibility = View.GONE
-            lp.height = 0; lp.weight = 1f
+        if (watchVid == null) { panel.visibility = View.GONE; return }
+        panel.visibility = View.VISIBLE
+        list.visibility = if (expanded) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.btn_toggle).text = if (expanded) "▾" else "▴"
+        val plp = panel.layoutParams as FrameLayout.LayoutParams
+        if (expanded) {
+            val density = resources.displayMetrics.density
+            val fallback = (56 * density + resources.displayMetrics.widthPixels * 9f / 16f).toInt()
+            val playerBottom = if (naturalWebPx > 0) naturalWebPx else fallback
+            // the panel may be dragged lower, never above the player's bottom edge
+            val top = maxOf(playerBottom, userWebPx).coerceAtMost(maxOf(playerBottom, main.height - (120 * density).toInt()))
+            plp.height = ViewGroup.LayoutParams.MATCH_PARENT
+            plp.topMargin = top
         } else {
-            panel.visibility = View.VISIBLE
-            list.visibility = if (expanded) View.VISIBLE else View.GONE
-            findViewById<TextView>(R.id.btn_toggle).text = if (expanded) "▾" else "▴"
-            val plp = panel.layoutParams as LinearLayout.LayoutParams
-            if (expanded) {
-                val density = resources.displayMetrics.density
-                val fallback = (56 * density + resources.displayMetrics.widthPixels * 9f / 16f).toInt()
-                val target = if (userWebPx > 0) userWebPx else if (naturalWebPx > 0) naturalWebPx else fallback
-                lp.height = target.coerceIn((140 * density).toInt(), maxOf((140 * density).toInt(), main.height - (140 * density).toInt()))
-                lp.weight = 0f
-                plp.height = 0; plp.weight = 1f
-            } else {
-                lp.height = 0; lp.weight = 1f
-                plp.height = ViewGroup.LayoutParams.WRAP_CONTENT; plp.weight = 0f
-            }
-            panel.layoutParams = plp
+            plp.height = ViewGroup.LayoutParams.WRAP_CONTENT
+            plp.topMargin = 0
         }
-        web.layoutParams = lp
+        panel.layoutParams = plp
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -359,7 +356,7 @@ class MainActivity : Activity() {
         var dragging = false
         header.setOnTouchListener { _, e ->
             when (e.actionMasked) {
-                MotionEvent.ACTION_DOWN -> { startY = e.rawY; startH = web.height; dragging = false; true }
+                MotionEvent.ACTION_DOWN -> { startY = e.rawY; startH = (panel.layoutParams as FrameLayout.LayoutParams).topMargin; dragging = false; true }
                 MotionEvent.ACTION_MOVE -> {
                     val dy = e.rawY - startY
                     if (!dragging && kotlin.math.abs(dy) > 12 * resources.displayMetrics.density && expanded) dragging = true

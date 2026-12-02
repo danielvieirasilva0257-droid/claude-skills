@@ -5,24 +5,25 @@
     android:layout_height="match_parent"
     android:background="@color/bg">
 
-    <LinearLayout
+    <!-- The WebView always keeps the full size (resizing it made YouTube stall/pause).
+         The panel sits over the lower part of the page, always BELOW the player. -->
+    <FrameLayout
         android:id="@+id/main"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
         <WebView
             android:id="@+id/web"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_height="match_parent" />
 
         <LinearLayout
             android:id="@+id/panel"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:layout_gravity="bottom"
             android:background="@color/panel"
+            android:clickable="true"
             android:orientation="vertical"
             android:visibility="gone">
 
@@ -70,7 +71,7 @@
                 android:paddingTop="6dp"
                 android:paddingBottom="120dp" />
         </LinearLayout>
-    </LinearLayout>
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/full"

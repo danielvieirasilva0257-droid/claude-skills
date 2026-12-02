@@ -79,3 +79,21 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
    - salvar palavras e frases, e exportar para o Anki;
    - repetir frase;
    - Whisper para vídeos sem legenda.
+
+## 02/12/2026: versão 0.1.1 (correções depois do primeiro teste do Daniel)
+
+### O que o Daniel viu
+- Tocar na palavra já levava ao momento certo.
+- Palavras curtas eram difíceis de tocar.
+- Com o painel de legenda aberto, o vídeo pausava sozinho a cada poucos segundos.
+
+### Causa e correção
+- **Pausas:** não existia pausa programada. A causa provável era o app **redimensionar o WebView** para caber o painel. A página reorganizava o player, o app media de novo e redimensionava de novo, num vaivém.
+  - Agora o WebView fica **sempre do tamanho da tela inteira**.
+  - O painel fica por cima da parte de baixo da página, sempre abaixo do player: não cobre o vídeo e só pode ser arrastado para baixo.
+  - Também foi incluído `setHasFixedSize(true)` na lista.
+  - O registro ⓘ agora anota cada pausa ("Vídeo pausou em X s"), para confirmar se ainda pausa sozinho.
+- **Toque:** saíram os `ClickableSpan`, que só reagiam em cima das letras. Agora há **áreas de toque invisíveis**: a linha em inglês inteira é tocável e cada ponto vai para a palavra mais próxima naquela linha visual. A divisa entre duas palavras fica no meio do espaço entre elas. O espaço entre linhas subiu para 8 dp.
+
+### Aprendizado
+- **Nunca redimensionar o WebView do YouTube durante o vídeo:** o player pausa ou trava. Para pôr coisas nossas na tela, use uma camada por cima da página, abaixo do player.
