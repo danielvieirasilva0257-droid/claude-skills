@@ -344,3 +344,44 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
 ### Riscos que só o celular responde
 - **Formato do áudio:** se o YouTube entregar o áudio de outro jeito (por exemplo, MediaSource dentro de um Worker), o ⓘ vai mostrar "áudio recebido 0 s".
 - **Velocidade:** a do Whisper base no celular ainda não foi medida. O ⓘ mostra "X s de áudio em Y s".
+
+## 02/12/2026: versão 0.5.1 (IA visível, tempo de todas as palavras, precisão medida)
+
+### Pedido do Daniel
+- Conferir se a IA carrega de verdade.
+- Mostrar o andamento ("processando fala", "fala processada").
+- Com a IA ligada, ela deve marcar o tempo de cada palavra; o português acende junto pelo vínculo verificado.
+- Não precisa transcrever: basta o tempo das palavras do texto do YouTube.
+
+### Problemas achados e corrigidos
+1. **IA invisível:** o modelo só carregava no primeiro pedaço de áudio, e nada aparecia.
+   - Agora há `AiTiming.state` + `preload()` ao abrir o vídeo.
+   - Na tela em pé, uma faixa `ai_bar` embaixo da barra do painel; na tela cheia, uma etiqueta `fs_ai`.
+   - Estados: carregando, pronta/ouvindo, processando (a–b s), fala processada ✓ até X s.
+   - Aviso "o YouTube não entregou o áudio" depois de 20 s sem áudio.
+2. **A IA ficava parada quando o YouTube tinha legenda automática** (`needed` exigia "sem tempo exato"). Agora, com a opção ligada, ela marca **todas** as palavras.
+3. **Checagem do modelo por tamanho exato:** se o arquivo do site mudasse, a IA nunca ligava. Agora aceita qualquer modelo com mais de 40 MB (e confere o `Content-Length` no download).
+4. **Precisão (teste ponta a ponta com o app real):**
+   - O teste juntou a `MainActivity` no Robolectric, o Whisper de verdade (biblioteca compilada para o computador), o áudio capturado pelo `bridge.js` de um player MediaSource (JFK duas vezes, 23,5 s) e uma legenda só com tempo por frase.
+   - Ele revelou:
+     - **o `initial_prompt` (texto da legenda como dica) desloca os tempos** ("what" 5,42 → 4,01 s), então foi removido;
+     - **trechos longos (23 s) e cortados no meio da fala** pioram os tempos e fazem o Whisper inventar palavras no fim ("I'm not going to be a good person");
+     - **quando o trecho começa em silêncio, o Whisper prende a 1ª palavra no início do trecho.**
+   - **Correções:**
+     - `AiTiming` corta o áudio no **trecho de 200 ms mais silencioso entre 4 e 12 s** (`quietestCut`), sem contexto extra;
+     - `ld_words.cpp` **pula o silêncio do começo** (`first_voice_sample`, deixando 150 ms antes da voz) e depois ajusta o início de cada palavra pelo volume (`snap_onsets`).
+     - O DTW do whisper.cpp foi testado: deu o mesmo resultado e gasta mais memória, então fica desligado. O código lê `t_dtw` se um dia for ligado.
+   - **Resultado:** erro de 0 a 110 ms em 11 de 12 palavras conferidas (média ~20 ms). A exceção é a última palavra da gravação (770 ms), porque o áudio é cortado logo depois dela.
+
+### Testes
+- `AiFlowTest`: roda só com `LD_WHISPER_HOST_LIB`, `LD_WHISPER_MODEL` e `LD_AUDIO_FIXTURE` definidos.
+- Para montar o ambiente:
+  - **Biblioteca para o computador:** CMake com `ld_jni.cpp` + `ld_words.cpp` + whisper, os includes do JNI do JDK e um `android/log.h` falso.
+  - **Áudio de teste:** `ffmpeg ... concat` do jfk.wav com 1,5 s de silêncio + jfk.wav, depois WebM/Opus com clusters de 2 s.
+  - **Fixture:** gerada com `tools/ai-fixture-capture.js`.
+- 18 testes passando (6 Align, 6 Captions, 4 telas, 1 fluxo, 1 IA ponta a ponta).
+- Foto: `telas/0.5.1-ia-painel.png`.
+
+### O que só o celular responde
+- Se o YouTube real entrega o áudio via MediaSource na página principal.
+- A velocidade do Whisper base no aparelho.

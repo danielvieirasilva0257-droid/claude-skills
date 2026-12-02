@@ -1,8 +1,8 @@
-# Legenda Dupla 0.5.0 (protótipo): como instalar e testar
+# Legenda Dupla 0.5.1 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.5.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.5.1.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -19,6 +19,8 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - **Tempo das palavras pela IA (opcional):** "A ‹" → "Mais…" (Configurações) → "Tempo das palavras pela IA" → Ligado.
   - Na primeira vez, o app baixa o modelo grátis da IA (Whisper, uns 60 MB; use Wi-Fi). Depois a página recarrega.
   - A IA ouve o áudio que o player já carregou na frente e acerta o momento de cada palavra quando o YouTube só dá o tempo da frase. Quando o YouTube já dá o tempo exato, ela fica parada.
+  - **Com a IA ligada, ela marca o tempo de TODAS as palavras**, mesmo quando o YouTube tem legenda automática.
+  - Uma faixa amarela embaixo da barra do painel mostra o que ela está fazendo: "Carregando o modelo…", "Pronta, ouvindo o áudio…", "Processando a fala (12–37 s)…" e "Fala processada ✓ até 37 s". Na tela cheia aparece uma etiqueta pequena no canto.
   - Precisa de celular de 64 bits e gasta mais bateria.
   - No ⓘ, as palavras com ◆ tiveram o tempo ouvido pela IA.
 - **Bloquear anúncios (opcional):** "A ‹" → "Mais…" (Configurações) → "Bloquear anúncios do YouTube" → Ligado. Vem desligado. A página recarrega ao mudar. Se algum anúncio passar, o app toca em "Pular" sozinho quando o botão aparece.

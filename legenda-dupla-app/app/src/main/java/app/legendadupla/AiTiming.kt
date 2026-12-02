@@ -22,14 +22,17 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
         const val MODEL_URL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en-q5_1.bin"
         const val MODEL_BYTES = 59_721_011L
         const val SR = 16000
-        private const val WINDOW_MS = 25_000L
-        private const val MIN_MS = 6_000L
+        // Whisper times words best on short stretches that start and end in a pause:
+        // cut at the quietest 200 ms between 4 and 12 s after the start.
+        private const val CUT_MIN_MS = 4_000L
+        private const val CUT_MAX_MS = 12_000L
     }
 
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
     val modelFile = File(ctx.filesDir, "whisper/$MODEL")
-    fun modelReady() = modelFile.length() == MODEL_BYTES
+    /** Downloaded model present (size checked loosely: the file on the site may be updated). */
+    fun modelReady() = modelFile.length() > 40_000_000L
     @Volatile var downloading = false
         private set
 
@@ -49,6 +52,25 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
 
     /** All words heard so far in this video, by time. */
     val heard = ArrayList<WhisperEngine.Heard>()
+
+    /** What the AI is doing now, for the screen ("IA: processando a fala…"). */
+    var state = ""; private set
+    var onState: ((String) -> Unit)? = null
+    @Volatile private var loaded = false
+    private var processedUpTo = -1L
+    private var watchingSince = 0L
+    private fun say(st: String) { if (st != state) { state = st; onState?.invoke(st) } }
+
+    /** Load the model into memory right away (so the user sees it is working) instead of at the first audio. */
+    fun preload() {
+        if (!WhisperEngine.available || !modelReady() || loaded) return
+        say("IA: carregando o modelo…")
+        worker.execute {
+            if (nativeCtx == 0L) nativeCtx = try { WhisperEngine.nativeInit(modelFile.path) } catch (e: Throwable) { 0L }
+            loaded = nativeCtx != 0L
+            main.post { say(if (loaded) "IA: pronta, ouvindo o áudio do vídeo…" else "IA: o modelo não abriu (baixe de novo nas configurações)") }
+        }
+    }
 
     var onWords: ((String, Long, Long) -> Unit)? = null      // vid, a, b (new words are in [heard])
     var promptFor: ((Long, Long) -> String)? = null           // subtitle text around [a, b] to help Whisper
@@ -85,12 +107,14 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
                         while (true) {
                             val n = input.read(buf); if (n < 0) break
                             out.write(buf, 0, n); got += n
-                            val pct = (got * 100 / MODEL_BYTES).toInt()
+                            val total = if (conn.contentLengthLong > 0) conn.contentLengthLong else MODEL_BYTES
+                            val pct = (got * 100 / total).toInt().coerceIn(0, 100)
                             if (pct != lastPct) { lastPct = pct; main.post { onProgress(pct) } }
                         }
                     }
                 }
-                if (part.length() != MODEL_BYTES) throw IllegalStateException("arquivo incompleto (${part.length()} bytes)")
+                val expected = conn.contentLengthLong
+                if (part.length() < 40_000_000L || (expected > 0 && part.length() != expected)) throw IllegalStateException("arquivo incompleto (${part.length()} bytes)")
                 if (!part.renameTo(modelFile)) throw IllegalStateException("não consegui salvar o modelo")
             } catch (e: Exception) { err = e.message ?: e.toString() }
             downloading = false
@@ -102,6 +126,9 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
 
     fun reset(newVid: String?) {
         vid = newVid
+        processedUpTo = -1L
+        watchingSince = SystemClock.uptimeMillis()
+        if (loaded) say("IA: pronta, ouvindo o áudio do vídeo…")
         pieces.clear(); processed.clear(); heard.clear()
         receivedMs = 0; analysedMs = 0; heardWords = 0; lastRunInfo = ""
     }
@@ -141,8 +168,10 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
 
     /** Call often (e.g. every second) with the playback position: starts the next Whisper run if useful. */
     fun tick(playheadMs: Long) {
-        if (busy || vid == null || !needed()) return
-        if (!WhisperEngine.available || !modelReady()) return
+        if (vid == null || !WhisperEngine.available || !modelReady()) return
+        if (receivedMs == 0L && SystemClock.uptimeMillis() - watchingSince > 20_000 && loaded)
+            say("IA: o YouTube não entregou o áudio deste vídeo (sem como ouvir)")
+        if (busy || !needed()) return
         val stale = SystemClock.uptimeMillis() - lastAudioAt > 4000
         // candidates: unprocessed parts of the stretches we have, from the playhead on first
         val cands = spans().flatMap { s -> unprocessedIn(s[0], s[1]).map { u -> Triple(u[0], u[1], s[1]) } }
@@ -150,21 +179,41 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
             .sortedBy { if (it.first >= playheadMs - 3000) it.first - playheadMs else Long.MAX_VALUE / 2 }
         val c = cands.firstOrNull() ?: return
         val a = maxOf(c.first, playheadMs - 3000)
-        val avail = c.second - a
-        val spanEnd = c.third
-        if (avail < MIN_MS && !stale && spanEnd == c.second && c.second - a < WINDOW_MS) return // wait for more audio
-        val b = minOf(c.second, a + WINDOW_MS)
-        run(a, b, spanEnd)
+        val end = c.second
+        val b = when {
+            end - a > CUT_MAX_MS -> quietestCut(a + CUT_MIN_MS, a + CUT_MAX_MS) ?: (a + CUT_MAX_MS)
+            stale || end < c.third -> end      // no more audio coming soon, or the rest was done already
+            else -> return                     // wait for more audio so we can cut at a pause
+        }
+        if (b - a < 400) { processed.add(longArrayOf(a, b)); return }
+        run(a, b)
     }
 
-    private fun run(a: Long, b: Long, spanEnd: Long) {
+    /** Middle of the quietest 200 ms between [from] and [to] (ms), using the stored audio. */
+    private fun quietestCut(from: Long, to: Long): Long? {
+        val pcm = extract(from, to) ?: return null
+        val hop = SR / 100 // 10 ms
+        val nf = pcm.size / hop
+        if (nf < 25) return null
+        val e = DoubleArray(nf) { f -> var acc = 0.0; for (k in 0 until hop) { val v = pcm[f * hop + k]; acc += v * v }; acc }
+        var best = -1
+        var bestV = Double.MAX_VALUE
+        var win = 0.0
+        for (f in 0 until nf) {
+            win += e[f]; if (f >= 20) win -= e[f - 20]
+            if (f >= 19 && win < bestV) { bestV = win; best = f - 10 }
+        }
+        return if (best < 0) null else from + best * 10L
+    }
+
+    private fun run(a: Long, b: Long) {
         val runVid = vid ?: return
-        // a little context on each side; only words that START inside [a, b) are kept
-        val from = maxOf(a - 500, spans().firstOrNull { it[0] <= a && it[1] >= b }?.get(0) ?: a)
-        val to = minOf(b + 800, spanEnd)
-        val pcm = extract(from, to) ?: return
-        val prompt = promptFor?.invoke(a, b)
+        // the stretch is cut at pauses, so no extra context is needed (it would only move the times)
+        val from = a
+        val pcm = extract(a, b) ?: run { processed.add(longArrayOf(a, b)); return }
+        val prompt: String? = null
         busy = true
+        say(String.format(java.util.Locale.US, "IA: processando a fala (%d–%d s)…", a / 1000, b / 1000))
         val t0 = SystemClock.uptimeMillis()
         worker.execute {
             var words: List<WhisperEngine.Heard> = emptyList()
@@ -172,6 +221,7 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
             try {
                 if (nativeCtx == 0L) nativeCtx = WhisperEngine.nativeInit(modelFile.path)
                 if (nativeCtx == 0L) throw IllegalStateException("modelo não abriu")
+                loaded = true
                 val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
                 words = WhisperEngine.parse(WhisperEngine.nativeWords(nativeCtx, pcm, threads, prompt), from)
             } catch (e: Throwable) { err = e.message ?: e.toString() }
@@ -181,12 +231,14 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
                 if (runVid != vid) return@post
                 processed.add(longArrayOf(a, b))
                 analysedMs += b - a
-                if (err != null) { log("IA: erro no Whisper: $err"); return@post }
-                val keep = words.filter { it.startMs in a until b }
+                if (err != null) { log("IA: erro no Whisper: $err"); say("IA: erro ($err)"); return@post }
+                processedUpTo = maxOf(processedUpTo, b)
+                val keep = words.filter { it.startMs in (a - 200) until b }
                 heard.addAll(keep); heard.sortBy { it.startMs }
                 heardWords += keep.size
                 lastRunInfo = String.format(java.util.Locale.US, "%.1f s de áudio em %.1f s", (b - a) / 1000.0, took / 1000.0)
                 log("IA: ${keep.size} palavras ouvidas entre ${a / 1000}s e ${b / 1000}s ($lastRunInfo)")
+                say(String.format(java.util.Locale.US, "IA: fala processada ✓ até %d s (%d palavras)", processedUpTo / 1000, heardWords))
                 onWords?.invoke(runVid, a, b)
             }
         }

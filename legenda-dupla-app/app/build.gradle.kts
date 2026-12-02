@@ -12,8 +12,8 @@ android {
         applicationId = "app.legendadupla.prototipo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.5.0"
+        versionCode = 11
+        versionName = "0.5.1"
         // Phones are ARM; dropping x86 halves the size of the on-device translator library.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // Whisper ("Tempo pela IA") only on 64-bit phones; on 32-bit the option says it is unavailable
@@ -50,6 +50,8 @@ android {
         unitTests.all {
             it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
             it.systemProperty("robolectric.dependency.repo.id", "google-central-mirror")
+            // optional end-to-end AI test: a host build of libldwhisper (see PASSO-A-PASSO)
+            System.getenv("LD_WHISPER_HOST_LIB")?.let { lib -> it.systemProperty("java.library.path", lib) }
         }
     }
 

@@ -8,6 +8,7 @@ Java_app_legendadupla_WhisperEngine_nativeInit(JNIEnv* env, jclass, jstring path
     const char* p = env->GetStringUTFChars(path, nullptr);
     whisper_context_params cp = whisper_context_default_params();
     cp.use_gpu = false;
+    // (DTW word timing was tested: same result on our samples, more memory -> off)
     whisper_context* ctx = whisper_init_from_file_with_params(p, cp);
     env->ReleaseStringUTFChars(path, p);
     return (jlong) ctx;

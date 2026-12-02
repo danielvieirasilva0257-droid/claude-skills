@@ -41,6 +41,18 @@ class FullscreenCaptions(
     private val bgBtn: TextView = full.findViewById(R.id.fs_bg)
     private val syncLabel: TextView = full.findViewById(R.id.fs_sync_label)
     private val ui = Handler(Looper.getMainLooper())
+    private val aiPill: TextView = full.findViewById(R.id.fs_ai)
+    private val hideAiPill = Runnable { aiPill.animate().alpha(0f).setDuration(400).start() }
+
+    /** Small "◆ IA …" pill in fullscreen; stays while working, fades 3 s after "processada". */
+    fun setAiState(st: String?) {
+        ui.removeCallbacks(hideAiPill)
+        if (st.isNullOrEmpty()) { aiPill.visibility = View.GONE; return }
+        aiPill.text = "◆ " + st.removePrefix("IA: ")
+        aiPill.visibility = View.VISIBLE
+        aiPill.alpha = 1f
+        if (st.contains("✓") || st.contains("pronta")) ui.postDelayed(hideAiPill, 3000)
+    }
 
     var active = false
         private set
