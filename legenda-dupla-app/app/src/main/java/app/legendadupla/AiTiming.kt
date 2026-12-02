@@ -200,6 +200,8 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
         val c = cands.firstOrNull() ?: return
         val a = maxOf(c.first, playheadMs - 3000)
         val end = c.second
+        // The words are already lit at once by the sound fit (SoundAligner). Whisper only REFINES, and it
+        // times words well only on whole stretches cut at a pause: tiny 2 s chunks gave errors up to 1.4 s.
         val b = when {
             end - a > CUT_MAX_MS -> quietestCut(a + CUT_MIN_MS, a + CUT_MAX_MS) ?: (a + CUT_MAX_MS)
             stale || end < c.third -> end      // no more audio coming soon, or the rest was done already
@@ -277,6 +279,23 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
             }
         }
         return out
+    }
+
+    /** Is [a, b) fully inside the audio we have? */
+    fun covers(a: Long, b: Long): Boolean = spans().any { it[0] <= a && it[1] >= b }
+
+    /** Audio around [a, b) (with up to [margin] ms more on each side, inside what we have) and its start time. */
+    fun audioAround(a: Long, b: Long, margin: Long): Pair<Long, FloatArray>? {
+        val s = spans().firstOrNull { it[0] <= a && it[1] >= b } ?: return null
+        val from = maxOf(s[0], a - margin)
+        val to = minOf(s[1], b + margin)
+        return extract(from, to)?.let { from to it }
+    }
+
+    /** Share of the whole video whose audio has arrived, 0..100 (-1 = length unknown). */
+    fun receivedPercent(): Int {
+        if (durationMs <= 0) return -1
+        return (spans().sumOf { it[1] - it[0] } * 100 / durationMs).toInt().coerceIn(0, 100)
     }
 
     /** Free memory: audio well behind the playhead is not needed any more. */

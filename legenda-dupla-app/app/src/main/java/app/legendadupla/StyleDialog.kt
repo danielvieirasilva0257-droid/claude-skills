@@ -26,8 +26,8 @@ class StyleDialog(
     private val style: SubStyle,
     private val getFollow: () -> Boolean,
     private val setFollow: (Boolean) -> Unit,
-    private val getAi: () -> Boolean,
-    private val setAi: (Boolean) -> Unit,
+    private val getTiming: () -> String,
+    private val setTiming: (String) -> Unit,
     private val aiStatus: () -> String,
     private val getAdblock: () -> Boolean,
     private val setAdblock: (Boolean) -> Unit,
@@ -106,10 +106,13 @@ class StyleDialog(
         root.addView(syncRow)
         root.addView(small("Se a palavra acende antes da fala, toque em +. Se acende depois, em −."))
 
-        section(root, "Tempo das palavras pela IA (Whisper, grátis, no celular)")
-        root.addView(chips(listOf("Desligado" to 0, "Ligado" to 1), { if (getAi()) 1 else 0 }) { setAi(it == 1) })
+        section(root, "Tempo das palavras (quando cada palavra acende)")
+        root.addView(chips(listOf("Desligado" to "off", "Pelo som" to "som", "Som + IA" to "ia"), getTiming) { setTiming(it) })
         val aiInfo = small("")
-        refreshers.add { aiInfo.text = aiStatus() + " A IA ouve o áudio que o player já carregou e acerta o momento de cada palavra quando o YouTube só dá o tempo da frase. Gasta mais bateria. A página recarrega ao mudar." }
+        refreshers.add {
+            aiInfo.text = "Pelo som: o app olha o volume do áudio que o player já carregou (onde a voz sobe e desce) e encaixa cada palavra na hora em que é falada. Instantâneo, sem IA e sem baixar nada.\n" +
+                "Som + IA: além disso, a IA Whisper ouve o áudio e refina. " + aiStatus() + "\nA página recarrega ao mudar."
+        }
         root.addView(aiInfo)
 
         section(root, "Bloquear anúncios do YouTube")

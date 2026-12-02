@@ -1,8 +1,8 @@
-# Legenda Dupla 0.5.2 (protótipo): como instalar e testar
+# Legenda Dupla 0.6.0 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.5.2.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.6.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -16,13 +16,11 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - Embaixo do vídeo aparece o painel escuro com a **legenda dupla**: inglês em branco e português em amarelo. A linha que está tocando fica destacada e a palavra falada fica marcada em amarelo.
 - **Toque em qualquer palavra em inglês:** o vídeo volta para o momento em que ela é falada e continua tocando. Ele não pausa no fim da frase.
 - **Durante a propaganda,** aparece uma faixa amarela "Anúncio passando" no painel. A legenda fica parada no ponto onde o vídeo parou e volta sozinha quando o anúncio termina. O toque nas palavras fica desligado durante o anúncio.
-- **Tempo das palavras pela IA (opcional):** "A ‹" → "Mais…" (Configurações) → "Tempo das palavras pela IA" → Ligado.
-  - Na primeira vez, o app baixa o modelo grátis da IA (Whisper, uns 60 MB; use Wi-Fi). Depois a página recarrega.
-  - A IA ouve o áudio que o player já carregou na frente e acerta o momento de cada palavra quando o YouTube só dá o tempo da frase. Quando o YouTube já dá o tempo exato, ela fica parada.
-  - **Com a IA ligada, ela marca o tempo de TODAS as palavras**, mesmo quando o YouTube tem legenda automática.
-  - Uma faixa amarela embaixo da barra do painel mostra o que ela está fazendo: "Carregando o modelo…", "Pronta, ouvindo o áudio…", "Processando a fala… 37% do vídeo pronto" e "42% do vídeo processado ✓", com uma barrinha de 0 a 100%. Na tela cheia aparece uma etiqueta pequena no canto.
-  - Precisa de celular de 64 bits e gasta mais bateria.
-  - No ⓘ, as palavras com ◆ tiveram o tempo ouvido pela IA.
+- **Tempo das palavras:** "A ‹" → "Mais…" (Configurações) → "Tempo das palavras". Três opções:
+  - **Pelo som** (padrão, instantâneo, sem IA, sem download): o app olha o volume do áudio que o player já carregou na frente (onde a voz sobe e desce) e encaixa cada palavra na hora em que é falada. Assim que um pedaço de áudio chega, as linhas dele já ficam prontas, antes da fala. A faixa "♪ Pelo som: X de Y linhas encaixadas · Z% do vídeo lido" mostra o andamento.
+  - **Som + IA:** faz o mesmo e, por cima, a IA Whisper ouve trechos inteiros (cortados nas pausas) e refina o tempo. Na primeira vez baixa o modelo grátis (uns 60 MB, use Wi-Fi). Precisa de celular de 64 bits e gasta mais bateria. A faixa mostra "Processando a fala… X% do vídeo pronto" e "X% do vídeo processado ✓", com uma barrinha de 0 a 100%.
+  - **Desligado:** usa só o tempo que o YouTube manda.
+  - No ⓘ, cada palavra mostra de onde veio o tempo: ♪ som, ◆ IA, ✓ YouTube, ~ estimado.
 - **Bloquear anúncios (opcional):** "A ‹" → "Mais…" (Configurações) → "Bloquear anúncios do YouTube" → Ligado. Vem desligado. A página recarrega ao mudar. Se algum anúncio passar, o app toca em "Pular" sozinho quando o botão aparece.
 - **Toque em qualquer ponto da linha em inglês:** cada palavra tem uma área de toque invisível que vai até a metade do espaço até a vizinha, então palavras curtas ("a", "I", "to") também pegam.
 - **Arraste a barra do painel** (onde fica o texto de status) para baixo se quiser ver mais da página. O painel nunca sobe por cima do vídeo. Um toque rápido nela recolhe ou abre o painel, o que ajuda a ver comentários e vídeos relacionados.

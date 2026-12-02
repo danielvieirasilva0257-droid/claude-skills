@@ -396,3 +396,48 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
   - Embaixo da faixa entra uma **barra de progresso** de 3 dp (`ai_progress`), que também mostra o download do modelo. A etiqueta da tela cheia e o ⓘ mostram a porcentagem.
 - **Teste ponta a ponta:** foi de 0% → 47% → 66% → 100%. Os erros de tempo continuam os mesmos (0–110 ms).
 - **Limite:** a IA só processa o que o player já carregou adiantado (em geral de 1 a 2 minutos à frente). Num vídeo longo, a porcentagem sobe conforme o vídeo toca; não chega a 100% logo no começo.
+
+## 02/12/2026: versão 0.6.0 ("Pelo som": palavras encaixadas na hora pelo volume do áudio, sem IA)
+
+### O que o Daniel viu e pediu
+- A IA começava uns 10 s à frente do que estava tocando ("timeline em 5:10, lê a partir de 5:20").
+- Ele quer que tudo aconteça na hora do play, sem juntar áudio antes.
+- Ideia dele: bater a legenda com a minutagem e encaixar cada palavra onde o gráfico de áudio sobe (voz) e desce (pausa).
+
+### Causa do atraso
+- O `AiTiming` esperava ter mais de 12 s de áudio à frente, para cortar numa pausa.
+- O Whisper leva segundos por trecho no celular.
+
+### Pesquisa
+- A técnica que o Daniel descreveu tem nome: **detecção de núcleos silábicos** por picos de intensidade (de Jong & Wempe 2009, script de Praat): cada sílaba é um pico de volume entre vales. https://dx.doi.org/10.3758/BRM.41.2.385
+- **Alternativas olhadas:**
+  - sherpa-onnx com Zipformer em streaming: IA leve em tempo real, sem números de Android;
+  - Vosk;
+  - reconhecedor do próprio Android com `EXTRA_REQUEST_WORD_TIMING` + `EXTRA_AUDIO_SOURCE` (API 34): depende do aparelho; não confirmado.
+- Escolha: o método do volume, que é instantâneo e sem IA, com o Whisper como refino opcional.
+
+### Como foi feito
+1. **`SoundAligner.kt`** (sem IA, ~1 ms para 4 linhas):
+   - Curva de volume em dB, quadros de 10 ms, suavizada em 50 ms.
+   - Nível de silêncio = 10º percentil, ignorando o silêncio digital abaixo de −80 dB (cortes, introduções). Nível de voz = 95º percentil. Limite de voz = 30% entre os dois.
+   - Núcleos silábicos = picos acima do limite, com queda de 12% do contraste dos dois lados e no mínimo 80 ms entre eles.
+   - Cada palavra recebe o pico correspondente às sílabas acumuladas (`Captions.syllables`). O início da palavra é o começo da voz (se houver pausa antes) ou o vale entre dois picos.
+   - Se a janela já abre no meio de uma voz, essa voz é o fim da linha anterior e é pulada.
+   - Sem contraste voz/silêncio (música, ruído), não mexe nos tempos.
+2. **No app:** cada pedaço de áudio que chega dispara `soundAlignNew()`. Toda linha cujo áudio (−0,4 s/+0,3 s) já está completo é encaixada na hora, usando ±6 s de contexto para medir silêncio e voz. Uma falha nunca derruba o app (`try/catch`).
+3. **Modos (`timing_mode`):** Desligado / **Pelo som** (padrão) / Som + IA. Quem tinha o `ai_timing` ligado passa para Som + IA.
+   - A captura de áudio do `bridge.js` agora liga em "Pelo som" e "Som + IA". O `aiOn()` virou `captureOn()`.
+4. **Whisper só refina:** espera trechos inteiros cortados nas pausas. Mandar pedaços de 2 s assim que chegam piorou os erros para até 1,4 s (medido no `AiFlowTest`), então voltou a esperar. Como o som já acendeu as palavras, essa espera não aparece para o usuário.
+5. **Telas:**
+   - Faixa "♪ Pelo som: X de Y linhas encaixadas · Z% do vídeo lido" com barra de progresso.
+   - Marcador ♪ no ⓘ.
+   - A tela "Configurações" explica as três opções.
+
+### Testes
+- **`SoundAlignerTest`** (áudio capturado do JFK ×2, `src/test/resources/jfk2-captured.wav`, discurso em domínio público): o erro médio caiu de 984 ms (estimativa) para **86 ms**, em 1 ms de cálculo.
+- **`SoundFlowTest`** (app real, áudio em pedaços de 2 s):
+  - a linha 1 ficou pronta assim que o áudio dela chegou (6 s);
+  - erro médio de **79 ms**, máximo de 240 ms.
+  - O teste achou e corrigiu: (a) um travamento (índice −1) quando a voz começa no início do áudio analisado; (b) a linha que começa em 0 s nunca era encaixada.
+- `AiFlowTest` com Whisper: 0–110 ms, como antes.
+- 20 testes Android + 3 de página passando.

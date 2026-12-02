@@ -130,7 +130,7 @@ class MainActivity : Activity() {
         fs = FullscreenCaptions(full, prefs, style = { style }, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f; if (::pOpts.isInitialized) pOpts.refresh() },
             getSync = { syncMs }, setSync = { v -> setSync(v) }, openStyle = { showSettings() })
         ai = AiTiming(this) { m -> log(m) }
-        ai.needed = { true } // with the option on, the AI times every word (even when YouTube has auto captions)
+        ai.needed = { timingMode() == "ia" } // Whisper only in "Som + IA"; the sound fit runs in both modes
         ai.onState = { st -> showAiState(st) }
         ai.promptFor = { a, b -> lines.filter { it.endMs > a && it.startMs < b }.joinToString(" ") { it.text }.take(220) }
         ai.onWords = { v, a, b -> if (v == watchVid) applyAiWords(a, b) }
@@ -224,7 +224,7 @@ class MainActivity : Activity() {
 
         /** "Tempo pela IA" on and ready: the page script then copies the player's audio for Whisper. */
         @JavascriptInterface
-        fun aiOn(): Boolean = prefs.getBoolean("ai_timing", false) && WhisperEngine.available && ai.modelReady()
+        fun aiOn(): Boolean = captureOn()
 
         @JavascriptInterface
         fun post(type: String, json: String) {
@@ -252,7 +252,7 @@ class MainActivity : Activity() {
                     timingState = "—"; tracksState = "—"; ptState = "—"
                     if (vid != null) log("Vídeo aberto: $vid")
                     coach.hide(); ccTarget = null; coachPending = false
-                    ai.reset(vid); aiLines = 0
+                    ai.reset(vid); aiLines = 0; soundLines = 0
                     if (vid != null && aiActive()) ai.preload()
                     setStatus(captionState)
                     applyLayout()
@@ -286,6 +286,8 @@ class MainActivity : Activity() {
                     val sh = ShortArray(bytes.size / 2)
                     java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(sh)
                     ai.addAudio(v, d.optDouble("start"), sh)
+                    soundAlignNew()           // instant: lines whose audio is now complete
+                    if (aiActive()) ai.tick(playheadMs()) // and Whisper starts on it right away
                 }
             }
             "ctl" -> fs.setYtControls(if (d.isNull("v")) null else d.optBoolean("v"))
@@ -330,7 +332,7 @@ class MainActivity : Activity() {
                 }
                 lines = res.lines
                 timingKind = res.timingKind
-                if (ai.heard.isNotEmpty()) ui.post { applyAiWords(0, Long.MAX_VALUE / 4) }
+                ui.post { soundAlignNew(); if (ai.heard.isNotEmpty()) applyAiWords(0, Long.MAX_VALUE / 4) }
                 adapter.lines = lines
                 captionState = "✓ Capturada (método: $method; inglês auto: ${if (asr != null) "sim" else "não"}, inglês manual: ${if (man != null) "sim" else "não"})"
                 timingState = when (res.timingKind) {
@@ -375,7 +377,52 @@ class MainActivity : Activity() {
             })
     }
 
-    private fun aiActive() = prefs.getBoolean("ai_timing", false) && WhisperEngine.available && ai.modelReady()
+    /** "off", "som" (loudness fit, instant, no AI) or "ia" (loudness fit + Whisper). */
+    private fun timingMode(): String =
+        prefs.getString("timing_mode", null) ?: if (prefs.getBoolean("ai_timing", false)) "ia" else "som"
+
+    private fun captureOn() = timingMode() != "off"
+    private fun aiActive() = timingMode() == "ia" && WhisperEngine.available && ai.modelReady()
+
+    private fun playheadMs(): Long =
+        ((lastT + if (playing && !inAd) (SystemClock.uptimeMillis() - lastAt) / 1000.0 * rate else 0.0) * 1000).toLong()
+
+    private var soundLines = 0
+
+    /** Fit the words of every line whose audio has fully arrived onto the loudness of that audio. */
+    private fun soundAlignNew() {
+        if (lines.isEmpty() || !captureOn()) return
+        var changed = false
+        for (l in lines) {
+            if (l.soundTried || l.words.any { it.ai }) continue
+            val a = maxOf(0L, l.startMs - 400)
+            val b = minOf(l.endMs + 300, if (ai.durationMs > 0) ai.durationMs else Long.MAX_VALUE)
+            if (!ai.covers(a, b)) continue
+            l.soundTried = true
+            // a wider stretch around the line gives steadier "quiet" and "loud" levels
+            val (start, pcm) = ai.audioAround(a, b, 6000) ?: continue
+            try {
+                val env = SoundAligner.envelope(pcm, start) ?: continue
+                if (SoundAligner.align(l, env)) { soundLines++; changed = true }
+            } catch (e: Exception) { log("Som: erro ao encaixar uma linha: ${e.message}") } // never crash the app
+        }
+        if (changed) {
+            adapter.styleChanged(); fs.refresh()
+            if (!aiActive()) showSoundState()
+        }
+    }
+
+    private fun showSoundState() {
+        val bar = findViewById<TextView>(R.id.ai_bar)
+        if (timingMode() != "som" || watchVid == null) return
+        val pct = ai.receivedPercent()
+        bar.text = "♪ Pelo som: $soundLines de ${lines.size} linhas encaixadas" + (if (pct >= 0) " · $pct% do vídeo lido" else "")
+        bar.visibility = View.VISIBLE
+        val pb = findViewById<android.widget.ProgressBar>(R.id.ai_progress)
+        pb.visibility = if (pct >= 0) View.VISIBLE else View.GONE
+        if (pct >= 0) pb.progress = pct
+        fs.setAiState("IA: " + bar.text.toString().removePrefix("♪ "))
+    }
 
     /** AI state on screen: a strip under the panel bar (portrait) and a small pill (fullscreen). */
     private fun showAiState(st: String) {
@@ -400,16 +447,18 @@ class MainActivity : Activity() {
     }
 
     private fun aiStatusText(): String = when {
-        !WhisperEngine.available -> "Indisponível neste celular (a IA precisa de um celular de 64 bits)."
+        !WhisperEngine.available -> "\"Som + IA\" indisponível neste celular (a IA precisa de 64 bits); \"Pelo som\" funciona."
         ai.downloading -> "Baixando o modelo da IA…"
-        ai.modelReady() -> "Modelo pronto no celular (60 MB)."
-        else -> "Ao ligar, o app baixa o modelo grátis da IA (60 MB, uma vez só; use Wi-Fi)."
+        ai.modelReady() -> "Modelo da IA pronto no celular (60 MB)."
+        else -> "\"Som + IA\" baixa o modelo grátis da IA (60 MB, uma vez só; use Wi-Fi). \"Pelo som\" não baixa nada."
     }
 
-    private fun setAiTiming(on: Boolean) {
-        if (on && !WhisperEngine.available) { Toast.makeText(this, "Este celular é de 32 bits: a IA não roda nele.", Toast.LENGTH_LONG).show(); return }
-        prefs.edit().putBoolean("ai_timing", on).apply()
-        log("Tempo pela IA: " + if (on) "ligado" else "desligado")
+    private fun setTimingMode(mode: String) {
+        val on = mode == "ia"
+        if (on && !WhisperEngine.available) { Toast.makeText(this, "Este celular é de 32 bits: a IA não roda nele. Use \"Pelo som\".", Toast.LENGTH_LONG).show(); return }
+        prefs.edit().putString("timing_mode", mode).putBoolean("ai_timing", on).apply()
+        log("Tempo das palavras: $mode")
+        if (mode != "ia") { findViewById<View>(R.id.ai_bar).visibility = View.GONE; findViewById<View>(R.id.ai_progress).visibility = View.GONE; fs.setAiState(null) }
         if (on && !ai.modelReady()) {
             setStatus("IA: baixando o modelo (60 MB)…")
             ai.download(
@@ -418,10 +467,7 @@ class MainActivity : Activity() {
                     if (ok) { Toast.makeText(this, "IA pronta. Recarregando o vídeo…", Toast.LENGTH_SHORT).show(); log("IA: modelo baixado"); web.reload() }
                     else { setStatus("IA: falhou o download do modelo ($err)"); log("IA: download falhou: $err") }
                 })
-        } else {
-            if (!on) showAiState("")
-            web.reload()
-        }
+        } else web.reload()
     }
 
     private fun setFollow(f: Boolean) {
@@ -482,7 +528,7 @@ class MainActivity : Activity() {
         // reset the estimate flags, then match subtitle words to what Whisper heard
         affected.forEach { l -> l.words.forEach { w -> w.timed = false; w.borrowed = false } }
         Captions.alignToAsr(affected, heardWords)
-        affected.forEach { l -> l.words.forEach { w -> w.ai = w.timed || w.borrowed } }
+        affected.forEach { l -> l.words.forEach { w -> w.ai = w.timed || w.borrowed; if (w.ai) w.sound = false } }
         aiLines = lines.count { l -> l.words.any { it.ai } }
         adapter.styleChanged(); fs.refresh()
     }
@@ -566,8 +612,8 @@ class MainActivity : Activity() {
         StyleDialog(this, prefs, style,
             getFollow = { adapter.follow },
             setFollow = { f -> setFollow(f) },
-            getAi = { prefs.getBoolean("ai_timing", false) },
-            setAi = { on -> setAiTiming(on) },
+            getTiming = { timingMode() },
+            setTiming = { m -> setTimingMode(m) },
             aiStatus = { aiStatusText() },
             getAdblock = { prefs.getBoolean("adblock", false) },
             setAdblock = { on -> prefs.edit().putBoolean("adblock", on).apply(); log("Bloqueio de anúncios: " + (if (on) "ligado" else "desligado")); web.reload() },
@@ -649,9 +695,11 @@ class MainActivity : Activity() {
         appendLine("Tradução: $ptState")
         appendLine(syncLabel())
         appendLine("Bloqueio de anúncios: " + if (prefs.getBoolean("adblock", false)) "ligado" else "desligado")
+        appendLine("Tempo das palavras: " + when (timingMode()) { "off" -> "desligado"; "som" -> "pelo som"; else -> "som + IA" } +
+            " · $soundLines de ${lines.size} linhas encaixadas pelo som · áudio lido ${ai.receivedMs / 1000} s")
         appendLine("Tempo pela IA (Whisper): " + when {
             !WhisperEngine.available -> "indisponível neste celular (precisa de 64 bits)"
-            !prefs.getBoolean("ai_timing", false) -> "desligado"
+            timingMode() != "ia" -> "desligado"
             !ai.modelReady() -> if (ai.downloading) "baixando o modelo…" else "modelo não baixado"
             else -> ai.state + (if (ai.percent() >= 0) " · ${ai.percent()}% do vídeo processado" else "") + String.format(Locale("pt", "BR"), " · áudio recebido %.0f s · analisado %.0f s · %d palavras ouvidas · %d linhas ajustadas · última: %s",
                 ai.receivedMs / 1000.0, ai.analysedMs / 1000.0, ai.heardWords, aiLines, ai.lastRunInfo.ifEmpty { "—" })
@@ -676,9 +724,9 @@ class MainActivity : Activity() {
             if (k < 0) continue
             val l = lines[k]
             appendLine((if (k == li) "▶ " else "  ") + String.format(Locale.US, "linha %.2f–%.2f s: ", l.startMs / 1000.0, l.endMs / 1000.0) +
-                l.words.joinToString(" ") { w -> String.format(Locale.US, "%s(%.2f%s)", w.text, w.startMs / 1000.0, if (w.ai && w.timed) "◆" else if (w.ai) "◇" else if (w.timed) "✓" else if (w.borrowed) "≈" else "~") })
+                l.words.joinToString(" ") { w -> String.format(Locale.US, "%s(%.2f%s)", w.text, w.startMs / 1000.0, if (w.ai && w.timed) "◆" else if (w.ai) "◇" else if (w.sound) "♪" else if (w.timed) "✓" else if (w.borrowed) "≈" else "~") })
         }
-        appendLine("✓ = tempo exato da legenda automática · ◆ = ouvido pela IA · ◇ = emprestado da IA · ≈ = emprestado da palavra falada vizinha · ~ = estimado")
+        appendLine("✓ = tempo exato da legenda automática · ♪ = encaixado pelo som (sem IA) · ◆ = ouvido pela IA · ◇ = emprestado da IA · ≈ = emprestado da palavra falada vizinha · ~ = estimado")
         appendLine()
         appendLine("REGISTRO")
         logLines.forEach { appendLine(it) }

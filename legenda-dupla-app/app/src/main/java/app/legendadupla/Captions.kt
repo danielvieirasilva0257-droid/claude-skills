@@ -8,6 +8,8 @@ class Word(val text: String, var startMs: Long, var timed: Boolean) {
     var borrowed = false
     /** time came from the on-phone AI (Whisper) listening to the audio */
     var ai = false
+    /** time came from the loudness of the audio (SoundAligner, no AI) */
+    var sound = false
 }
 
 /** One subtitle line: English words + Portuguese translation. */
@@ -16,6 +18,8 @@ class Line(val startMs: Long, var endMs: Long, val words: List<Word>) {
         set(v) { field = v; ptMap = null; ptMapGlossed = false }
     /** Portuguese from YouTube (kept so the user can switch between YouTube and the phone's translation). */
     var ptYt: String? = null
+    /** the loudness fit (SoundAligner) already ran on this line */
+    var soundTried = false
     /** true once [pt] is the phone's own translation of this exact English line */
     var ptFromPhone = false
     /** For each English word, index of the matching Portuguese token (see [Align]). */
