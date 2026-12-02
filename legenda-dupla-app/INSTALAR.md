@@ -16,6 +16,7 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - Embaixo do vídeo aparece o painel escuro com a **legenda dupla**: inglês em branco e português em amarelo. A linha que está tocando fica destacada e a palavra falada fica marcada em amarelo.
 - **Toque em qualquer palavra em inglês:** o vídeo volta para o momento em que ela é falada e continua tocando. Ele não pausa no fim da frase.
 - **Durante a propaganda,** aparece uma faixa amarela "Anúncio passando" no painel. A legenda fica parada no ponto onde o vídeo parou e volta sozinha quando o anúncio termina. O toque nas palavras fica desligado durante o anúncio.
+- **Bloquear anúncios (opcional):** "A ‹" → "Mais…" (Configurações) → "Bloquear anúncios do YouTube" → Ligado. Vem desligado. A página recarrega ao mudar. Se algum anúncio passar, o app toca em "Pular" sozinho quando o botão aparece.
 - **Toque em qualquer ponto da linha em inglês:** cada palavra tem uma área de toque invisível que vai até a metade do espaço até a vizinha, então palavras curtas ("a", "I", "to") também pegam.
 - **Arraste a barra do painel** (onde fica o texto de status) para baixo se quiser ver mais da página. O painel nunca sobe por cima do vídeo. Um toque rápido nela recolhe ou abre o painel, o que ajuda a ver comentários e vídeos relacionados.
 - **"A ‹" no painel:** abre as opções da legenda, que deslizam para a esquerda dentro da barra:
