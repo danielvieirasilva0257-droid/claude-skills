@@ -77,6 +77,9 @@ class MainActivity : Activity() {
     private var playing = false
     private var rate = 1.0
     private var inAd = false
+    private var timingKind = "palavra"
+    /** Delay of the word highlight (ms). Positive = lights up later. Does not affect taps. */
+    private var syncMs = 100
     private var userScrollAt = 0L
 
     // layout split
@@ -110,7 +113,9 @@ class MainActivity : Activity() {
         adapter = SubtitleAdapter { w -> seekTo(w) }
         adapter.textScale = prefs.getFloat("scale", 1f)
         adapter.follow = prefs.getBoolean("follow", true)
-        fs = FullscreenCaptions(full, prefs, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f })
+        syncMs = prefs.getInt("sync_ms", 100)
+        fs = FullscreenCaptions(full, prefs, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f },
+            getSync = { syncMs }, setSync = { v -> setSync(v) })
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
         list.itemAnimator = null
@@ -124,6 +129,7 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.btn_smaller).setOnClickListener { scaleText(-0.1f) }
         findViewById<View>(R.id.btn_bigger).setOnClickListener { scaleText(0.1f) }
         findViewById<View>(R.id.btn_diag).setOnClickListener { showDiagnostics() }
+        findViewById<View>(R.id.btn_settings).setOnClickListener { showSettings() }
         findViewById<View>(R.id.btn_toggle).setOnClickListener { expanded = !expanded; applyLayout() }
         userWebPx = prefs.getInt("webPx", 0)
         setupDrag()
@@ -267,6 +273,7 @@ class MainActivity : Activity() {
                     setStatus("Não consegui ler a legenda deste vídeo."); log(captionState); return@runOnUiThread
                 }
                 lines = res.lines
+                timingKind = res.timingKind
                 adapter.lines = lines
                 captionState = "✓ Capturada (método: $method; inglês auto: ${if (asr != null) "sim" else "não"}, inglês manual: ${if (man != null) "sim" else "não"})"
                 timingState = when (res.timingKind) {
@@ -316,9 +323,10 @@ class MainActivity : Activity() {
             if (lines.isNotEmpty() && watchVid != null && (expanded || inFull)) {
                 val now = SystemClock.uptimeMillis()
                 val t = lastT + if (playing && !inAd) (now - lastAt) / 1000.0 * rate else 0.0
-                val ms = (t * 1000).toLong()
+                val ms = (t * 1000).toLong() - syncMs
                 val li = Captions.lineAt(lines, ms)
-                val wi = if (li >= 0) Captions.wordAt(lines[li], ms) else -1
+                // with sentence-only timing the word times would be guesses: light the line, not words
+                val wi = if (li >= 0 && timingKind != "frase") Captions.wordAt(lines[li], ms) else -1
                 if (inFull) fs.tick(lines, li, wi, ms, inAd)
                 else if (adapter.setPosition(li, wi) && li >= 0 && now - userScrollAt > 4000) scrollToLine(li)
             }
@@ -392,6 +400,44 @@ class MainActivity : Activity() {
 
     private fun setStatus(m: String) { status.text = m }
 
+    private fun setSync(v: Int) {
+        syncMs = v.coerceIn(-500, 1500)
+        prefs.edit().putInt("sync_ms", syncMs).apply()
+    }
+
+    private fun syncLabel() = "Sincronia do destaque: " + (if (syncMs >= 0) "+" else "−") +
+        String.format(Locale("pt", "BR"), "%.1f s", kotlin.math.abs(syncMs) / 1000.0)
+
+    /** Portrait settings: word highlight on/off and highlight sync. */
+    private fun showSettings() {
+        val d = resources.displayMetrics.density
+        val pad = (16 * d).toInt()
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad, pad, 0) }
+        val follow = TextView(this).apply { textSize = 16f; setPadding(0, pad / 2, 0, pad / 2) }
+        val sync = TextView(this).apply { textSize = 16f; setPadding(0, pad, 0, pad / 4) }
+        val hint = TextView(this).apply {
+            textSize = 13f
+            text = "Se a palavra acende antes da fala, aumente (+). Se acende depois, diminua (−). Não muda o toque na palavra."
+        }
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        fun refresh() {
+            follow.text = if (adapter.follow) "☑  Destacar palavras (inglês e português)" else "☐  Destacar palavras (inglês e português)"
+            sync.text = syncLabel()
+        }
+        follow.setOnClickListener { val f = !adapter.follow; adapter.follow = f; fs.setFollow(f); prefs.edit().putBoolean("follow", f).apply(); refresh() }
+        for ((label, delta) in listOf("−0,1 s" to -100, "+0,1 s" to 100)) {
+            row.addView(android.widget.Button(this).apply {
+                text = label
+                setOnClickListener { setSync(syncMs + delta); refresh() }
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        box.addView(follow); box.addView(sync); box.addView(row); box.addView(hint)
+        refresh()
+        AlertDialog.Builder(this).setTitle("Legenda").setView(box)
+            .setNeutralButton("Voltar ao padrão") { _, _ -> setSync(100) }
+            .setPositiveButton("OK", null).show()
+    }
+
     // ---------------- fullscreen (YouTube's own fullscreen button) ----------------
 
     private fun enterFullscreen(view: View, cb: WebChromeClient.CustomViewCallback) {
@@ -439,6 +485,7 @@ class MainActivity : Activity() {
         appendLine("Vídeo: ${watchVid ?: "—"}")
         appendLine("Faixas: $tracksState")
         appendLine("Tradução: $ptState")
+        appendLine(syncLabel())
         appendLine("App ${BuildConfigInfo.version(this@MainActivity)} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}")
         appendLine("WebView: ${WebViewCompat.getCurrentWebViewPackage(this@MainActivity)?.versionName ?: "?"}")
         appendLine()

@@ -1,8 +1,8 @@
-# Legenda Dupla 0.2.0 (protótipo): como instalar e testar
+# Legenda Dupla 0.2.1 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.2.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.2.1.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -19,6 +19,8 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - **Toque em qualquer ponto da linha em inglês:** cada palavra tem uma área de toque invisível que vai até a metade do espaço até a vizinha, então palavras curtas ("a", "I", "to") também pegam.
 - **Arraste a barra do painel** (onde fica o texto de status) para baixo se quiser ver mais da página. O painel nunca sobe por cima do vídeo. Um toque rápido nela recolhe ou abre o painel, o que ajuda a ver comentários e vídeos relacionados.
 - **A− / A+** mudam o tamanho da letra.
+- **⚙ Ajustes da legenda:** liga ou desliga o destaque das palavras e ajusta a **sincronia do destaque**. Se a palavra acende antes da fala, toque em **+0,1 s**; se acende depois, em **−0,1 s**. O padrão é +0,1 s. Não muda o toque na palavra.
+- Se o vídeo só tem legenda com tempo por frase (o ⓘ mostra "Só tempo por frase"), a linha fica destacada, mas as palavras não acendem uma a uma, porque o tempo delas seria chute.
 - **Do app do YouTube:** em um vídeo, toque em **Compartilhar → "Ver com legenda dupla"**. O vídeo abre direto aqui.
 - **A palavra em português acende junto:** quando a palavra em inglês acende, a palavra equivalente em português também acende. A ligação é feita por máquina (o tradutor do celular traduz cada palavra e procura na frase), então palavras pequenas como "the" e "of" às vezes acendem no lugar errado.
 
@@ -30,6 +32,7 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - **Toque no "A"** para abrir os controles da legenda:
   - **▲ Subir / ▼ Descer:** muda a altura da legenda na tela;
   - **A− Menor / A+ Maior:** muda o tamanho da letra;
+  - **Sincronia − / +:** o mesmo ajuste do ⚙ (destaque mais cedo ou mais tarde);
   - **Destacar palavras:** liga ou desliga as palavras acendendo, tanto em inglês quanto em português. Vale também para a tela em pé;
   - **Ordem:** português em cima ou inglês em cima;
   - **Legenda:** mostra ou esconde;

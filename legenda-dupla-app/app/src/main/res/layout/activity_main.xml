@@ -54,6 +54,7 @@
 
                 <TextView android:id="@+id/btn_smaller" style="@style/HeaderBtn" android:text="A−" android:contentDescription="Diminuir letra" />
                 <TextView android:id="@+id/btn_bigger" style="@style/HeaderBtn" android:text="A+" android:contentDescription="Aumentar letra" />
+                <TextView android:id="@+id/btn_settings" style="@style/HeaderBtn" android:text="⚙" android:contentDescription="Ajustes da legenda" />
                 <TextView android:id="@+id/btn_diag" style="@style/HeaderBtn" android:text="ⓘ" android:contentDescription="Diagnóstico" />
                 <TextView android:id="@+id/btn_toggle" style="@style/HeaderBtn" android:text="▾" android:contentDescription="Recolher legenda" />
             </LinearLayout>
@@ -165,6 +166,11 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                 <TextView android:id="@+id/fs_smaller" style="@style/FsBtn" android:text="A−  Menor" />
                 <TextView android:id="@+id/fs_bigger" style="@style/FsBtn" android:text="A+  Maior" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/fs_sync_minus" style="@style/FsBtn" android:layout_weight="0" android:layout_width="56dp" android:text="−" />
+                <TextView android:id="@+id/fs_sync_label" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/text_strong" android:textSize="14sp" />
+                <TextView android:id="@+id/fs_sync_plus" style="@style/FsBtn" android:layout_weight="0" android:layout_width="56dp" android:text="+" />
             </LinearLayout>
             <TextView android:id="@+id/fs_follow" style="@style/FsBtnWide" />
             <TextView android:id="@+id/fs_order" style="@style/FsBtnWide" />

@@ -114,6 +114,20 @@ object Captions {
         }
     }
 
+    private val FILLERS = setOf("uh", "um", "ah", "er", "hmm", "mm", "eh", "oh")
+
+    /** Dice coefficient of letter pairs: "really"/"rarely" ≈ 0.6, "really"/"uh" = 0. */
+    fun similarity(a: String, b: String): Double {
+        if (a.isEmpty() || b.isEmpty()) return 0.0
+        if (a == b) return 1.0
+        fun pairs(x: String) = if (x.length < 2) listOf(x) else (0 until x.length - 1).map { x.substring(it, it + 2) }
+        val pa = pairs(a).toMutableList()
+        val pb = pairs(b)
+        var hit = 0
+        for (p in pb) if (pa.remove(p)) hit++
+        return 2.0 * hit / (pairs(a).size + pb.size)
+    }
+
     fun norm(s: String): String = s.lowercase().filter { it.isLetterOrDigit() }
 
     /**
@@ -122,51 +136,72 @@ object Captions {
      * Unmatched words are interpolated between their matched neighbours.
      */
     fun alignToAsr(manual: List<Line>, asrWords: List<Word>): Int {
+        // 1) anchors: manual words that equal an auto-caption word close in time
+        val all = ArrayList<Word>()
+        val lineOf = ArrayList<Line>()
+        for (l in manual) for (w in l.words) { all.add(w); lineOf.add(l) }
+        val anchor = IntArray(all.size) { -1 }
         var p = 0
         var matched = 0
-        for (line in manual) {
-            val anchors = ArrayList<Int>()
-            for ((wi, w) in line.words.withIndex()) {
-                val n = norm(w.text)
-                if (n.isEmpty()) continue
-                // skip ASR words that are clearly before this line
-                while (p < asrWords.size && asrWords[p].startMs < line.startMs - 1500) p++
-                var k = p
-                var found = -1
-                while (k < asrWords.size && k < p + 8 && asrWords[k].startMs <= line.endMs + 1500) {
-                    if (norm(asrWords[k].text) == n) { found = k; break }
-                    k++
+        for ((gi, w) in all.withIndex()) {
+            val line = lineOf[gi]
+            val n = norm(w.text)
+            if (n.isEmpty()) continue
+            while (p < asrWords.size && asrWords[p].startMs < line.startMs - 1500) p++
+            var k = p
+            while (k < asrWords.size && k < p + 8 && asrWords[k].startMs <= line.endMs + 1500) {
+                if (norm(asrWords[k].text) == n) {
+                    w.startMs = asrWords[k].startMs; w.timed = true
+                    anchor[gi] = k; matched++; p = k + 1
+                    break
                 }
-                if (found >= 0) {
-                    w.startMs = asrWords[found].startMs
-                    w.timed = true
-                    anchors.add(wi)
-                    matched++
-                    p = found + 1
-                }
+                k++
             }
-            interpolate(line, anchors)
         }
+        // 2) words between two anchors take the REAL times of the auto words spoken between them,
+        //    so pauses are respected (before: spread evenly in time, which ran ahead of the speech)
+        var prevG = -1
+        var prevA = -1
+        var g = 0
+        while (g <= all.size) {
+            if (g < all.size && anchor[g] < 0) { g++; continue }
+            val nextA = if (g < all.size) anchor[g] else asrWords.size
+            val gap = g - prevG - 1
+            val between = nextA - prevA - 1
+            var cursor = prevA + 1
+            for (k in 0 until gap) {
+                val gi = prevG + 1 + k
+                val w = all[gi]
+                val line = lineOf[gi]
+                if (between > 0 && cursor < nextA) {
+                    // pick the auto word that looks most like this one (misheard words), skipping "uh"/"um";
+                    // leave room for the words still to place
+                    val last = maxOf(cursor, nextA - (gap - k))
+                    var ai = -1
+                    var bestScore = 0.0
+                    for (c in cursor..last) {
+                        val sc = similarity(norm(w.text), norm(asrWords[c].text))
+                        if (sc > bestScore) { bestScore = sc; ai = c }
+                    }
+                    if (ai < 0) {
+                        ai = (cursor..last).firstOrNull { norm(asrWords[it].text) !in FILLERS } ?: cursor
+                    }
+                    cursor = ai + 1
+                    val t = asrWords[ai].startMs
+                    // only trust it if it is plausibly inside this word's line
+                    if (t >= line.startMs - 1500 && t <= line.endMs + 1500) { w.startMs = t; continue }
+                }
+                // no auto words to borrow from: keep the estimate, but never before the previous word
+                val before = if (gi > 0) all[gi - 1].startMs else w.startMs
+                if (w.startMs < before) w.startMs = before
+            }
+            prevG = g
+            prevA = nextA
+            g++
+        }
+        // 3) times only move forward inside a line
+        for (l in manual) for (i in 1 until l.words.size) if (l.words[i].startMs < l.words[i - 1].startMs) l.words[i].startMs = l.words[i - 1].startMs
         return matched
-    }
-
-    private fun interpolate(line: Line, anchors: List<Int>) {
-        val ws = line.words
-        if (ws.isEmpty()) return
-        var prevIdx = -1
-        var prevT = line.startMs
-        val all = anchors + listOf(ws.size)
-        for (a in all) {
-            val nextT = if (a < ws.size) ws[a].startMs else maxOf(line.endMs, prevT)
-            val gap = a - prevIdx
-            for (i in (prevIdx + 1) until a) {
-                ws[i].startMs = prevT + (nextT - prevT) * (i - prevIdx) / gap
-            }
-            prevIdx = a
-            if (a < ws.size) prevT = ws[a].startMs
-        }
-        // keep times monotonic
-        for (i in 1 until ws.size) if (ws[i].startMs < ws[i - 1].startMs) ws[i].startMs = ws[i - 1].startMs
     }
 
     /** Puts each Portuguese event on the English line it overlaps the most. */

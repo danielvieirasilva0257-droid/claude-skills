@@ -21,6 +21,8 @@ class FullscreenCaptions(
     private val prefs: SharedPreferences,
     private val onWord: (Word) -> Unit,
     private val onFollowChanged: (Boolean) -> Unit,
+    private val getSync: () -> Int,
+    private val setSync: (Int) -> Unit,
 ) {
     private val ctx = full.context
     private val density = ctx.resources.displayMetrics.density
@@ -32,6 +34,7 @@ class FullscreenCaptions(
     private val followBtn: TextView = full.findViewById(R.id.fs_follow)
     private val orderBtn: TextView = full.findViewById(R.id.fs_order)
     private val showBtn: TextView = full.findViewById(R.id.fs_show)
+    private val syncLabel: TextView = full.findViewById(R.id.fs_sync_label)
     private val ui = Handler(Looper.getMainLooper())
 
     var active = false
@@ -66,6 +69,8 @@ class FullscreenCaptions(
         followBtn.setOnClickListener { follow = !follow; save(); onFollowChanged(follow); redraw(); keepA() }
         orderBtn.setOnClickListener { ptOnTop = !ptOnTop; save(); redraw(); keepA() }
         showBtn.setOnClickListener { show = !show; save(); redraw(); keepA() }
+        full.findViewById<View>(R.id.fs_sync_minus).setOnClickListener { setSync(getSync() - 100); labels(); keepA() }
+        full.findViewById<View>(R.id.fs_sync_plus).setOnClickListener { setSync(getSync() + 100); labels(); keepA() }
         full.findViewById<View>(R.id.fs_close).setOnClickListener { controls.visibility = View.GONE; keepA() }
         setupWordTaps()
         labels()
@@ -187,6 +192,8 @@ class FullscreenCaptions(
         followBtn.text = if (follow) "Destacar palavras: ligado" else "Destacar palavras: desligado"
         orderBtn.text = if (ptOnTop) "Ordem: português em cima" else "Ordem: inglês em cima"
         showBtn.text = if (show) "Legenda: mostrando" else "Legenda: escondida"
+        val v = getSync()
+        syncLabel.text = "Sincronia " + (if (v >= 0) "+" else "−") + String.format(java.util.Locale("pt", "BR"), "%.1f s", kotlin.math.abs(v) / 1000.0)
     }
 
     private fun save() {

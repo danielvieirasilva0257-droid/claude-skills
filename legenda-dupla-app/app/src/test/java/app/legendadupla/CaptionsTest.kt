@@ -62,4 +62,18 @@ class CaptionsTest {
         assertEquals(1, Captions.wordAt(r.lines[0], 1500))
         assertEquals(1, Captions.lineAt(r.lines, 99999))
     }
+
+    /** Speaker pauses 2 s in the middle; "uh" is not in the manual text and "really" is misheard. */
+    @Test fun unmatchedWordsFollowRealSpeechAcrossAPause() {
+        val asrP = """{"events":[
+          {"tStartMs":1000,"dDurationMs":6000,"segs":[{"utf8":"this"},{"utf8":" is","tOffsetMs":300},{"utf8":" uh","tOffsetMs":600},{"utf8":" rarely","tOffsetMs":3000},{"utf8":" cool","tOffsetMs":3400}]}
+        ]}"""
+        val manP = """{"events":[{"tStartMs":500,"dDurationMs":6500,"segs":[{"utf8":"This is really cool"}]}]}"""
+        val r = Captions.build(asrP, manP, null)
+        val t = r.lines[0].words.map { it.startMs }
+        assertEquals(1000L, t[0])           // not the caption's early 500 ms
+        assertEquals(1300L, t[1])
+        assertEquals("really = misheard 'rarely', after the pause", 4000L, t[2])
+        assertEquals(4400L, t[3])
+    }
 }

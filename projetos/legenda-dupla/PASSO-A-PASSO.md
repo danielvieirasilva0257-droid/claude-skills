@@ -140,3 +140,24 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
   - a legenda some no anúncio e em silêncio maior que 1,5 s depois do fim da linha.
 - **Termos:** legenda por cima do player vai contra as regras do YouTube para apps publicados. Para uso pessoal não muda nada; antes de vender, rever.
 - **Não testado num aparelho:** o container não tem emulador (sem `/dev/kvm`). A conferência visual da tela cheia é no celular do Daniel.
+
+## 02/12/2026: versão 0.2.1 (destaque da palavra adiantado)
+
+### O que o Daniel viu
+- A palavra acendia antes de ser falada, principalmente quando a pessoa fazia pausas ou falava devagar.
+
+### Causa
+- Na legenda escrita por pessoas, só as palavras que casam com a legenda automática ganham o tempo exato. As outras eram **espalhadas por igual no tempo** entre as conhecidas, e a primeira palavra da frase começava quando a legenda **aparece**, que costuma ser antes da fala.
+- Resultado: nas pausas, o destaque corria na frente.
+
+### Correção (`Captions.alignToAsr`)
+- As palavras que não casam agora pegam o **tempo real de uma palavra falada** da legenda automática entre as duas âncoras.
+  - Escolhe a mais parecida (coeficiente de Dice de pares de letras: "really" ↔ "rarely", palavra mal ouvida pela legenda automática).
+  - Pula hesitações (uh, um, ah, er, hmm…) e respeita a ordem.
+  - Só aceita o tempo se ele cair dentro da linha (±1,5 s). Se não, fica a estimativa, que nunca é anterior à palavra de antes.
+  - Teste novo com pausa de 2 s.
+- **Só tempo por frase** (sem legenda automática): as palavras não acendem uma a uma, só a linha.
+- **Sincronia do destaque:** padrão +0,1 s (`sync_ms`), ajustável de −0,5 a +1,5 s no botão ⚙ (tela em pé) e no "A" (tela cheia). Só muda o destaque, não o toque.
+
+### Aprendizado
+- Para acender a palavra no ritmo da fala, o tempo precisa vir de **palavras faladas de verdade** (legenda automática), nunca de divisão por igual no tempo da frase.
