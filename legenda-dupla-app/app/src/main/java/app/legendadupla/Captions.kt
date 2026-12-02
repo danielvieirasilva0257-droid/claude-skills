@@ -3,7 +3,10 @@ package app.legendadupla
 import org.json.JSONObject
 
 /** One English word on screen. [timed] = true when the time came from YouTube's word timing. */
-class Word(val text: String, var startMs: Long, var timed: Boolean)
+class Word(val text: String, var startMs: Long, var timed: Boolean) {
+    /** time borrowed from a nearby auto-caption word (not an exact match) */
+    var borrowed = false
+}
 
 /** One subtitle line: English words + Portuguese translation. */
 class Line(val startMs: Long, var endMs: Long, val words: List<Word>) {
@@ -214,7 +217,7 @@ object Captions {
                     cursor = ai + 1
                     val t = asrWords[ai].startMs
                     // only trust it if it is plausibly inside this word's line
-                    if (t >= line.startMs - 1500 && t <= line.endMs + 1500) { w.startMs = t; continue }
+                    if (t >= line.startMs - 1500 && t <= line.endMs + 1500) { w.startMs = t; w.borrowed = true; continue }
                 }
                 // no auto words to borrow from: keep the estimate, but never before the previous word
                 val before = if (gi > 0) all[gi - 1].startMs else w.startMs

@@ -251,3 +251,16 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 
 ### Aprendizado
 - **Antes de dizer que uma função "funciona", rodar o app inteiro com dados de verdade.** O teste de fluxo mostrou que o código do destaque estava certo e que o problema era o tipo de legenda do vídeo.
+
+## 02/12/2026: versão 0.3.2 (diagnóstico do tempo das palavras)
+
+- **O que o Daniel disse:** a palavra em português equivalente agora está certa. O que continua errado é o **tempo** em que as palavras acendem.
+- **Por que não deu para corrigir direto:** daqui não dá para ver o vídeo real (o YouTube bloqueia o servidor), e há três causas possíveis bem diferentes:
+  - tempo exato com um atraso fixo (resolve com a sincronia);
+  - erro no casamento entre a legenda escrita e a automática;
+  - estimativa (só tempo por frase).
+- **O que foi feito:**
+  - O ⓘ ganhou a seção **"TEMPO AGORA"**: link do vídeo no segundo atual, tempo do vídeo e do destaque, sincronia, e a linha atual mais as vizinhas com o tempo de cada palavra.
+  - Cada palavra vem marcada: ✓ exato (legenda automática), ≈ emprestado (`Word.borrowed`, palavra falada vizinha) ou ~ estimado.
+  - Conferido no `AppFlowTest`, que imprime o texto do ⓘ.
+- **Próximo passo:** com o ⓘ copiado no momento do erro, mais o que estava sendo falado, corrigir a causa certa.

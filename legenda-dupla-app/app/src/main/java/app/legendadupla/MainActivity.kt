@@ -550,6 +550,21 @@ class MainActivity : Activity() {
         appendLine("App ${BuildConfigInfo.version(this@MainActivity)} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MODEL}")
         appendLine("WebView: ${WebViewCompat.getCurrentWebViewPackage(this@MainActivity)?.versionName ?: "?"}")
         appendLine()
+        // timing snapshot: copy this exactly when a word lights at the wrong moment
+        val nowT = lastT + if (playing && !inAd) (SystemClock.uptimeMillis() - lastAt) / 1000.0 * rate else 0.0
+        val nowMs = (nowT * 1000).toLong()
+        appendLine("TEMPO AGORA (copie no momento em que a palavra acender errado)")
+        appendLine("Vídeo: https://youtu.be/${watchVid ?: "-"}?t=${nowMs / 1000}")
+        appendLine(String.format(Locale.US, "Tempo do vídeo: %.2f s · destaque usa %.2f s (sincronia %+d ms) · %s", nowT, (nowMs - syncMs) / 1000.0, syncMs, if (playing) "tocando" else "parado"))
+        val li = Captions.lineAt(lines, nowMs - syncMs)
+        for (k in maxOf(0, li - 1)..minOf(lines.size - 1, li + 1)) {
+            if (k < 0) continue
+            val l = lines[k]
+            appendLine((if (k == li) "▶ " else "  ") + String.format(Locale.US, "linha %.2f–%.2f s: ", l.startMs / 1000.0, l.endMs / 1000.0) +
+                l.words.joinToString(" ") { w -> String.format(Locale.US, "%s(%.2f%s)", w.text, w.startMs / 1000.0, if (w.timed) "✓" else if (w.borrowed) "≈" else "~") })
+        }
+        appendLine("✓ = tempo exato da legenda automática · ≈ = emprestado da palavra falada vizinha · ~ = estimado")
+        appendLine()
         appendLine("REGISTRO")
         logLines.forEach { appendLine(it) }
     }

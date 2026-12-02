@@ -50,6 +50,8 @@ class AppFlowTest {
         val ad = f.get(a) as SubtitleAdapter
         val cw = SubtitleAdapter::class.java.getDeclaredField("currentWord").apply { isAccessible = true }
         println("FLOW lines=${ad.itemCount} currentLine=${ad.currentLine} currentWord=${cw.get(ad)} follow=${ad.follow}")
+        val dt = MainActivity::class.java.getDeclaredMethod("diagnosticsText").apply { isAccessible = true }
+        println("DIAG>>>\n" + (dt.invoke(a) as String).substringBefore("REGISTRO") + "<<<DIAG")
         // open the "A" options in the panel bar
         a.findViewById<View>(R.id.btn_a).performClick()
         ShadowLooper.idleMainLooper(600, TimeUnit.MILLISECONDS)
