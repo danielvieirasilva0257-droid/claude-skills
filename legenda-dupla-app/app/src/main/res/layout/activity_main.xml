@@ -116,6 +116,17 @@
                 android:textSize="12sp"
                 android:visibility="gone" />
 
+            <!-- 0..100% of the video the AI has processed -->
+            <ProgressBar
+                android:id="@+id/ai_progress"
+                style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:max="100"
+                android:progressBackgroundTint="#33FFC857"
+                android:progressTint="@color/accent"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/ad_banner"
                 android:layout_width="match_parent"

@@ -59,7 +59,7 @@ class AiFlowTest {
         // wait for the model to load (preload starts on "page")
         repeat(40) { note(); if (ai.state.contains("pronta")) return@repeat; Thread.sleep(250); ShadowLooper.idleMainLooper(100, TimeUnit.MILLISECONDS) }
         note()
-        handle(a, "time", JSONObject("""{"t":0.0,"p":true,"ad":false,"r":1}"""))
+        handle(a, "time", JSONObject("""{"t":0.0,"p":true,"ad":false,"r":1,"d":23.5}"""))
         // the page sends the chunks as the player buffers them (ahead of playback)
         val msgs = JSONArray(File(fixture).readText())
         for (i in 0 until msgs.length()) {
@@ -99,9 +99,11 @@ class AiFlowTest {
         // the very last word of the recording (audio cut right after it) is the known weak spot
         val body = errs.dropLast(1)
         assertTrue("word time errors $errs", body.all { it <= 250 } && body.average() <= 120)
-        assertTrue(states.any { it.contains("processando") } && states.any { it.contains("processada") })
+        println("AIFLOW percent=${ai.percent()}")
+        assertTrue(states.any { it.contains("processando") } && states.any { it.contains("processado ✓") })
+        assertTrue(ai.percent() == 100)
         // photo of the panel with the AI strip
-        handle(a, "time", JSONObject("""{"t":15.9,"p":false,"ad":false,"r":1}"""))
+        handle(a, "time", JSONObject("""{"t":15.9,"p":false,"ad":false,"r":1,"d":23.5}"""))
         ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
         val root = a.window.decorView
         val bmp = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)

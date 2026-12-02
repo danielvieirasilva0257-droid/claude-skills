@@ -429,7 +429,7 @@
     if (!v) return;
     var ad = isAd();
     if (ad !== ld.wasAd) { ld.wasAd = ad; log(ad ? 'Anúncio começou' : 'Anúncio terminou'); }
-    post('time', { t: v.currentTime, p: v.paused || v.ended || v.readyState < 3, ad: ad, r: v.playbackRate || 1 });
+    post('time', { t: v.currentTime, p: v.paused || v.ended || v.readyState < 3, ad: ad, r: v.playbackRate || 1, d: (!ad && isFinite(v.duration)) ? v.duration : 0 });
   }
   function reportRect() {
     var el = document.querySelector('#player-container-id') || document.querySelector('.player-container') || player();

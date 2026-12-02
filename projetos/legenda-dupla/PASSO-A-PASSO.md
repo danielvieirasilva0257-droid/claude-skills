@@ -385,3 +385,14 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
 ### O que só o celular responde
 - Se o YouTube real entrega o áudio via MediaSource na página principal.
 - A velocidade do Whisper base no aparelho.
+
+## 02/12/2026: versão 0.5.2 (andamento da IA de 0 a 100% do vídeo)
+
+- **Pedido do Daniel:** "mostre de 0 a 100% do vídeo".
+- **O que foi feito:**
+  - O `bridge.js` manda a duração do vídeo (`d`) junto com o tempo; durante o anúncio manda 0.
+  - O `AiTiming.percent()` soma os trechos já processados (unindo os que se sobrepõem) e divide pela duração.
+  - **Estados novos:** "IA: processando a fala… 47% do vídeo pronto" e "IA: 100% do vídeo processado ✓ (44 palavras)".
+  - Embaixo da faixa entra uma **barra de progresso** de 3 dp (`ai_progress`), que também mostra o download do modelo. A etiqueta da tela cheia e o ⓘ mostram a porcentagem.
+- **Teste ponta a ponta:** foi de 0% → 47% → 66% → 100%. Os erros de tempo continuam os mesmos (0–110 ms).
+- **Limite:** a IA só processa o que o player já carregou adiantado (em geral de 1 a 2 minutos à frente). Num vídeo longo, a porcentagem sobe conforme o vídeo toca; não chega a 100% logo no começo.

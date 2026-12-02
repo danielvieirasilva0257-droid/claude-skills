@@ -299,6 +299,8 @@ class MainActivity : Activity() {
                 }
                 if (ad) return // the time belongs to the ad: keep the subtitles where the video stopped
                 lastT = d.optDouble("t", 0.0)
+                val dur = (d.optDouble("d", 0.0) * 1000).toLong()
+                if (dur > 0 && dur != ai.durationMs) ai.durationMs = dur
                 lastAt = SystemClock.uptimeMillis()
                 playing = !d.optBoolean("p", true)
                 rate = d.optDouble("r", 1.0)
@@ -378,9 +380,15 @@ class MainActivity : Activity() {
     /** AI state on screen: a strip under the panel bar (portrait) and a small pill (fullscreen). */
     private fun showAiState(st: String) {
         val bar = findViewById<TextView>(R.id.ai_bar)
-        if (!aiActive() && !ai.downloading) { bar.visibility = View.GONE; fs.setAiState(null); return }
+        if (!aiActive() && !ai.downloading) {
+            bar.visibility = View.GONE; findViewById<View>(R.id.ai_progress).visibility = View.GONE; fs.setAiState(null); return
+        }
         bar.text = "◆ " + st.removePrefix("IA: ").replaceFirstChar { it.uppercase() }
         bar.visibility = View.VISIBLE
+        val pb = findViewById<android.widget.ProgressBar>(R.id.ai_progress)
+        val pct = ai.percent()
+        pb.visibility = if (pct >= 0) View.VISIBLE else View.GONE
+        if (pct >= 0) pb.progress = pct
         fs.setAiState(st)
     }
 
@@ -388,6 +396,7 @@ class MainActivity : Activity() {
         val bar = findViewById<TextView>(R.id.ai_bar)
         bar.text = "◆ Baixando a IA… $pct%"
         bar.visibility = View.VISIBLE
+        findViewById<android.widget.ProgressBar>(R.id.ai_progress).apply { visibility = View.VISIBLE; progress = pct }
     }
 
     private fun aiStatusText(): String = when {
@@ -644,7 +653,7 @@ class MainActivity : Activity() {
             !WhisperEngine.available -> "indisponível neste celular (precisa de 64 bits)"
             !prefs.getBoolean("ai_timing", false) -> "desligado"
             !ai.modelReady() -> if (ai.downloading) "baixando o modelo…" else "modelo não baixado"
-            else -> ai.state + String.format(Locale("pt", "BR"), " · áudio recebido %.0f s · analisado %.0f s · %d palavras ouvidas · %d linhas ajustadas · última: %s",
+            else -> ai.state + (if (ai.percent() >= 0) " · ${ai.percent()}% do vídeo processado" else "") + String.format(Locale("pt", "BR"), " · áudio recebido %.0f s · analisado %.0f s · %d palavras ouvidas · %d linhas ajustadas · última: %s",
                 ai.receivedMs / 1000.0, ai.analysedMs / 1000.0, ai.heardWords, aiLines, ai.lastRunInfo.ifEmpty { "—" })
         })
         val checked = lines.filter { it.ptMapGlossed }

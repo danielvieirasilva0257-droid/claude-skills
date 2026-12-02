@@ -61,6 +61,25 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
     private var watchingSince = 0L
     private fun say(st: String) { if (st != state) { state = st; onState?.invoke(st) } }
 
+    /** Length of the video (ms), from the player; 0 = unknown. */
+    var durationMs = 0L
+
+    /** How much of the whole video the AI has already processed, 0..100 (-1 = length unknown). */
+    fun percent(): Int {
+        if (durationMs <= 0) return -1
+        val iv = processed.sortedBy { it[0] }
+        var covered = 0L
+        var curA = -1L
+        var curB = -1L
+        for (p in iv) {
+            if (p[0] > curB) { if (curB > curA) covered += curB - curA; curA = p[0]; curB = p[1] } else if (p[1] > curB) curB = p[1]
+        }
+        if (curB > curA) covered += curB - curA
+        return (covered * 100 / durationMs).toInt().coerceIn(0, 100)
+    }
+
+    private fun pctText(): String { val p = percent(); return if (p < 0) "" else "$p% do vídeo" }
+
     /** Load the model into memory right away (so the user sees it is working) instead of at the first audio. */
     fun preload() {
         if (!WhisperEngine.available || !modelReady() || loaded) return
@@ -127,6 +146,7 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
     fun reset(newVid: String?) {
         vid = newVid
         processedUpTo = -1L
+        durationMs = 0L
         watchingSince = SystemClock.uptimeMillis()
         if (loaded) say("IA: pronta, ouvindo o áudio do vídeo…")
         pieces.clear(); processed.clear(); heard.clear()
@@ -213,7 +233,7 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
         val pcm = extract(a, b) ?: run { processed.add(longArrayOf(a, b)); return }
         val prompt: String? = null
         busy = true
-        say(String.format(java.util.Locale.US, "IA: processando a fala (%d–%d s)…", a / 1000, b / 1000))
+        say(if (percent() >= 0) "IA: processando a fala… ${pctText()} pronto" else String.format(java.util.Locale.US, "IA: processando a fala (%d–%d s)…", a / 1000, b / 1000))
         val t0 = SystemClock.uptimeMillis()
         worker.execute {
             var words: List<WhisperEngine.Heard> = emptyList()
@@ -238,7 +258,8 @@ class AiTiming(private val ctx: Context, private val log: (String) -> Unit) {
                 heardWords += keep.size
                 lastRunInfo = String.format(java.util.Locale.US, "%.1f s de áudio em %.1f s", (b - a) / 1000.0, took / 1000.0)
                 log("IA: ${keep.size} palavras ouvidas entre ${a / 1000}s e ${b / 1000}s ($lastRunInfo)")
-                say(String.format(java.util.Locale.US, "IA: fala processada ✓ até %d s (%d palavras)", processedUpTo / 1000, heardWords))
+                say(if (percent() >= 0) "IA: ${pctText()} processado ✓ ($heardWords palavras)"
+                    else String.format(java.util.Locale.US, "IA: fala processada ✓ até %d s (%d palavras)", processedUpTo / 1000, heardWords))
                 onWords?.invoke(runVid, a, b)
             }
         }
