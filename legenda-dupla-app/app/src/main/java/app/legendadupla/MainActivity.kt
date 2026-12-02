@@ -210,6 +210,10 @@ class MainActivity : Activity() {
             h.endsWith("gstatic.com") || h.endsWith("googleusercontent.com") || h.endsWith("ytimg.com")
 
     inner class Bridge {
+        /** Read by the page script at start: remove ads? (Settings > Bloquear anúncios, off by default) */
+        @JavascriptInterface
+        fun adblockOn(): Boolean = prefs.getBoolean("adblock", false)
+
         @JavascriptInterface
         fun post(type: String, json: String) {
             runOnUiThread {
@@ -464,6 +468,8 @@ class MainActivity : Activity() {
         StyleDialog(this, prefs, style,
             getFollow = { adapter.follow },
             setFollow = { f -> setFollow(f) },
+            getAdblock = { prefs.getBoolean("adblock", false) },
+            setAdblock = { on -> prefs.edit().putBoolean("adblock", on).apply(); log("Bloqueio de anúncios: " + (if (on) "ligado" else "desligado")); web.reload() },
             getTrMode = { translationMode() }, setTrMode = { m -> prefs.edit().putString("tr_mode", m).apply(); applyTranslationMode() },
             getSync = { syncMs }, setSync = { v -> setSync(v) },
             onChanged = { adapter.styleChanged(); fs.refresh(); pOpts.refresh() },
@@ -541,6 +547,7 @@ class MainActivity : Activity() {
         appendLine("Faixas: $tracksState")
         appendLine("Tradução: $ptState")
         appendLine(syncLabel())
+        appendLine("Bloqueio de anúncios: " + if (prefs.getBoolean("adblock", false)) "ligado" else "desligado")
         val checked = lines.filter { it.ptMapGlossed }
         if (checked.isNotEmpty()) {
             val en = checked.sumOf { it.words.size }

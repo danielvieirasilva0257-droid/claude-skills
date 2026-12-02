@@ -34,28 +34,135 @@
   function notePlayerJson(j) {
     try { if (j && j.videoDetails && j.videoDetails.videoId) ld.prs[j.videoDetails.videoId] = j; } catch (e) {}
   }
+  // ---------- stealth: our wrappers answer toString() like Chrome's native functions ----------
+  var nativeOf = new WeakMap();
+  var origToString = Function.prototype.toString;
+  function cloak(wrapper, original) { try { nativeOf.set(wrapper, original); } catch (e) {} return wrapper; }
+  var toStringWrap = function toString() {
+    var o = nativeOf.get(this);
+    return origToString.call(o || this);
+  };
+  cloak(toStringWrap, origToString);
+  try { Function.prototype.toString = toStringWrap; } catch (e) {}
+
+  // ---------- optional ad removal (Settings > Bloquear anúncios), same method as uBlock Origin ----------
+  // Nothing is blocked on the network (that is what gets detected): the ad fields are removed
+  // from the data the player receives, so it simply has no ad to play.
+  var AB = false;
+  try { AB = !!(A.adblockOn && A.adblockOn()); } catch (e) {}
+  ld.adblock = AB;
+  ld.removed = 0;
+  var AD_KEYS = ['adPlacements', 'playerAds', 'adSlots', 'adBreakHeartbeatParams'];
+  var AD_RENDERERS = ['adSlotRenderer', 'promotedSparklesWebRenderer', 'promotedSparklesTextSearchRenderer', 'promotedVideoRenderer',
+    'compactPromotedVideoRenderer', 'displayAdRenderer', 'inFeedAdLayoutRenderer', 'searchPyvRenderer', 'bannerPromoRenderer',
+    'statementBannerRenderer', 'adActionInterstitialRenderer', 'compactPromotedItemRenderer', 'mealbarPromoRenderer'];
+  function isAdItem(x) {
+    if (!x || typeof x !== 'object') return false;
+    for (var i = 0; i < AD_RENDERERS.length; i++) if (x[AD_RENDERERS[i]]) return true;
+    var inner = (x.richItemRenderer && x.richItemRenderer.content) || (x.richSectionRenderer && x.richSectionRenderer.content);
+    if (inner && isAdItem(inner)) return true;
+    var sec = x.itemSectionRenderer && x.itemSectionRenderer.contents;
+    if (sec && sec.length === 1 && isAdItem(sec[0])) return true;
+    return false;
+  }
+  function prune(o, depth) {
+    if (!o || typeof o !== 'object' || depth > 40) return o;
+    if (Array.isArray(o)) {
+      for (var i = o.length - 1; i >= 0; i--) {
+        if (isAdItem(o[i])) { o.splice(i, 1); ld.removed++; } else prune(o[i], depth + 1);
+      }
+      return o;
+    }
+    for (var k = 0; k < AD_KEYS.length; k++) if (AD_KEYS[k] in o) { delete o[AD_KEYS[k]]; ld.removed++; }
+    // the "ad blockers violate YouTube's Terms" pop-up
+    if (o.auxiliaryUi && o.auxiliaryUi.messageRenderers && o.auxiliaryUi.messageRenderers.enforcementMessageViewModel) {
+      delete o.auxiliaryUi.messageRenderers.enforcementMessageViewModel; ld.removed++;
+    }
+    // Shorts ads
+    if (o.adClientParams && o.adClientParams.isAd) { o.adClientParams.isAd = false; }
+    for (var key in o) { if (Object.prototype.hasOwnProperty.call(o, key) && o[key] && typeof o[key] === 'object') prune(o[key], depth + 1); }
+    return o;
+  }
+  function wantsPrune(url) {
+    return AB && /\/youtubei\/v1\/(player|next|browse|search|reel)/.test(url);
+  }
+  if (AB) {
+    // first page load: the page assigns these globals from inline scripts
+    ['ytInitialPlayerResponse', 'ytInitialData', 'ytInitialReelWatchSequenceResponse'].forEach(function (name) {
+      var val;
+      try {
+        Object.defineProperty(window, name, {
+          configurable: true,
+          get: function () { return val; },
+          set: function (v) { val = prune(v, 0); }
+        });
+      } catch (e) {}
+    });
+    // data parsed from strings anywhere in the page
+    var origParse = JSON.parse;
+    var parseWrap = function parse() {
+      var r = origParse.apply(this, arguments);
+      try { if (r && typeof r === 'object' && (r.adPlacements || r.playerAds || r.adSlots || r.playerResponse || r.auxiliaryUi)) prune(r, 0); } catch (e) {}
+      return r;
+    };
+    JSON.parse = cloak(parseWrap, origParse);
+    log('Bloqueio de anúncios: ligado');
+  }
+
   if (origFetch) {
-    window.fetch = function (input) {
+    var fetchWrap = function fetch(input) {
       var url = '';
       try { url = typeof input === 'string' ? input : (input && input.url) || ''; } catch (e) {}
       noteTimedtext(url);
       var p = origFetch.apply(this, arguments);
+      if (wantsPrune(url)) {
+        p = p.then(function (r) {
+          return r.clone().text().then(function (txt) {
+            try {
+              var j = JSON.parse(txt); // pruned by the JSON.parse hook
+              prune(j, 0);
+              return new Response(JSON.stringify(j), { status: r.status, statusText: r.statusText, headers: r.headers });
+            } catch (e) { return r; }
+          }, function () { return r; });
+        });
+      }
       if (url.indexOf('/youtubei/v1/player') !== -1) {
         p.then(function (r) { return r.clone().json(); }).then(notePlayerJson).catch(function () {});
       }
       return p;
     };
+    window.fetch = cloak(fetchWrap, origFetch);
   }
   var origOpen = XMLHttpRequest.prototype.open;
-  XMLHttpRequest.prototype.open = function (m, u) {
+  var rtDesc = Object.getOwnPropertyDescriptor(XMLHttpRequest.prototype, 'responseText');
+  var rDesc = Object.getOwnPropertyDescriptor(XMLHttpRequest.prototype, 'response');
+  var openWrap = function open(m, u) {
     try {
       noteTimedtext(u);
-      if (String(u).indexOf('/youtubei/v1/player') !== -1) {
+      var su = String(u);
+      if (su.indexOf('/youtubei/v1/player') !== -1) {
         this.addEventListener('load', function () { try { notePlayerJson(JSON.parse(this.responseText)); } catch (e) {} });
+      }
+      if (wantsPrune(su) && rtDesc && rtDesc.get) {
+        var xhr = this, cache = null;
+        var pruned = function () {
+          var raw = rtDesc.get.call(xhr);
+          if (xhr.readyState !== 4 || !raw) return raw;
+          if (cache === null) { try { cache = JSON.stringify(prune(JSON.parse(raw), 0)); } catch (e) { cache = raw; } }
+          return cache;
+        };
+        Object.defineProperty(xhr, 'responseText', { configurable: true, get: pruned });
+        if (rDesc && rDesc.get) Object.defineProperty(xhr, 'response', { configurable: true, get: function () {
+          var t = xhr.responseType;
+          if (t === '' || t === 'text') return pruned();
+          if (t === 'json') { try { return JSON.parse(pruned()); } catch (e) { return rDesc.get.call(xhr); } }
+          return rDesc.get.call(xhr);
+        } });
       }
     } catch (e) {}
     return origOpen.apply(this, arguments);
   };
+  XMLHttpRequest.prototype.open = cloak(openWrap, origOpen);
 
   // ---------- helpers ----------
   function player() { return document.getElementById('movie_player'); }
@@ -249,7 +356,14 @@
     if (c !== ld.lastCtl) { ld.lastCtl = c; post('ctl', { v: c }); }
   }, 250);
 
+  function skipIfPossible() {
+    if (!AB || !isAd()) return;
+    var b = document.querySelector('.ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-skip-ad-button, button[class*="skip-ad"], .ytm-ad-skip-button');
+    if (b && b.getClientRects().length > 0) { b.click(); log('Anúncio pulado'); }
+  }
+
   function tick() {
+    skipIfPossible();
     var vid = videoIdFromUrl();
     if (vid !== ld.vid) {
       ld.vid = vid; ld.lengthSec = 0; ld.wasAd = false; ld.token = null; ld.pendingVid = null; ld.lastRect = -1;

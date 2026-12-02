@@ -264,3 +264,38 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
   - Cada palavra vem marcada: ✓ exato (legenda automática), ≈ emprestado (`Word.borrowed`, palavra falada vizinha) ou ~ estimado.
   - Conferido no `AppFlowTest`, que imprime o texto do ⓘ.
 - **Próximo passo:** com o ⓘ copiado no momento do erro, mais o que estava sendo falado, corrigir a causa certa.
+
+## 02/12/2026: versão 0.4.0 (bloqueio de anúncios opcional)
+
+- **Pedido do Daniel:** pesquisar o melhor bloqueador de anúncios "indetectável" e pôr no app, com liga/desliga só nas configurações.
+- Isso **muda o combinado do início** ("não bloquear propaganda"), por decisão dele, para uso pessoal.
+- **Antes de vender:** desligar ou tirar, porque bloquear anúncio impede a publicação na Play Store e vai contra os termos do YouTube.
+
+### Pesquisa (02/12/2026)
+- **Método atual do uBlock Origin no YouTube:** não bloqueia endereços na rede, porque bloquear `pagead`/`stats/ads` é o que denuncia o bloqueador. Ele **apaga os campos de anúncio** da resposta do player (`json-prune` de `playerResponse.adPlacements`, `playerAds`, `adSlots`, inclusive no m.youtube.com) e troca as strings no `/youtubei/v1/player`.
+- **Shorts:** o uBlock apaga `adClientParams.isAd`.
+- **Limite conhecido:** o YouTube testa **anúncio costurado no próprio vídeo** (SSAI), que nenhum bloqueador de lista consegue tirar. O uBlock pula esses anúncios quando começam.
+- **Fontes:**
+  - lista de filtros do uBlock: https://ublockorigin.github.io/uAssets/filters/filters.txt (não deu para abrir daqui: host fora da rede do container; as regras vieram pela busca);
+  - AdGuard sobre o YouTube: https://adguard.com/en/article/how-to-block-ads-on-youtube.html;
+  - TechRadar sobre SSAI: https://www.techradar.com/pro/youtubes-server-side-ad-insertion-complicates-ad-blocking-efforts;
+  - AdHole: https://adhole.fr/blog/youtube-ad-blocker-not-working/.
+
+### Como foi feito (`bridge.js`, só se `LDAndroid.adblockOn()` for true)
+- **Remoção dos campos:** a função `prune` apaga `adPlacements`, `playerAds`, `adSlots` e `adBreakHeartbeatParams`, o aviso `auxiliaryUi.messageRenderers.enforcementMessageViewModel` ("bloqueadores violam os termos") e marca `adClientParams.isAd` dos Shorts como falso.
+- **Feed e busca:** tira os itens de anúncio (`adSlotRenderer`, `promotedSparklesWebRenderer`, `promotedVideoRenderer` e outros).
+- **Onde a remoção é aplicada:**
+  - `ytInitialPlayerResponse`, `ytInitialData` e `ytInitialReelWatchSequenceResponse` (armadilha `defineProperty` antes do script da página);
+  - `JSON.parse`;
+  - respostas de `fetch` e `XMLHttpRequest` (`responseText`/`response`) de `/youtubei/v1/player|next|browse|search|reel`.
+- **Disfarce, sempre ligado:** `fetch`, `XMLHttpRequest.open`, `JSON.parse` e o próprio `Function.prototype.toString` respondem `toString()` como código nativo do Chrome (WeakMap embrulho → original). Isso vale também para os interceptadores de legenda que já existiam.
+- **Pular sozinho:** se mesmo assim um anúncio tocar, o app toca no botão "Pular" quando ele aparece (como um toque do usuário).
+- **Configurações:** a tela do "Mais…" virou "Configurações", com a seção "Bloquear anúncios do YouTube" (desligado por padrão). Ao mudar, a página recarrega. O ⓘ mostra o estado.
+
+### Testes
+- `tools/adblock-mock-test.js` (Playwright, página falsa do YouTube): com o bloqueio **desligado** nada muda; **ligado**, os anúncios somem no primeiro carregamento, no `fetch`, no `XHR`, no feed e na busca. As quatro funções aparecem como nativas e a legenda continua funcionando.
+- 16 testes do Android passando.
+
+### Aprendizado
+- O jeito "indetectável" de hoje é **não bloquear nada na rede** e só limpar os dados que o player recebe, com os interceptadores disfarçados de funções nativas.
+- Nada é garantido: o YouTube muda o site e o player com frequência.

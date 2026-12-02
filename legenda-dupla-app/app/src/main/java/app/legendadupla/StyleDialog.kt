@@ -26,6 +26,8 @@ class StyleDialog(
     private val style: SubStyle,
     private val getFollow: () -> Boolean,
     private val setFollow: (Boolean) -> Unit,
+    private val getAdblock: () -> Boolean,
+    private val setAdblock: (Boolean) -> Unit,
     private val getTrMode: () -> String,
     private val setTrMode: (String) -> Unit,
     private val getSync: () -> Int,
@@ -101,12 +103,16 @@ class StyleDialog(
         root.addView(syncRow)
         root.addView(small("Se a palavra acende antes da fala, toque em +. Se acende depois, em −."))
 
+        section(root, "Bloquear anúncios do YouTube")
+        root.addView(chips(listOf("Desligado" to 0, "Ligado" to 1), { if (getAdblock()) 1 else 0 }) { setAdblock(it == 1) })
+        root.addView(small("Tira os anúncios dos dados que o player recebe (mesmo método do uBlock Origin) e pula sozinho os que passarem. A página recarrega ao mudar. O YouTube pode mudar e algum anúncio voltar a aparecer."))
+
         val tut = chip("Ver o tutorial de novo").apply { setTextColor(style.hl) }
         root.addView(tut, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)).apply { topMargin = dp(18) })
 
         refreshAll()
         val dlg = AlertDialog.Builder(a)
-            .setTitle("Cores e estilo da legenda")
+            .setTitle("Configurações")
             .setView(ScrollView(a).apply { addView(root) })
             .setNeutralButton("Padrão") { _, _ ->
                 prefs.edit().remove("st_hl").remove("st_mode").remove("st_en").remove("st_pt").remove("fs_bg").apply()
