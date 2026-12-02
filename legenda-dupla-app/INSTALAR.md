@@ -1,8 +1,8 @@
-# Legenda Dupla 0.4.0 (protótipo): como instalar e testar
+# Legenda Dupla 0.5.0 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.4.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.5.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -16,6 +16,11 @@ Para instalar uma versão nova depois, é só abrir o APK novo por cima. Não pr
 - Embaixo do vídeo aparece o painel escuro com a **legenda dupla**: inglês em branco e português em amarelo. A linha que está tocando fica destacada e a palavra falada fica marcada em amarelo.
 - **Toque em qualquer palavra em inglês:** o vídeo volta para o momento em que ela é falada e continua tocando. Ele não pausa no fim da frase.
 - **Durante a propaganda,** aparece uma faixa amarela "Anúncio passando" no painel. A legenda fica parada no ponto onde o vídeo parou e volta sozinha quando o anúncio termina. O toque nas palavras fica desligado durante o anúncio.
+- **Tempo das palavras pela IA (opcional):** "A ‹" → "Mais…" (Configurações) → "Tempo das palavras pela IA" → Ligado.
+  - Na primeira vez, o app baixa o modelo grátis da IA (Whisper, uns 60 MB; use Wi-Fi). Depois a página recarrega.
+  - A IA ouve o áudio que o player já carregou na frente e acerta o momento de cada palavra quando o YouTube só dá o tempo da frase. Quando o YouTube já dá o tempo exato, ela fica parada.
+  - Precisa de celular de 64 bits e gasta mais bateria.
+  - No ⓘ, as palavras com ◆ tiveram o tempo ouvido pela IA.
 - **Bloquear anúncios (opcional):** "A ‹" → "Mais…" (Configurações) → "Bloquear anúncios do YouTube" → Ligado. Vem desligado. A página recarrega ao mudar. Se algum anúncio passar, o app toca em "Pular" sozinho quando o botão aparece.
 - **Toque em qualquer ponto da linha em inglês:** cada palavra tem uma área de toque invisível que vai até a metade do espaço até a vizinha, então palavras curtas ("a", "I", "to") também pegam.
 - **Arraste a barra do painel** (onde fica o texto de status) para baixo se quiser ver mais da página. O painel nunca sobe por cima do vídeo. Um toque rápido nela recolhe ou abre o painel, o que ajuda a ver comentários e vídeos relacionados.

@@ -299,3 +299,48 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 ### Aprendizado
 - O jeito "indetectável" de hoje é **não bloquear nada na rede** e só limpar os dados que o player recebe, com os interceptadores disfarçados de funções nativas.
 - Nada é garantido: o YouTube muda o site e o player com frequência.
+
+## 02/12/2026: versão 0.5.0 ("Tempo pela IA": Whisper ouve o áudio adiantado do player)
+
+- **Pedido do Daniel:** acertar o tempo das palavras com IA, de graça, lendo o áudio que o player já carregou antes. A Fase 2 (criar legenda para vídeo sem legenda) fica **para depois**.
+- **Pesquisa:** `reports/Legenda Dupla - legenda por IA (pesquisa 2026-12-02).md`. Resumo: o CapCut usa o reconhecimento de fala da ByteDance na nuvem; o equivalente grátis no celular é o Whisper (whisper.cpp, MIT).
+
+### Como foi feito
+1. **whisper.cpp no app**
+   - **Código:** `app/src/main/cpp/whisper/` é uma cópia enxuta (só CPU, 6,6 MB, MIT), feita a partir do commit `1978877` de 01/12/2026, clonado de github.com/ggml-org/whisper.cpp. Origem em `ORIGEM.txt`.
+   - **Biblioteca:** `ld_words.cpp` e `ld_jni.cpp` geram a `libldwhisper.so`, compilada pelo CMake + NDK 27.2, só para arm64. Ela ocupa 1,7 MB no APK.
+   - **Parâmetros:** `token_timestamps=true`, `max_len=1` e `split_on_word=true`, para ter uma palavra por segmento, cada uma com início e fim. O texto da legenda vai como `initial_prompt`, para o Whisper ouvir as mesmas palavras.
+   - **Correção do Whisper (`snap_onsets`):** depois de uma pausa, ele começa a palavra cedo demais e "engole" o silêncio. O app mede o volume em quadros de 10 ms e move o início de cada palavra para o primeiro quadro com voz. No áudio do JFK: "what" 4,70 → 5,42 s (correto).
+   - **Modelo:** `ggml-base.en-q5_1.bin` (59,7 MB), baixado do huggingface.co/ggerganov/whisper.cpp só quando o usuário liga a opção.
+   - **Por que base e não tiny:** o tiny errou o "ask" (2,09 em vez de 3,29). No computador de 4 núcleos, 11 s de áudio levam 0,9 s com o base e 0,4 s com o tiny.
+2. **Áudio adiantado (`bridge.js`, só com a opção ligada)**
+   - O app embrulha `MediaSource.addSourceBuffer` (só os de `audio/*`) e `SourceBuffer.appendBuffer`, ambos disfarçados de nativos. Ele guarda o segmento de início (WebM com EBML `1A45DFA3`, MP4 com `ftyp`) e copia cada pedaço.
+   - No `updateend`, a diferença do `buffered` mostra quais segundos o pedaço acrescentou.
+   - O áudio é decodificado com `OfflineAudioContext` já a 16 kHz, mono, e vai para o app em base64 (Int16).
+   - Anúncios não são copiados.
+3. **`AiTiming.kt`**
+   - Guarda o áudio por vídeo, em trechos contínuos.
+   - Roda o Whisper em janelas de até 25 s, a partir do ponto em que o vídeo está tocando (com 0,5 s de contexto antes e 0,8 s depois). Só guarda as palavras que começam dentro da janela.
+   - Espera ter 6 s de áudio, ou 4 s sem chegar áudio novo, antes de rodar.
+   - Descarta o áudio que ficou 2 min para trás.
+   - Não roda quando o YouTube já dá o tempo exato (`palavra`).
+4. **Encaixe:** as palavras ouvidas entram no mesmo `Captions.alignToAsr` que já casava a legenda escrita com a automática. As palavras ganham `Word.ai`; no ⓘ aparecem ◆ (ouvida) e ◇ (emprestada da IA), mais os números da IA.
+5. **Configurações:** seção "Tempo das palavras pela IA (Whisper, grátis, no celular)", com Desligado/Ligado e o estado do modelo. Ao ligar, o app baixa o modelo (o progresso aparece na barra do painel) e recarrega a página. A interface `LDAndroid.aiOn()` avisa o script da página.
+
+### Testes
+- **Whisper no computador:** `whost`, um programa de teste que usa o mesmo `ld_words.cpp`, rodado no `samples/jfk.wav`.
+- **`tools/audio-capture-mock-test.js`:** um player com MediaSource no Chromium, com o áudio do JFK em WebM/Opus e em MP4/AAC, cortado em pedaços de ~2 s.
+  - Os 6 pedaços chegaram nos segundos certos.
+  - O áudio remontado deu ao Whisper os mesmos tempos do original, com diferença de centésimos.
+  - Arquivos de teste: `ffmpeg -i jfk.wav -c:a libopus -cluster_time_limit 2000 -f webm a.webm` e `ffmpeg -i jfk.wav -c:a aac -movflags frag_keyframe+empty_moov+default_base_moof -frag_duration 2000000 a.mp4`.
+- **`CaptionsTest.aiWordsGiveSpokenTimesToSentenceOnlyCaptions`:** legenda só com tempo por frase + as palavras ouvidas de verdade pelo Whisper. Resultado: "ask" 3,29 s, "not" 4,03 s, "what" 5,42 s.
+- 17 testes Android e os 3 testes de página passando.
+
+### Comandos novos
+```bash
+yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1"
+```
+
+### Riscos que só o celular responde
+- **Formato do áudio:** se o YouTube entregar o áudio de outro jeito (por exemplo, MediaSource dentro de um Worker), o ⓘ vai mostrar "áudio recebido 0 s".
+- **Velocidade:** a do Whisper base no celular ainda não foi medida. O ⓘ mostra "X s de áudio em Y s".

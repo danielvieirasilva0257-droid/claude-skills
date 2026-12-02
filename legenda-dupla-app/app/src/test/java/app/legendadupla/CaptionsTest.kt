@@ -78,4 +78,25 @@ class CaptionsTest {
         assertEquals("really = misheard 'rarely', after the pause", 4000L, t[2])
         assertEquals(4400L, t[3])
     }
+
+    /** JFK sample: YouTube gives only sentence times; Whisper (base.en, real output) heard each word. */
+    @Test fun aiWordsGiveSpokenTimesToSentenceOnlyCaptions() {
+        val manual = """{"events":[
+          {"tStartMs":0,"dDurationMs":5000,"segs":[{"utf8":"And so, my fellow Americans,\nask not"}]},
+          {"tStartMs":5000,"dDurationMs":6000,"segs":[{"utf8":"what your country can do for you, ask what you can do for your country."}]}]}"""
+        val lines = Captions.build(null, manual, null).lines
+        // estimated first: "ask" of line 1 would light long before JFK says it (3.29 s)
+        val heard = ("And@0.00 so@0.33 my@0.69 fellow@0.73 Americans,@1.37 ask@3.29 not@4.03 what@5.42 your@5.65 country@5.97 " +
+            "can@6.26 do@6.60 for@6.80 you,@7.01 ask@8.23 what@8.64 you@8.91 can@9.04 do@9.32 for@9.45 your@9.76 country.@9.84")
+            .split(" ").map { val (w, t) = it.split("@"); Word(w, (t.toDouble() * 1000).toLong(), true) }
+        Captions.alignToAsr(lines, heard)
+        val t = lines.flatMap { it.words }.associate { it.text.lowercase().trim(',', '.') + "#" + it.startMs to it.startMs }
+        val byWord = lines.flatMap { it.words }.map { it.text.lowercase().trim(',', '.') to it.startMs }
+        assertEquals(3290L, byWord.first { it.first == "ask" }.second)
+        assertEquals(4030L, byWord.first { it.first == "not" }.second)
+        assertEquals(5420L, byWord.first { it.first == "what" }.second)
+        assertEquals(8230L, byWord.filter { it.first == "ask" }[1].second)
+        assertTrue(lines.flatMap { it.words }.all { it.timed })
+        assertTrue(t.isNotEmpty())
+    }
 }

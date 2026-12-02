@@ -26,6 +26,9 @@ class StyleDialog(
     private val style: SubStyle,
     private val getFollow: () -> Boolean,
     private val setFollow: (Boolean) -> Unit,
+    private val getAi: () -> Boolean,
+    private val setAi: (Boolean) -> Unit,
+    private val aiStatus: () -> String,
     private val getAdblock: () -> Boolean,
     private val setAdblock: (Boolean) -> Unit,
     private val getTrMode: () -> String,
@@ -102,6 +105,12 @@ class StyleDialog(
         refreshers.add { val v = getSync(); syncLbl.text = (if (v >= 0) "+" else "−") + String.format(Locale("pt", "BR"), "%.1f s", kotlin.math.abs(v) / 1000.0) }
         root.addView(syncRow)
         root.addView(small("Se a palavra acende antes da fala, toque em +. Se acende depois, em −."))
+
+        section(root, "Tempo das palavras pela IA (Whisper, grátis, no celular)")
+        root.addView(chips(listOf("Desligado" to 0, "Ligado" to 1), { if (getAi()) 1 else 0 }) { setAi(it == 1) })
+        val aiInfo = small("")
+        refreshers.add { aiInfo.text = aiStatus() + " A IA ouve o áudio que o player já carregou e acerta o momento de cada palavra quando o YouTube só dá o tempo da frase. Gasta mais bateria. A página recarrega ao mudar." }
+        root.addView(aiInfo)
 
         section(root, "Bloquear anúncios do YouTube")
         root.addView(chips(listOf("Desligado" to 0, "Ligado" to 1), { if (getAdblock()) 1 else 0 }) { setAdblock(it == 1) })

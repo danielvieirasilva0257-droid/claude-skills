@@ -6,18 +6,23 @@ plugins {
 android {
     namespace = "app.legendadupla"
     compileSdk = 35
+    ndkVersion = "27.2.12479018"
 
     defaultConfig {
         applicationId = "app.legendadupla.prototipo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.4.0"
+        versionCode = 10
+        versionName = "0.5.0"
         // Phones are ARM; dropping x86 halves the size of the on-device translator library.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        // Whisper ("Tempo pela IA") only on 64-bit phones; on 32-bit the option says it is unavailable
+        externalNativeBuild { cmake { abiFilters("arm64-v8a"); arguments += listOf("-DCMAKE_BUILD_TYPE=Release", "-DANDROID_STL=c++_static") } }
     }
 
     packaging { jniLibs { useLegacyPackaging = true } }
+
+    externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
 
     signingConfigs {
         // Fixed debug key kept in the repo so every build can update the installed app

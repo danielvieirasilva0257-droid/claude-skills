@@ -164,6 +164,114 @@
   };
   XMLHttpRequest.prototype.open = cloak(openWrap, origOpen);
 
+  // ---------- "Tempo pela IA": copy the audio the player has already downloaded AHEAD ----------
+  // The player hands audio chunks to the browser (MediaSource). We keep a copy of each chunk
+  // (the player is not changed), find which seconds of the video it covers, decode it to
+  // 16 kHz mono and send it to the app, where Whisper finds when each word is spoken.
+  var AI = false;
+  try { AI = !!(A.aiOn && A.aiOn()); } catch (e) {}
+  ld.aiChunks = 0;
+  if (AI && window.MediaSource && window.SourceBuffer) {
+    var taps = new WeakMap();
+    var origAdd = MediaSource.prototype.addSourceBuffer;
+    MediaSource.prototype.addSourceBuffer = cloak(function addSourceBuffer(mime) {
+      var sb = origAdd.apply(this, arguments);
+      try {
+        if (/^audio\//i.test(String(mime))) {
+          var st = { init: null, pending: null, mime: String(mime) };
+          taps.set(sb, st);
+          sb.addEventListener('updateend', function () { try { segmentDone(st, sb); } catch (e) {} });
+          log('IA: ouvindo o áudio do player (' + String(mime).split(';')[0] + ')');
+        }
+      } catch (e) {}
+      return sb;
+    }, origAdd);
+    var origAppend = SourceBuffer.prototype.appendBuffer;
+    SourceBuffer.prototype.appendBuffer = cloak(function appendBuffer(data) {
+      var st = taps.get(this);
+      if (st) { try { segmentIn(st, this, data); } catch (e) {} }
+      return origAppend.apply(this, arguments);
+    }, origAppend);
+  }
+  function copyBytes(data) {
+    if (data instanceof ArrayBuffer) return new Uint8Array(data.slice(0));
+    return new Uint8Array(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength));
+  }
+  function isInitSegment(u8) {
+    if (u8.length > 4 && u8[0] === 0x1A && u8[1] === 0x45 && u8[2] === 0xDF && u8[3] === 0xA3) return true; // WebM (EBML)
+    if (u8.length > 8 && u8[4] === 0x66 && u8[5] === 0x74 && u8[6] === 0x79 && u8[7] === 0x70) return true; // MP4 'ftyp'
+    return false;
+  }
+  function rangesOf(sb) {
+    var out = [];
+    try { var b = sb.buffered; for (var i = 0; i < b.length; i++) out.push([b.start(i), b.end(i)]); } catch (e) {}
+    return out;
+  }
+  function segmentIn(st, sb, data) {
+    var u8 = copyBytes(data);
+    if (isInitSegment(u8)) {
+      // WebM: init + first cluster can come together; keep the header part as init
+      st.init = u8; st.pending = { bytes: null, before: rangesOf(sb), vid: ld.vid, initOnly: true, raw: u8 };
+      return;
+    }
+    if (isAd()) { st.pending = null; return; } // don't transcribe ads
+    st.pending = { bytes: u8, before: rangesOf(sb), vid: ld.vid };
+  }
+  // which new seconds did this chunk add to the buffer?
+  function addedRange(before, after) {
+    for (var i = 0; i < after.length; i++) {
+      var a = after[i], grew = null, matched = false;
+      for (var j = 0; j < before.length; j++) {
+        var b = before[j];
+        if (b[0] <= a[1] + 0.05 && b[1] >= a[0] - 0.05) { // overlap
+          matched = true;
+          if (a[1] > b[1] + 0.05) grew = [Math.max(a[0], b[1]), a[1]];
+          else if (a[0] < b[0] - 0.05) grew = [a[0], b[0]];
+        }
+      }
+      if (!matched) return [a[0], a[1]];
+      if (grew) return grew;
+    }
+    return null;
+  }
+  var decodeChain = Promise.resolve();
+  function segmentDone(st, sb) {
+    var p = st.pending; st.pending = null;
+    if (!p || !p.vid || p.vid !== ld.vid) return;
+    var r = addedRange(p.before, rangesOf(sb));
+    var bytes = p.initOnly ? null : p.bytes;
+    if (p.initOnly) {
+      // an init segment that also carried media (WebM): decode it alone
+      if (!r) return;
+      bytes = new Uint8Array(0);
+    }
+    if (!r || r[1] - r[0] < 0.3 || !st.init) return;
+    var whole = new Uint8Array(st.init.length + bytes.length);
+    whole.set(st.init, 0); whole.set(bytes, st.init.length);
+    var vid = p.vid, start = r[0], dur = r[1] - r[0];
+    decodeChain = decodeChain.then(function () { return decodeAndSend(whole.buffer, vid, start, dur); }).catch(function () {});
+  }
+  function decodeAndSend(buf, vid, start, dur) {
+    var Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!Ctx) return;
+    var ctx = new Ctx(1, Math.max(16000, Math.ceil(16000 * (dur + 1))), 16000);
+    return ctx.decodeAudioData(buf).then(function (ab) {
+      if (vid !== ld.vid) return;
+      // decoded audio covers the whole data we gave; its END matches the end of the new range
+      var n = ab.length, ch = ab.numberOfChannels;
+      var mono = new Float32Array(n);
+      for (var c = 0; c < ch; c++) { var d = ab.getChannelData(c); for (var i = 0; i < n; i++) mono[i] += d[i] / ch; }
+      var want = Math.min(n, Math.round(dur * 16000));
+      var from = n - want; // keep only the new seconds
+      var i16 = new Int16Array(want);
+      for (var k = 0; k < want; k++) { var v = mono[from + k]; i16[k] = v < -1 ? -32768 : v > 1 ? 32767 : v * 32767; }
+      var bin = '', u = new Uint8Array(i16.buffer), CH = 0x8000;
+      for (var q = 0; q < u.length; q += CH) bin += String.fromCharCode.apply(null, u.subarray(q, q + CH));
+      ld.aiChunks++;
+      post('audio', { vid: vid, start: start, sr: 16000, pcm: btoa(bin) });
+    }, function (e) { log('IA: não consegui decodificar um pedaço de áudio (' + (e && e.message || e) + ')'); });
+  }
+
   // ---------- helpers ----------
   function player() { return document.getElementById('movie_player'); }
   // Ads play in the same <video>. Several signals, because the mobile site does not

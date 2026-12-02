@@ -6,6 +6,8 @@ import org.json.JSONObject
 class Word(val text: String, var startMs: Long, var timed: Boolean) {
     /** time borrowed from a nearby auto-caption word (not an exact match) */
     var borrowed = false
+    /** time came from the on-phone AI (Whisper) listening to the audio */
+    var ai = false
 }
 
 /** One subtitle line: English words + Portuguese translation. */
