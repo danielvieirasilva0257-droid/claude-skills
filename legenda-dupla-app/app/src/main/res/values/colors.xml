@@ -10,4 +10,5 @@
     <color name="accent">#FFC857</color>
     <color name="on_accent">#15171C</color>
     <color name="icon_bg">#15171C</color>
+    <color name="ad_bg">#FFC857</color>
 </resources>

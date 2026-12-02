@@ -51,6 +51,7 @@ class MainActivity : Activity() {
     private lateinit var header: View
     private lateinit var status: TextView
     private lateinit var list: RecyclerView
+    private lateinit var adBanner: TextView
     private lateinit var full: FrameLayout
     private lateinit var adapter: SubtitleAdapter
     private val translator by lazy { OfflineTranslator() }
@@ -95,6 +96,7 @@ class MainActivity : Activity() {
         header = findViewById(R.id.header)
         status = findViewById(R.id.status)
         list = findViewById(R.id.list)
+        adBanner = findViewById(R.id.ad_banner)
         full = findViewById(R.id.full)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -205,6 +207,8 @@ class MainActivity : Activity() {
                     lines = emptyList(); adapter.lines = lines
                     translator.cancel()
                     naturalWebPx = 0
+                    inAd = false; adBanner.visibility = View.GONE
+                    lastT = 0.0; playing = false
                     captionState = if (vid == null) "Fora de um vídeo." else "Procurando legendas…"
                     timingState = "—"; tracksState = "—"; ptState = "—"
                     if (vid != null) log("Vídeo aberto: $vid")
@@ -228,11 +232,13 @@ class MainActivity : Activity() {
             }
             "captions" -> if (d.optString("vid") == watchVid) onCaptions(d)
             "time" -> {
+                val ad = d.optBoolean("ad", false)
+                if (ad != inAd) { inAd = ad; adBanner.visibility = if (ad && watchVid != null) View.VISIBLE else View.GONE }
+                if (ad) return // the time belongs to the ad: keep the subtitles where the video stopped
                 lastT = d.optDouble("t", 0.0)
                 lastAt = SystemClock.uptimeMillis()
                 playing = !d.optBoolean("p", true)
                 rate = d.optDouble("r", 1.0)
-                inAd = d.optBoolean("ad", false)
             }
             "rect" -> {
                 val density = resources.displayMetrics.density

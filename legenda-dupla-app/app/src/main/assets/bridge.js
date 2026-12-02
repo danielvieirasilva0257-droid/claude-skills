@@ -12,7 +12,7 @@
   function log(m) { post('log', { m: String(m) }); }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  var ld = window.__ld = { vid: null, token: null, prs: {}, captured: null, pendingVid: null, waiter: null, video: null, lastRect: -1 };
+  var ld = window.__ld = { lengthSec: 0, wasAd: false, vid: null, token: null, prs: {}, captured: null, pendingVid: null, waiter: null, video: null, lastRect: -1 };
   var origFetch = window.fetch;
 
   // ---------- passive capture of what the player itself requests ----------
@@ -59,9 +59,17 @@
 
   // ---------- helpers ----------
   function player() { return document.getElementById('movie_player'); }
+  // Ads play in the same <video>. Several signals, because the mobile site does not
+  // always mark the player: CSS classes, ad UI pieces, or a duration that is not the video's.
   function isAd() {
     var mp = player();
-    return !!(mp && mp.classList && (mp.classList.contains('ad-showing') || mp.classList.contains('ad-interrupting')));
+    if (mp && mp.classList && (mp.classList.contains('ad-showing') || mp.classList.contains('ad-interrupting'))) return true;
+    if (document.querySelector('.ad-showing, .ad-interrupting')) return true;
+    var els = document.querySelectorAll('.ytp-ad-player-overlay, .ytp-ad-player-overlay-layout, .ytp-ad-preview-container, .ytp-ad-skip-button-container, .ytp-ad-text, .ytm-ad-overlay');
+    for (var i = 0; i < els.length; i++) if (els[i].getClientRects().length > 0) return true; // only visible ad UI counts
+    var v = ld.video;
+    if (v && ld.lengthSec > 0 && isFinite(v.duration) && v.duration > 0 && Math.abs(v.duration - ld.lengthSec) > 3) return true;
+    return false;
   }
   function videoIdFromUrl() {
     try {
@@ -152,6 +160,7 @@
       if (ld.token !== token) return;
     }
     if (!pr) { post('fail', { vid: vid, m: 'Não achei os dados do vídeo na página.' }); return; }
+    ld.lengthSec = parseInt((pr.videoDetails || {}).lengthSeconds || '0', 10) || 0; // 0 = live: duration check off
     var tracks = (((pr.captions || {}).playerCaptionsTracklistRenderer || {}).captionTracks) || [];
     post('tracks', { vid: vid, tracks: tracks.map(function (t) { return { lang: t.languageCode, kind: t.kind || 'manual', name: trackName(t), tr: !!t.isTranslatable }; }) });
     if (!tracks.length) { post('fail', { vid: vid, m: 'Este vídeo não tem legenda nenhuma.' }); return; }
@@ -193,7 +202,9 @@
   function sendTime() {
     var v = ld.video;
     if (!v) return;
-    post('time', { t: v.currentTime, p: v.paused || v.ended || v.readyState < 3, ad: isAd(), r: v.playbackRate || 1 });
+    var ad = isAd();
+    if (ad !== ld.wasAd) { ld.wasAd = ad; log(ad ? 'Anúncio começou' : 'Anúncio terminou'); }
+    post('time', { t: v.currentTime, p: v.paused || v.ended || v.readyState < 3, ad: ad, r: v.playbackRate || 1 });
   }
   function reportRect() {
     var el = document.querySelector('#player-container-id') || document.querySelector('.player-container') || player();
@@ -205,7 +216,7 @@
   function tick() {
     var vid = videoIdFromUrl();
     if (vid !== ld.vid) {
-      ld.vid = vid; ld.token = null; ld.pendingVid = null; ld.lastRect = -1;
+      ld.vid = vid; ld.lengthSec = 0; ld.wasAd = false; ld.token = null; ld.pendingVid = null; ld.lastRect = -1;
       post('page', { watch: !!vid, vid: vid });
       if (vid) loadFor(vid);
     }

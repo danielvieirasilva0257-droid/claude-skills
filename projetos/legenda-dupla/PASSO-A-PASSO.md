@@ -97,3 +97,19 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 
 ### Aprendizado
 - **Nunca redimensionar o WebView do YouTube durante o vídeo:** o player pausa ou trava. Para pôr coisas nossas na tela, use uma camada por cima da página, abaixo do player.
+
+## 02/12/2026: versão 0.1.2 (anúncio)
+
+### O que o Daniel viu
+- Durante o anúncio, a legenda andava como se fosse o vídeo.
+
+### Causa e correção
+- **Causa:** no site móvel, o anúncio toca no mesmo `<video>`. O app usava o `currentTime` do anúncio como tempo do vídeo. A detecção, que só olhava a classe `ad-showing` do `#movie_player`, não pegou no celular dele.
+- **Correção no `bridge.js`:** o `isAd()` agora usa 3 sinais:
+  - as classes `ad-showing` ou `ad-interrupting` em qualquer lugar da página;
+  - peças visíveis da interface de anúncio (`.ytp-ad-*`, só se estiverem na tela);
+  - **a duração do `<video>` diferente da duração do vídeo escolhido** (`videoDetails.lengthSeconds`, com mais de 3 s de diferença; desligado em live). Esse é o sinal mais forte.
+  - O registro ⓘ anota "Anúncio começou" e "Anúncio terminou".
+- **Correção no app:** durante o anúncio o tempo não é atualizado, então a legenda fica parada onde o vídeo parou. Aparece a faixa amarela "Anúncio passando. A legenda volta quando ele terminar." e o toque nas palavras fica desligado.
+- **Legenda do próprio anúncio:** não foi feita de propósito. Ela exigiria ler os dados do anúncio, o que é frágil e mexe na parte que o YouTube vigia, e muitos anúncios no Brasil nem são em inglês.
+- **Teste simulado:** anúncio pela duração detectado; uma peça de anúncio escondida não dispara alarme falso.
