@@ -113,3 +113,30 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 - **Correção no app:** durante o anúncio o tempo não é atualizado, então a legenda fica parada onde o vídeo parou. Aparece a faixa amarela "Anúncio passando. A legenda volta quando ele terminar." e o toque nas palavras fica desligado.
 - **Legenda do próprio anúncio:** não foi feita de propósito. Ela exigiria ler os dados do anúncio, o que é frágil e mexe na parte que o YouTube vigia, e muitos anúncios no Brasil nem são em inglês.
 - **Teste simulado:** anúncio pela duração detectado; uma peça de anúncio escondida não dispara alarme falso.
+
+## 02/12/2026: versão 0.2.0 (tela cheia e palavra em português acendendo)
+
+### Pedido do Daniel
+- Na tela cheia deitada: legenda dupla embaixo, com o português em cima e o inglês embaixo.
+- A palavra em português equivalente acende junto com a palavra em inglês.
+- Ao tocar na tela, aparecem os controles do YouTube e um "A" no canto, que some em 2 a 3 s. O "A" abre os controles da legenda: subir, descer, maior, menor, destacar palavras e mais.
+
+### Como foi feito
+- **`Align.kt`:** liga cada palavra em inglês a um token em português.
+  - Usa o glossário palavra por palavra (ML Kit traduz cada palavra inglesa sozinha, com cache em memória).
+  - Compara sem acento e por prefixo ("practice" → "prática" casa com "praticar"); cognatos de 4 letras ou mais também contam.
+  - Entre os candidatos, escolhe o mais perto da posição esperada, numa janela de no máximo metade da frase.
+  - Sem candidato, usa a mesma posição relativa.
+  - Tem 4 testes de unidade.
+- **`OfflineTranslator.kt`:** agora roda em todo vídeo, começando pela linha atual. Traduz a linha se faltar português e monta o glossário das palavras da linha.
+  - O mapa por posição sai na hora; o refinado chega em segundo plano.
+  - O próximo passo vai por `Handler.post`, para não estourar a pilha com milhares de linhas.
+  - **Atenção:** isso baixa o modelo de 30 MB mesmo quando o YouTube já mandou o português.
+- **`WordText.kt`:** monta o texto com destaque (inglês e português) e acha a palavra tocada. É usado pelo painel em pé e pela tela cheia.
+- **`FullscreenCaptions.kt`, `TouchWatchFrame.kt` e o layout `full`:**
+  - a camada de legenda fica sobre a tela cheia do próprio YouTube (o vídeo entra no índice 0 do `full`);
+  - o `TouchWatchFrame` percebe todo toque na tela sem consumi-lo: mostra o "A" por 3 s e sobe a legenda 64 dp enquanto os controles do YouTube estão visíveis;
+  - o painel de controles tem subir/descer (12 dp por toque), menor/maior (0,7× a 1,8×), destacar palavras (vale também para a tela em pé), ordem PT/EN e mostrar/esconder, tudo salvo em SharedPreferences;
+  - a legenda some no anúncio e em silêncio maior que 1,5 s depois do fim da linha.
+- **Termos:** legenda por cima do player vai contra as regras do YouTube para apps publicados. Para uso pessoal não muda nada; antes de vender, rever.
+- **Não testado num aparelho:** o container não tem emulador (sem `/dev/kvm`). A conferência visual da tela cheia é no celular do Daniel.

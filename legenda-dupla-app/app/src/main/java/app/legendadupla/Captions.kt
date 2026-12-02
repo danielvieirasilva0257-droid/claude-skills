@@ -8,7 +8,19 @@ class Word(val text: String, var startMs: Long, var timed: Boolean)
 /** One subtitle line: English words + Portuguese translation. */
 class Line(val startMs: Long, var endMs: Long, val words: List<Word>) {
     var pt: String? = null
+        set(v) { field = v; ptMap = null }
+    /** For each English word, index of the matching Portuguese token (see [Align]). */
+    var ptMap: IntArray? = null
+    /** true once the map used the per-word dictionary (not just the position fallback). */
+    var ptMapGlossed = false
     val text: String get() = words.joinToString(" ") { it.text }
+
+    fun ensureMap(gloss: (String) -> String?, glossed: Boolean) {
+        val p = pt ?: return
+        if (ptMap != null && (ptMapGlossed || !glossed)) return
+        ptMap = Align.align(words.map { it.text }, p, gloss)
+        ptMapGlossed = glossed
+    }
 }
 
 data class CaptionResult(

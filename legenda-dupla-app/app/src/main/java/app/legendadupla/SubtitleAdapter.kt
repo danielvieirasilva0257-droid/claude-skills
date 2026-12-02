@@ -1,17 +1,11 @@
 package app.legendadupla
 
-import android.graphics.Color
-import android.graphics.Typeface
-import android.text.SpannableStringBuilder
-import android.text.Spanned
 import android.annotation.SuppressLint
-import android.view.MotionEvent
-import android.view.ViewConfiguration
-import android.text.style.BackgroundColorSpan
-import android.text.style.ForegroundColorSpan
-import android.text.style.StyleSpan
+import android.graphics.Color
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
@@ -25,12 +19,14 @@ class SubtitleAdapter(private val onWord: (Word) -> Unit) : RecyclerView.Adapter
     private var currentWord = -1
     var textScale = 1f
         set(v) { field = v; notifyDataSetChanged() }
+    /** Light up the spoken word (English) and its Portuguese match. */
+    var follow = true
+        set(v) { field = v; if (currentLine >= 0) notifyItemChanged(currentLine) }
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
         val bar: View = v.findViewById(R.id.bar)
         val en: TextView = v.findViewById(R.id.en)
         val pt: TextView = v.findViewById(R.id.pt)
-        /** char range of each word inside [en], same order as line.words */
         var ranges: List<IntRange> = emptyList()
         var line: Line? = null
     }
@@ -41,14 +37,22 @@ class SubtitleAdapter(private val onWord: (Word) -> Unit) : RecyclerView.Adapter
         val slop = ViewConfiguration.get(parent.context).scaledTouchSlop
         var downX = 0f
         var downY = 0f
-        // Invisible tap boxes: the whole English part of the row is clickable and every
-        // point maps to the closest word, so short words ("a", "I", "to") are easy to hit.
+        // The whole English part of the row is clickable (invisible boxes around each word).
         h.itemView.setOnTouchListener { _, e ->
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; true }
                 MotionEvent.ACTION_UP -> {
                     val moved = kotlin.math.abs(e.rawX - downX) > slop || kotlin.math.abs(e.rawY - downY) > slop
-                    if (!moved && e.eventTime - e.downTime < 500) wordUnder(h, e.rawX, e.rawY)?.let(onWord)
+                    if (!moved && e.eventTime - e.downTime < 500) {
+                        val ptLoc = IntArray(2)
+                        h.pt.getLocationOnScreen(ptLoc)
+                        val line = h.line
+                        // taps on the Portuguese line count only in its upper half (close to the English)
+                        if (line != null && e.rawY <= ptLoc[1] + h.pt.height / 2f) {
+                            val i = WordText.hit(h.en, h.ranges, e.rawX, e.rawY)
+                            if (i >= 0) onWord(line.words[i])
+                        }
+                    }
                     true
                 }
                 else -> true
@@ -57,61 +61,21 @@ class SubtitleAdapter(private val onWord: (Word) -> Unit) : RecyclerView.Adapter
         return h
     }
 
-    private fun wordUnder(h: VH, rawX: Float, rawY: Float): Word? {
-        val line = h.line ?: return null
-        val tv = h.en
-        val layout = tv.layout ?: return null
-        val loc = IntArray(2)
-        tv.getLocationOnScreen(loc)
-        val ptLoc = IntArray(2)
-        h.pt.getLocationOnScreen(ptLoc)
-        // taps on the Portuguese line count only in its upper half (still close to the English)
-        if (rawY > ptLoc[1] + h.pt.height / 2f) return null
-        val x = rawX - loc[0] - tv.totalPaddingLeft
-        val y = (rawY - loc[1] - tv.totalPaddingTop).coerceIn(0f, (layout.height - 1).toFloat())
-        val ln = layout.getLineForVertical(y.toInt())
-        var best = -1
-        var bestD = Float.MAX_VALUE
-        for ((i, r) in h.ranges.withIndex()) {
-            if (layout.getLineForOffset(r.first) != ln) continue
-            val l = layout.getPrimaryHorizontal(r.first)
-            val rt = if (r.last + 1 >= layout.getLineEnd(ln)) layout.getLineRight(ln) else layout.getPrimaryHorizontal(r.last + 1)
-            val d = when { x < l -> l - x; x > rt -> x - rt; else -> 0f }
-            if (d < bestD) { bestD = d; best = i }
-        }
-        return if (best >= 0) line.words[best] else null
-    }
-
     override fun getItemCount() = lines.size
 
     override fun onBindViewHolder(h: VH, position: Int) {
         val line = lines[position]
         val active = position == currentLine
         val ctx = h.itemView.context
-        val accent = ctx.getColor(R.color.accent)
-        val enColor = ctx.getColor(if (active) R.color.text_strong else R.color.text_dim)
-
-        val sb = SpannableStringBuilder()
-        val ranges = ArrayList<IntRange>(line.words.size)
-        line.words.forEachIndexed { i, w ->
-            if (i > 0) sb.append(' ')
-            val s = sb.length
-            sb.append(w.text)
-            val e = sb.length
-            ranges.add(s until e)
-            if (active && i == currentWord) {
-                sb.setSpan(ForegroundColorSpan(ctx.getColor(R.color.on_accent)), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                sb.setSpan(BackgroundColorSpan(accent), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                sb.setSpan(StyleSpan(Typeface.BOLD), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-        }
-        h.en.text = sb
-        h.en.setTextColor(enColor)
-        h.ranges = ranges
+        val word = if (active && follow) currentWord else -1
+        val en = WordText.en(line, word, ctx.getColor(R.color.on_accent), ctx.getColor(R.color.accent))
+        h.en.text = en.text
+        h.ranges = en.ranges
         h.line = line
+        h.en.setTextColor(ctx.getColor(if (active) R.color.text_strong else R.color.text_dim))
         h.en.textSize = 19f * textScale
         h.pt.textSize = 15f * textScale
-        h.pt.text = line.pt ?: "…"
+        h.pt.text = WordText.pt(line, word, ctx.getColor(R.color.on_accent), ctx.getColor(R.color.pt_strong))
         h.pt.setTextColor(ctx.getColor(if (active) R.color.pt_strong else R.color.pt_dim))
         h.bar.visibility = if (active) View.VISIBLE else View.INVISIBLE
         h.itemView.setBackgroundColor(if (active) ctx.getColor(R.color.row_active) else Color.TRANSPARENT)

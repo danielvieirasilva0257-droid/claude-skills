@@ -52,7 +52,8 @@ class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var list: RecyclerView
     private lateinit var adBanner: TextView
-    private lateinit var full: FrameLayout
+    private lateinit var full: TouchWatchFrame
+    private lateinit var fs: FullscreenCaptions
     private lateinit var adapter: SubtitleAdapter
     private val translator by lazy { OfflineTranslator() }
     private val ui = Handler(Looper.getMainLooper())
@@ -108,6 +109,8 @@ class MainActivity : Activity() {
 
         adapter = SubtitleAdapter { w -> seekTo(w) }
         adapter.textScale = prefs.getFloat("scale", 1f)
+        adapter.follow = prefs.getBoolean("follow", true)
+        fs = FullscreenCaptions(full, prefs, onWord = { w -> seekTo(w) }, onFollowChanged = { f -> adapter.follow = f })
         list.layoutManager = LinearLayoutManager(this)
         list.adapter = adapter
         list.itemAnimator = null
@@ -272,18 +275,18 @@ class MainActivity : Activity() {
                     else -> "~ Só tempo por frase: o toque volta para um tempo estimado da palavra"
                 }
                 log("Legenda: ${res.lines.size} linhas. $timingState")
+                // position-only PT links right away; the dictionary refines them in the background
+                lines.forEach { it.ensureMap({ null }, false) }
                 val missingPt = lines.count { it.pt == null }
-                if (ptSource != null && missingPt < lines.size / 3) {
-                    ptState = if (ptSource == "youtube-humana") "YouTube (tradução humana)" else "YouTube (tradução automática)"
-                    setStatus(headline())
-                } else {
-                    ptState = "tradutor do celular (ML Kit)"
-                    setStatus(headline())
-                    val from = maxOf(0, Captions.lineAt(lines, (lastT * 1000).toLong()))
-                    translator.translateAll(lines, from,
-                        onStatus = { m -> log(m); if (vid == watchVid) setStatus(headline() + " · " + m) },
-                        onLine = { i -> if (vid == watchVid) adapter.translationChanged(i) })
-                }
+                val needLines = !(ptSource != null && missingPt < lines.size / 3)
+                ptState = if (!needLines) {
+                    if (ptSource == "youtube-humana") "YouTube (tradução humana)" else "YouTube (tradução automática)"
+                } else "tradutor do celular (ML Kit)"
+                setStatus(headline())
+                val from = maxOf(0, Captions.lineAt(lines, (lastT * 1000).toLong()))
+                translator.process(lines, from, needLines,
+                    onStatus = { m -> log(m); if (vid == watchVid && needLines) setStatus(headline() + " · " + m) },
+                    onLine = { i -> if (vid == watchVid) { adapter.translationChanged(i); fs.lineChanged(i) } })
             }
         }.start()
     }
@@ -309,13 +312,15 @@ class MainActivity : Activity() {
 
     private val clock = object : Runnable {
         override fun run() {
-            if (lines.isNotEmpty() && expanded && watchVid != null) {
+            val inFull = fs.active
+            if (lines.isNotEmpty() && watchVid != null && (expanded || inFull)) {
                 val now = SystemClock.uptimeMillis()
                 val t = lastT + if (playing && !inAd) (now - lastAt) / 1000.0 * rate else 0.0
                 val ms = (t * 1000).toLong()
                 val li = Captions.lineAt(lines, ms)
                 val wi = if (li >= 0) Captions.wordAt(lines[li], ms) else -1
-                if (adapter.setPosition(li, wi) && li >= 0 && now - userScrollAt > 4000) scrollToLine(li)
+                if (inFull) fs.tick(lines, li, wi, ms, inAd)
+                else if (adapter.setPosition(li, wi) && li >= 0 && now - userScrollAt > 4000) scrollToLine(li)
             }
             ui.postDelayed(this, 80)
         }
@@ -392,7 +397,8 @@ class MainActivity : Activity() {
     private fun enterFullscreen(view: View, cb: WebChromeClient.CustomViewCallback) {
         if (customView != null) { cb.onCustomViewHidden(); return }
         customView = view; customCallback = cb
-        full.addView(view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        full.addView(view, 0, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        fs.enter()
         full.visibility = View.VISIBLE
         main.visibility = View.GONE
         root.setPadding(0, 0, 0, 0)
@@ -405,7 +411,9 @@ class MainActivity : Activity() {
 
     private fun exitFullscreen() {
         val v = customView ?: return
+        fs.exit()
         full.removeView(v)
+        adapter.setPosition(-1, -1)
         full.visibility = View.GONE
         main.visibility = View.VISIBLE
         customView = null
