@@ -31,3 +31,20 @@ A skill incorpora os aprendizados até 12/10/2026 (entrada na base).
 ## 25/11/2026: conferida com a origem
 
 - Comparada com `anthropics/skills` no commit `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` (16/11/2026): o `SKILL.md` é **idêntico** ao nosso. Nada a atualizar.
+
+## 04/12/2026: usada numa apresentação HTML animada com PDF (projeto arquetipos-daniel)
+
+- **O plano de design curto funcionou bem para slides:** 4 a 6 cores com nome, 2 fontes de papéis bem diferentes e uma ousadia só. A ousadia foi a barra de progresso em forma de **muro de tijolos**, ligada ao tema do projeto.
+- **Fugir do clichê "fundo quase preto + um acento":** o fundo foi um preto-terra quente (`#100C08`, cor de verniz de pintura antiga), com ouro e marfim, justificado pelo tema (claro-escuro). Não ficou com a cara genérica.
+- **As regras do editor aplicadas a slides:**
+  - **Texto entra pela borda mais próxima do quadro.** Em JavaScript, depois de `document.fonts.ready`, meça cada elemento e aplique `translateX` até ele ficar todo fora do palco: para a esquerda se o centro dele está na metade esquerda, para a direita se está na direita. A curva é `cubic-bezier(.16,1,.3,1)`, que não passa do ponto, em cascata de 75 ms.
+  - **Imagem emoldurada por cima do texto:** a moldura é uma borda real, então cortar o leve zoom dentro dela não quebra a regra 2.
+  - **A imagem "acende"** com `filter: brightness(.03)` até o normal. Não use opacidade: com opacidade, um texto atrás da imagem apareceria durante a entrada.
+  - **O slide que sai some** (opacidade em 340 ms) **antes** de o próximo entrar. Assim nunca há texto sobre texto.
+  - **Rótulos de diagrama** (roda, ciclo) saem de trás do próprio ponto, em direção para fora, junto com a opacidade.
+- **Revisão barata:** prints de cada slide montados em folhas 2×2 (quatro slides por imagem), mais 3 quadros no meio de uma animação. Foram 3 rodadas e todas acharam problema: textos encostando, rótulos encavalados, rodapé batendo nas legendas.
+- **PDF de apresentação HTML (Chrome/Playwright):**
+  - imprimir o documento inteiro perdeu as imagens de fundo das páginas fora da tela e gerou páginas em branco no fim;
+  - imprimir **um slide por vez** (`?print&only=N`) e juntar com `pdfunite` resolveu, e o texto do PDF continua selecionável;
+  - no modo impressão, **não ligue** a classe que dispara as animações: as regras de tela ganham das de impressão por especificidade.
+- **Conteúdo pessoal:** este repositório é público. A apresentação foi entregue ao Daniel por arquivo; aqui ficou só o processo (`projetos/arquetipos-daniel/PASSO-A-PASSO.md`).
