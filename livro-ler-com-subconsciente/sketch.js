@@ -4,11 +4,11 @@ const rough = require('./rough.cjs.js');
 const gen = rough.generator();
 
 const C = {
-  // palette asked by Daniel: red, blue, black and white; yellow only as the highlighter
+  // palette asked by Daniel: red, blue, black and white
   ink: '#1F1D1C',     // text (black)
   graf: '#3F3D3B',    // pencil (graphite)
   pen: '#2747A0',     // blue ballpoint: handwritten notes, numbers
-  hl: '#FCE77A',      // highlighter: the only yellow in the book
+  // no yellow anywhere (Daniel, 06/12/2026): key sentences get a red pen underline
   red: '#C83A2E',     // red pencil: notebook margin line, "mito", "prejudicial", warnings
   azul: '#A9C3E6', azulClaro: '#E3EDF9', vermelhoClaro: '#F6D3CE',
 };
