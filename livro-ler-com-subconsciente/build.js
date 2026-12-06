@@ -14,8 +14,15 @@ const EPI = require('./epigrafes.js');
 const dir = __dirname;
 const out = process.argv[2] || path.join(dir, 'livro.pdf');
 const TITLE = 'Ler com o subconsciente';
-const hypno = fs.readFileSync(path.join(dir, 'hypnogram.svg'), 'utf8');
-const css = '<link rel="stylesheet" href="style.css">';
+const S = require('./sketch.js');
+const D = require('./drawings.js');
+// hand-drawn backgrounds, handed to the stylesheet as CSS variables
+const B = S.bg;
+const vars = {
+  'circle1': B.circle(11), 'circle2': B.circle(12), 'circle3': B.circle(13), 'lineH': B.lineH(3), 'lineH2': B.lineH(5, S.C.graf, 1.5),
+  'lineV': B.lineV(4), 'swoosh': B.swoosh(5), 'squiggle': B.squiggle(6), 'box': B.box(8), 'arrow': B.arrow(9), 'dot': B.dot(10), 'tape': B.tape(), 'under1': B.under(14),
+};
+const css = '<link rel="stylesheet" href="style.css"><style>:root{' + Object.entries(vars).map(([k, v]) => `--bg-${k}:${v}`).join(';') + '}</style>';
 const wrap = (body, extra = '') => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${TITLE}</title>${css}${extra}</head><body>${body}</body></html>`;
 
 const parts = fs.readdirSync(path.join(dir, 'parts')).filter(f => f.endsWith('.html')).sort();
@@ -38,16 +45,26 @@ const miniWithKey = l => bm.mini(l) + '<div class="mini-key">' + String(l).split
   .map(n => `<span><span class="ref on">${n}</span> ${AREA[n]}</span>`).join('') + '</div>';
 const epi = n => { const e = EPI[n]; if (!e) throw new Error('missing epigraph ' + n); return curly(`<blockquote class="epi"><p>${e[0]}</p><span class="who">${e[1]}</span></blockquote>`); };
 const read = f => curly(fs.readFileSync(path.join(dir, 'parts', f), 'utf8'))
+  // the sticky note floats, so it must come before the exercise text (done before MINI adds its own divs)
+  .replace(/<div class="ex-main">([\s\S]*?)<\/div>(\s*)<div class="ex-side">([\s\S]*?)<\/div>/g, (m, main, sp, side) => `<div class="ex-side">${side}</div>${sp}<div class="ex-main">${main}</div>`)
   .replace(/<!--EPI:(\d+)-->/g, (m, n) => epi(+n))
   .replace(/<!--BRAINMAP-->/g, () => bm.full())
   .replace(/<!--MINI:([\d,\s]+)-->/g, (m, l) => miniWithKey(l))
-  .replace(/<!--HYPNOGRAM-->/g, hypno)
+  .replace(/<!--HYPNOGRAM-->/g, () => '<div class="draw">' + D.hypnogram() + '</div>')
+  .replace(/<!--DRAW:(\w+)(?::(\w+))?-->/g, (m, n, cls) => { if (!D[n]) throw new Error('missing drawing ' + n); return `<div class="draw${cls ? ' ' + cls : ''}">${D[n]()}</div>`; })
+  .replace(/<!--CYCLE-->/g, () => D.cycle())
   .replace(/<!--COVERMAP-->/g, () => bm.cover())
-  .replace(/<!--EXREFS:(\d+)-->/g, (m, a) => exrefs(+a));
+  .replace(/<!--PLATE-->/g, () => bm.plate())
+  .replace(/<!--EXREFS:(\d+)-->/g, (m, a) => exrefs(+a))
+  .replace(/<span class="g (\w+)">([\s\S]*?)<\/span>/g, (m, k, t) => `<span class="g ${k}">${S.meter(k)}${t}</span>`)
+  .replace(/<p class="lesson">([\s\S]*?)<\/p>/g, (m, t) => `<p class="lesson"><span class="hl">${t}</span></p>`)
+  .replace(/class="ref( on)?"/g, () => `class="ref r${1 + (refN++ % 3)}"`);
+let refN = 0;
 fs.writeFileSync(path.join(dir, 'cover.html'), wrap(cover.map(read).join('\n'), '<style>@page{size:A4;margin:0}</style>'));
 fs.writeFileSync(path.join(dir, 'book.html'), wrap(body.map(read).join('\n')));
 
-const footer = `<div style="width:100%;font-family:'Instrument Sans',sans-serif;font-size:7.2pt;color:#80858D;padding:0 20mm 0 22mm;display:flex;justify-content:space-between"><span>${TITLE}</span><span class="pageNumber"></span></div>`;
+const f64 = fs.readFileSync(path.join(dir, 'fonts2', 'literata-latin-400-italic.woff2')).toString('base64');
+const footer = `<style>@font-face{font-family:LitF;src:url(data:font/woff2;base64,${f64})}</style><div style="width:100%;font-family:LitF,serif;font-style:italic;font-size:8.6pt;color:#8A8480;padding:0 36mm;display:flex;justify-content:space-between"><span>${TITLE}</span><span class="pageNumber"></span></div>`;
 const pdfOpts = file => ({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer });
 
 (async () => {

@@ -1,254 +1,300 @@
 /* Ler com o subconsciente: print stylesheet (A4 portrait, Chromium page.pdf)
-   Theme "Atlas": white book paper, near-black ink, the four lobe colors of the
-   Gray's plate (only to say WHERE in the brain), one anatomical red (only for
-   brain areas lit in an exercise). Newsreader for reading, Instrument Sans for labels. */
-@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-VF.ttf"); font-weight: 200 800; font-style: normal; }
-@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Italic-VF.ttf"); font-weight: 200 800; font-style: italic; }
-@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Regular.ttf"); font-weight: 400; font-style: normal; }
-@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Bold.ttf"); font-weight: 700; font-style: normal; }
-@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Italic.ttf"); font-weight: 400; font-style: italic; }
+   Theme "Lápis e marca-texto": the book of someone who reads with a pencil in hand.
+   White paper, one centered column of Literata, pencil drawings (rough.js) that explain
+   each idea, a yellow highlighter on the sentence that matters, blue-pen notes in Caveat,
+   sticky notes and lined index cards with a soft shadow for depth.
+   Hand-drawn backgrounds come from sketch.js as CSS variables (--bg-*), set by build.js. */
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-300-normal.woff2"); font-weight: 300; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-300-italic.woff2"); font-weight: 300; font-style: italic; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-400-italic.woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-500-normal.woff2"); font-weight: 500; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-500-italic.woff2"); font-weight: 500; font-style: italic; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "Literata"; src: url("fonts2/literata-latin-600-italic.woff2"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Caveat"; src: url("fonts2/caveat-latin-400-normal.woff2"); font-weight: 400; }
+@font-face { font-family: "Caveat"; src: url("fonts2/caveat-latin-500-normal.woff2"); font-weight: 500; }
+@font-face { font-family: "Caveat"; src: url("fonts2/caveat-latin-600-normal.woff2"); font-weight: 600; }
+@font-face { font-family: "Caveat"; src: url("fonts2/caveat-latin-700-normal.woff2"); font-weight: 700; }
 
 :root {
+  /* red, blue, black and white; yellow only for the highlighter */
   --paper: #FFFFFF;
-  --ink: #1D1D1F;        /* text */
-  --ink-2: #4A4F57;      /* secondary text */
-  --ink-3: #80858D;      /* captions, footer */
-  --rule: #D9DCE0;
-  --tint: #F2F4F6;       /* neutral panels */
-  --frontal: #B4D8EC;
-  --parietal: #FCFB98;
-  --temporal: #B6CF9D;
-  --occipital: #F7A6B6;
-  --mark: #B3261E;       /* anatomical red: lit brain areas, exercise ids */
-  --side: 46mm;
-  --gap: 6mm;
+  --ink: #1F1D1C;      /* text */
+  --ink-2: #57524F;    /* secondary text */
+  --ink-3: #85807C;    /* captions, footer */
+  --graf: #3F3D3B;     /* pencil */
+  --pen: #2747A0;      /* blue ballpoint */
+  --hl: #FCE77A;       /* highlighter */
+  --red: #C83A2E;      /* red pencil */
+  --post: #E6EFFA;     /* sticky note, pale blue */
+  --card: #FFFFFF;     /* index card */
+  --frontal: #DDE8F5; --temporal: #BCD1EC; --parietal: #F8DCD7; --occipital: #F0B5AC; --tint: #ECEBEA;
+  --hand: "Caveat", cursive;
+  --out: 20mm;         /* how far notes and drawings may go beside the column */
 }
 
-@page { size: A4; margin: 20mm 20mm 22mm 22mm; }
+@page { size: A4; margin: 22mm 14mm 25mm 14mm; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
-  margin: 0; color: var(--ink); background: var(--paper);
-  font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto;
-  font-size: 10.6pt; line-height: 1.55; font-weight: 400;
+  margin: 0; padding: 0 22mm; color: var(--ink); background: var(--paper);
+  font-family: "Literata", Georgia, serif; font-size: 11.6pt; line-height: 1.62; font-weight: 400;
   hyphens: auto; -webkit-hyphens: auto; text-rendering: optimizeLegibility;
-  font-variant-numeric: oldstyle-nums proportional-nums;
 }
-p { margin: 0 0 0.72em; orphans: 3; widows: 3; text-wrap: pretty; }
-strong { font-weight: 620; }
+p { margin: 0 0 0.85em; orphans: 3; widows: 3; text-wrap: pretty; }
+strong { font-weight: 600; }
+em { font-style: italic; }
 a { color: inherit; text-decoration: none; }
-ul, ol { margin: 0 0 0.8em; padding-left: 1.45em; }
-ol > li, ul > li { padding-left: 0.35em; }
-li { margin-bottom: 0.28em; }
-ol > li::marker { font-family: "Instrument Sans"; font-weight: 700; font-size: 0.86em; color: var(--ink-2); }
-ul > li::marker { color: var(--ink-3); }
-.sans { font-family: "Instrument Sans", sans-serif; }
-.small { font-size: 8.8pt; line-height: 1.45; color: var(--ink-2); }
-.muted { color: var(--ink-2); }
+ul, ol { margin: 0 0 0.9em; padding-left: 1.5em; }
+li { margin-bottom: 0.32em; padding-left: 0.3em; }
+ul > li::marker { content: "–  "; color: var(--graf); }
+ol > li::marker { font-family: var(--hand); font-weight: 700; font-size: 1.25em; color: var(--pen); }
+.small { font-size: 9.6pt; line-height: 1.5; color: var(--ink-2); }
 .pm { font-size: 1pt; line-height: 0; color: #fff; letter-spacing: 0; }
 .ch-open, .part { position: relative; }
 .pb { break-before: page; }
 .avoid { break-inside: avoid; }
+.hand { font-family: var(--hand); color: var(--pen); }
+
+/* the key sentence: underlined by hand with a red pen (one stroke per line of text) */
+.hl {
+  background: var(--bg-under1) left bottom / 100% 0.42em no-repeat;
+  padding-bottom: 0.16em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 /* ---------- headings ---------- */
 h1, h2, h3, h4 { break-after: avoid; text-wrap: balance; }
-h2 { font-weight: 430; font-size: 19pt; line-height: 1.15; letter-spacing: -0.012em; margin: 1.35em 0 0.45em; }
-h3 { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 11pt; line-height: 1.3; margin: 1.15em 0 0.35em; }
-h4 { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 8.8pt; color: var(--ink-2); margin: 0.9em 0 0.25em; }
+h2 { font-weight: 600; font-size: 17pt; line-height: 1.2; letter-spacing: -0.01em; margin: 1.5em 0 0.6em; padding-bottom: 3.2mm;
+  background: var(--bg-swoosh) left bottom / 32mm 2.6mm no-repeat; }
+h3 { font-weight: 600; font-size: 13pt; line-height: 1.3; margin: 1.2em 0 0.35em; }
+h4 { font-family: var(--hand); font-weight: 700; font-size: 17pt; line-height: 1.1; color: var(--pen); margin: 0.8em 0 0.15em; }
 
-/* ---------- layout: main column + side column (sidenotes) ---------- */
-.chapter { padding-right: calc(var(--side) + var(--gap)); }
-.full { margin-right: calc(-1 * (var(--side) + var(--gap))); }
+/* ---------- margin notes (blue pen) ---------- */
 .side {
-  float: right; clear: right; width: var(--side);
-  margin: 0.2em calc(-1 * (var(--side) + var(--gap))) 0.8em var(--gap);
-  font-family: "Instrument Sans", sans-serif; font-size: 8pt; line-height: 1.42; color: var(--ink-2);
+  float: right; clear: right; width: 50mm; margin: 0.4em calc(-1 * var(--out)) 0.6em 6mm;
+  padding: 0 0 0 9mm; position: relative; transform: rotate(-1.2deg);
+  font-family: var(--hand); font-size: 14.5pt; line-height: 1.08; color: var(--pen);
 }
-.side strong { color: var(--ink); font-weight: 700; }
-.side p { margin-bottom: 0.5em; }
+.side::before { content: ""; position: absolute; left: -2mm; top: 0.5mm; width: 10mm; height: 6mm; background: var(--bg-arrow) center / contain no-repeat; }
+.side p { margin: 0 0 0.3em; }
+.side strong { font-weight: 700; }
 
-/* ---------- parts and chapter openers ---------- */
-.part { break-before: page; height: 254mm; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6mm; }
-.part .pnum { font-weight: 250; font-size: 96pt; line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 4mm; }
-.part h1 { font-weight: 380; font-size: 38pt; line-height: 1.02; letter-spacing: -0.025em; margin: 0 0 6mm; max-width: 140mm; }
-.part .lead { font-size: 12.5pt; line-height: 1.5; color: var(--ink-2); max-width: 118mm; margin: 0; }
-.part figure { margin: 0 0 auto; display: flex; justify-content: flex-end; }
-.part figure img { max-height: 120mm; max-width: 120mm; }
-.part figcaption { font-family: "Instrument Sans"; font-size: 7.4pt; color: var(--ink-3); max-width: 60mm; margin-left: 5mm; align-self: flex-end; line-height: 1.35; }
+/* ---------- parts ---------- */
+.part { break-before: page; height: 250mm; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 4mm; }
+.part figure { margin: 0 calc(-1 * var(--out)) auto; display: flex; justify-content: center; align-items: flex-end; gap: 6mm; }
+.part figure img { max-height: 125mm; max-width: 135mm; }
+.part figcaption { font-size: 8.4pt; color: var(--ink-3); max-width: 46mm; line-height: 1.4; margin: 0; }
+.part .pnum { font-family: var(--hand); font-weight: 600; font-size: 34pt; color: var(--pen); line-height: 1; margin-bottom: 1mm; transform: rotate(-2deg); transform-origin: left; }
+.part .pnum::before { content: "Parte "; }
+.part h1 { font-weight: 300; font-size: 42pt; line-height: 1.04; letter-spacing: -0.025em; margin: 0 0 5mm; padding-bottom: 5mm; background: var(--bg-swoosh) left bottom / 52mm 3.4mm no-repeat; }
+.part .lead { font-size: 12.6pt; line-height: 1.55; color: var(--ink-2); margin: 0; }
 
-.ch-open { break-before: page; padding-top: 18mm; margin-bottom: 9mm; }
-.ch-open .cnum { font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; color: var(--mark); margin-bottom: 3mm; }
-.ch-open h1 { font-weight: 400; font-size: 31pt; line-height: 1.04; letter-spacing: -0.022em; margin: 0 0 9mm; max-width: 125mm; }
-.epi { max-width: 112mm; border-left: 2px solid var(--ink); padding: 0.5mm 0 0.5mm 5mm; margin: 0; }
-.epi p { font-style: italic; font-size: 12.6pt; line-height: 1.42; margin: 0 0 2.2mm; }
-.epi .who { font-family: "Instrument Sans"; font-size: 8.4pt; color: var(--ink-2); font-style: normal; }
+/* ---------- chapter openers ---------- */
+.ch-open { break-before: page; padding-top: 10mm; margin-bottom: 8mm; }
+.ch-open .cnum { font-family: var(--hand); font-weight: 600; font-size: 26pt; color: var(--pen); line-height: 1; margin-bottom: 2mm; transform: rotate(-2deg); transform-origin: left; display: inline-block; }
+.ch-open h1 { font-weight: 300; font-size: 40pt; line-height: 1.06; letter-spacing: -0.022em; margin: 0 0 7mm; padding-bottom: 5mm;
+  background: var(--bg-swoosh) left bottom / 46mm 3.2mm no-repeat; }
+.epi { margin: 0 0 0 0; padding: 0 0 0 7mm; position: relative; }
+.epi::before { content: "“"; position: absolute; left: -2mm; top: -4mm; font-family: "Literata"; font-weight: 300; font-size: 44pt; line-height: 1; color: var(--red); }
+.epi p { font-style: italic; font-weight: 300; font-size: 13.4pt; line-height: 1.5; margin: 0 0 2mm; color: var(--ink); }
+.epi .who { font-size: 9.4pt; color: var(--ink-2); }
+.ch-open .draw { margin-top: 9mm; }
 
 /* the true story that opens each chapter */
-.story { margin: 0 0 1.2em; }
-.story .tag { font-family: "Instrument Sans"; font-weight: 700; font-size: 8.4pt; color: var(--ink-2); margin-bottom: 1.5mm; }
-.story p:first-of-type::first-letter { font-size: 3.15em; line-height: 0.9; float: left; padding: 0.06em 0.08em 0 0; font-weight: 380; }
-.lesson { font-size: 11.4pt; line-height: 1.5; font-style: italic; margin: 0.9em 0 1.1em; }
+.story { margin: 0 0 1em; }
+.story p:first-of-type::first-letter { font-size: 3.4em; line-height: 0.88; float: left; padding: 0.05em 0.09em 0 0; font-weight: 300; color: var(--ink); }
+.lesson { font-size: 14pt; line-height: 1.5; font-style: italic; font-weight: 400; margin: 1.1em 0 1.3em; padding: 0 4mm; text-align: center; text-wrap: balance; }
 
-/* ---------- panels ---------- */
-.panel { background: var(--tint); border-radius: 2mm; padding: 4mm 5mm; margin: 1em 0 1.1em; break-inside: avoid; }
+/* ---------- drawings ---------- */
+.draw { margin: 6mm calc(-1 * var(--out) / 2) 7mm; break-inside: avoid; text-align: center; }
+.draw svg { width: 100%; height: auto; display: block; overflow: visible; }
+.draw.wide { margin-left: calc(-1 * var(--out)); margin-right: calc(-1 * var(--out)); }
+.draw .cap { font-family: var(--hand); font-size: 14pt; color: var(--ink-2); margin-top: 2mm; line-height: 1.15; }
+figure { margin: 0.6em 0 1em; break-inside: avoid; }
+figure img { max-width: 100%; display: block; }
+figcaption { font-size: 8.6pt; line-height: 1.45; color: var(--ink-3); margin-top: 2mm; }
+
+/* ---------- sticky note and index card (the only things with shadow) ---------- */
+.panel {
+  position: relative; margin: 1.4em 2mm 1.6em; padding: 9mm 8mm 6mm 17mm; break-inside: avoid;
+  background-color: var(--card);
+  background-image: linear-gradient(90deg, transparent 12mm, rgba(200,58,46,.6) 12mm, rgba(200,58,46,.6) calc(12mm + 1px), transparent calc(12mm + 1px));
+  box-shadow: 0 1px 2px rgba(60,50,30,.12), 0 8px 16px -8px rgba(60,50,30,.28);
+  transform: rotate(-0.5deg); font-size: 10.8pt; line-height: 1.62;
+}
+.panel::after { content: ""; position: absolute; top: -3.5mm; left: 50%; width: 30mm; height: 8mm; margin-left: -15mm; background: var(--bg-tape) center / 100% 100% no-repeat; transform: rotate(-2deg); }
 .panel > :last-child { margin-bottom: 0; }
-.panel .ttl { font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; margin-bottom: 1.6mm; }
-.panel.warn { background: #FBEDEC; }
-.panel.ok { background: #E9F1EA; }
+.panel p { margin-bottom: 0; }
+.panel p + p { margin-top: 0; }
+.panel .ttl { font-family: var(--hand); font-weight: 700; font-size: 19pt; color: var(--pen); line-height: 1.1; margin: -2mm 0 1.5mm; }
+.panel.warn .ttl { color: var(--red); }
+.panel strong { font-weight: 600; }
+.panel .upside { transform: rotate(180deg); text-align: right; font-family: var(--hand); font-size: 14pt; color: var(--pen); margin: 3mm 0 1mm; line-height: 1.15; }
+.panel .credit { font-size: 8.4pt; color: var(--ink-3); margin: 2mm 0 0; line-height: 1.4; }
 
-/* ---------- evidence grades (text always says the grade) ---------- */
-.g { font-family: "Instrument Sans"; font-weight: 700; font-size: 7.2pt; padding: 0.35mm 1.6mm; border-radius: 1mm; white-space: nowrap; display: inline-block; line-height: 1.5; vertical-align: 0.08em; }
-.g.forte { background: #DDEBDF; color: #1F5130; }
-.g.moderada { background: #DCE7F2; color: #1F4C78; }
-.g.fraca { background: #F4EBD3; color: #6E4E00; }
-.g.mito { border: 1px solid var(--ink); padding: calc(0.35mm - 1px) calc(1.6mm - 1px); }
-.g.prejud { background: var(--ink); color: #fff; }
-.g.contest { border: 1px dashed var(--ink-2); color: var(--ink-2); padding: calc(0.35mm - 1px) calc(1.6mm - 1px); }
+/* ---------- evidence: hand-drawn meter + handwritten verdict ---------- */
+.g { font-family: var(--hand); font-weight: 600; font-size: 1.22em; line-height: 1; color: var(--pen); white-space: nowrap; }
+.g .meter { vertical-align: -0.12em; margin-right: 0.25em; }
+.g.mito, .g.prejud { color: var(--red); }
+.g.contest { color: var(--graf); }
 
-/* brain area reference: same black dot as the map */
-.ref { display: inline-block; min-width: 1.45em; height: 1.45em; line-height: 1.45em; border-radius: 50%; background: var(--ink); color: #fff;
-  font-family: "Instrument Sans"; font-weight: 700; font-size: 0.64em; text-align: center; vertical-align: 0.18em; padding: 0 0.12em; }
-.ref.on { background: var(--mark); }
+/* brain area number: blue pen circle */
+.ref { display: inline-block; min-width: 1.5em; height: 1.5em; line-height: 1.55em; text-align: center; vertical-align: -0.1em;
+  font-family: var(--hand); font-weight: 700; font-size: 0.98em; color: var(--pen); background: var(--bg-circle1) center / 100% 100% no-repeat; padding: 0 0.1em; }
+.ref.r2 { background-image: var(--bg-circle2); }
+.ref.r3 { background-image: var(--bg-circle3); }
 
-/* ---------- tables ---------- */
-table { width: 100%; border-collapse: collapse; font-family: "Instrument Sans"; font-size: 8.3pt; line-height: 1.38; margin: 0.7em 0 1.1em; }
-th { text-align: left; font-weight: 700; font-size: 7.8pt; color: var(--ink-2); border-bottom: 1.4px solid var(--ink); padding: 1.6mm 2mm 1.4mm 0; vertical-align: bottom; }
-td { border-bottom: 1px solid var(--rule); padding: 1.8mm 2.4mm 1.8mm 0; vertical-align: top; }
-td:first-child { font-weight: 700; color: var(--ink); }
+/* ---------- tables: pencil-ruled, no boxes ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.8pt; line-height: 1.45; margin: 0.9em 0 1.3em; }
+th { text-align: left; font-family: var(--hand); font-weight: 700; font-size: 15pt; line-height: 1.05; color: var(--pen); padding: 0 3mm 1.6mm 0; vertical-align: bottom; background: var(--bg-lineH2) left bottom / 100% 5px no-repeat; }
+td { padding: 2mm 3mm 2.2mm 0; vertical-align: top; background: var(--bg-lineH) left bottom / 100% 4px no-repeat; }
+td:first-child { font-weight: 600; }
 tr { break-inside: avoid; }
+table { break-inside: avoid; }
 table.plain td:first-child { font-weight: 400; }
+table.full, table.wide { width: calc(100% + var(--out)); margin-right: calc(-1 * var(--out)); }
 
 /* ---------- maps ---------- */
 .brain-full { width: 100%; height: auto; display: block; }
-.mapwrap { break-inside: avoid; margin: 2mm 0 3mm; }
-.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 8mm; font-family: "Instrument Sans"; font-size: 8.2pt; line-height: 1.3; margin: 3mm 0 2mm; }
+.mapwrap { break-inside: avoid; margin: 2mm calc(-1 * var(--out)) 3mm; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 8mm; font-size: 9.4pt; line-height: 1.35; margin: 3mm 0 2mm; }
 .legend div { display: flex; gap: 2mm; align-items: baseline; }
-.legend .ref { flex: none; font-size: 0.86em; vertical-align: 0; }
-.lobes { display: flex; flex-wrap: wrap; gap: 2mm 6mm; font-family: "Instrument Sans"; font-size: 7.8pt; color: var(--ink-2); margin-top: 3mm; }
-.lobes span::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: 1px solid var(--ink); margin-right: 1.6mm; vertical-align: -0.4mm; background: var(--c); }
-.brain-mini { width: 100%; height: auto; display: block; }
-figure { margin: 0.6em 0 1em; break-inside: avoid; }
-figure img { max-width: 100%; display: block; }
-figcaption { font-family: "Instrument Sans"; font-size: 7.6pt; line-height: 1.4; color: var(--ink-3); margin-top: 2mm; }
+.legend .ref { flex: none; }
+.lobes { display: flex; flex-wrap: wrap; gap: 2mm 7mm; font-family: var(--hand); font-size: 14pt; color: var(--ink-2); margin-top: 2mm; }
+.lobes span::before { content: ""; display: inline-block; width: 5mm; height: 3.2mm; margin-right: 1.6mm; vertical-align: -0.2mm; background: var(--c); border-radius: 40% 60% 50% 45%; }
+.brain-mini, .brain-plate { width: 100%; height: auto; display: block; }
+.full { margin-right: calc(-1 * var(--out)); }
 
 /* ---------- exercises ---------- */
-.ex { display: flex; gap: var(--gap); align-items: flex-start; margin: 7mm calc(-1 * (var(--side) + var(--gap))) 0 0;
-  border-top: 1.4px solid var(--ink); padding-top: 4mm; break-inside: auto; break-before: auto; }
-.ex .ex-main { flex: 1 1 auto; min-width: 0; }
+.ex { position: relative; clear: both; margin: 11mm 0 0; padding-top: 9mm; break-before: auto; }
+.ex::before { content: ""; position: absolute; top: 0; left: 50%; width: 34mm; height: 4mm; margin-left: -17mm; background: var(--bg-squiggle) center / contain no-repeat; }
+.ex .ex-id { position: absolute; left: calc(-1 * var(--out) + 2mm); top: 8.4mm; width: 15mm; height: 15mm; line-height: 15mm; text-align: center;
+  font-family: var(--hand); font-weight: 700; font-size: 20pt; color: var(--pen); background: var(--bg-circle1) center / 100% 100% no-repeat; }
+.ex h3 { font-weight: 600; font-size: 17pt; letter-spacing: -0.01em; margin: 0 0 2mm; line-height: 1.2; }
+.ex .what { font-style: italic; font-size: 11.6pt; }
 .ex .ex-main li, .ex .ex-main p { break-inside: avoid; }
-.ex .ex-side { break-inside: avoid; }
-.ex .what { break-after: avoid; }
-.ex .ex-side { flex: 0 0 var(--side); }
 .ex .ex-main > :last-child { margin-bottom: 0; }
-.ex .ex-id { font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; color: var(--mark); }
-.ex h3 { font-family: "Newsreader"; font-weight: 500; font-size: 16pt; letter-spacing: -0.01em; margin: 0.4mm 0 2.4mm; line-height: 1.15; }
-.ex .what { font-size: 10.6pt; margin-bottom: 0.6em; }
-.ex h4 { margin-top: 0.7em; }
-.ex ol, .ex ul { margin-bottom: 0.5em; }
-.ex .ex-side { font-family: "Instrument Sans"; font-size: 7.9pt; line-height: 1.4; color: var(--ink-2); padding-top: 1mm; }
-.ex .ex-side .brain-mini { margin: 0 0 2.4mm; }
+/* the sticky note: brain sketch + time, evidence and care */
+.ex .ex-side {
+  float: right; width: 56mm; margin: 1mm calc(-1 * var(--out) + 1mm) 4mm 6mm; padding: 4mm 4.5mm 4.5mm; break-inside: avoid;
+  background: linear-gradient(176deg, #EEF4FC 0%, var(--post) 55%, #D9E6F6 100%);
+  box-shadow: 0 1px 1px rgba(20,40,80,.10), 0 9px 14px -7px rgba(20,40,80,.32);
+  transform: rotate(1.3deg); font-family: var(--hand); font-size: 13.6pt; line-height: 1.08; color: var(--pen);
+}
+.ex:nth-of-type(even) .ex-side { transform: rotate(-1.1deg); }
+.ex .ex-side .brain-mini { margin: 0 0 2mm; }
 .ex .ex-side dl { margin: 0; }
-.ex .ex-side dt { font-weight: 700; color: var(--ink); margin-top: 1.8mm; }
-.ex .ex-side dd { margin: 0.4mm 0 0; }
+.ex .ex-side dt { font-weight: 700; color: var(--pen); margin-top: 1.6mm; font-size: 1.05em; }
+.ex .ex-side dd { margin: 0; color: #2A2826; }
+.ex .ex-side .g { font-size: 1em; }
+.mini-key { display: flex; flex-direction: column; gap: 0.4mm; font-size: 12.8pt; line-height: 1.05; color: #2A2826; margin: 0 0 1mm; }
+.mini-key .ref { font-size: 0.95em; margin-right: 0.8mm; }
 
 /* ---------- habits ---------- */
-.habit { display: grid; grid-template-columns: 9mm 1fr var(--side); column-gap: var(--gap); margin-right: calc(-1 * (var(--side) + var(--gap)));
-  padding: 3mm 0 3mm; border-top: 1px solid var(--rule); break-inside: avoid; }
-.habit .hn { font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; color: var(--mark); padding-top: 0.5mm; }
-.habit h3 { font-family: "Newsreader"; font-weight: 560; font-size: 11.6pt; margin: 0 0 1mm; }
-.habit p { margin: 0 0 0.35em; }
-.habit .hs { font-family: "Instrument Sans"; font-size: 7.9pt; line-height: 1.4; color: var(--ink-2); padding-top: 0.6mm; }
-.habit .hs strong { color: var(--ink); }
+.habit { position: relative; margin: 0 0 5.5mm; padding-left: 0; break-inside: avoid; }
+.habit .hn { position: absolute; left: calc(-1 * var(--out) + 1mm); top: -0.6mm; width: 18mm; font-family: var(--hand); font-weight: 700; font-size: 17pt; color: var(--pen); padding-left: 8mm; line-height: 1.2;
+  background: var(--bg-box) left 0.6mm / 6.4mm 6.4mm no-repeat; }
+.habit h3 { font-weight: 600; font-size: 13pt; margin: 0 0 0.8mm; }
+.habit p { margin: 0 0 0.4em; }
+.habit .hs { font-style: italic; font-size: 10.4pt; line-height: 1.5; color: var(--ink-2); }
+.habit .hs strong { font-style: normal; font-family: var(--hand); font-weight: 700; font-size: 14.5pt; color: var(--pen); margin-right: 0.2em; }
+.habit-group { font-family: var(--hand); font-weight: 700; font-size: 22pt; color: var(--pen); line-height: 1.1; margin: 9mm 0 4mm; break-after: avoid; transform: rotate(-1deg); transform-origin: left; }
 
-/* ---------- the reading cycle ---------- */
-.cycle { display: inline-flex; width: calc(100% + var(--side) + var(--gap)); gap: 0; margin: 5mm 0 6mm 0; padding-top: 4mm; break-inside: avoid; counter-reset: c; }
-.cycle > div { flex: 1 1 0; break-inside: avoid; }
-.cycle > div { padding: 0 3mm 0 0; border-top: 3px solid var(--ink); position: relative; }
-.cycle > div::before { counter-increment: c; content: counter(c); display: block; width: 7mm; height: 7mm; line-height: 7mm; text-align: center; border-radius: 50%;
-  background: var(--mark); color: #fff; font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; margin: -5mm 0 2.2mm; }
-.cycle b { display: block; font-family: "Newsreader"; font-weight: 600; font-size: 11pt; line-height: 1.2; margin-bottom: 1mm; }
-.cycle span { display: block; font-family: "Instrument Sans"; font-size: 7.6pt; line-height: 1.38; color: var(--ink-2); }
-.cycle i { display: block; font-family: "Instrument Sans"; font-style: normal; font-size: 7.2pt; color: var(--mark); margin-top: 1.4mm; font-weight: 700; }
+/* ---------- reading cycle (circle drawing with HTML labels) ---------- */
+.cyclewrap { position: relative; width: 178mm; height: 150mm; margin: 6mm 0 4mm calc(-1 * var(--out)); break-inside: avoid; }
+.cyclewrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cyclewrap .st { position: absolute; font-size: 9.6pt; line-height: 1.42; color: var(--ink-2); }
+.cyclewrap .st b { display: block; font-family: var(--hand); font-size: 18pt; font-weight: 700; color: var(--pen); line-height: 1.05; margin-bottom: 0.6mm; }
+.cyclewrap .st i { display: block; font-style: normal; font-family: var(--hand); font-size: 13pt; color: var(--graf); margin-top: 0.6mm; }
 
-/* ---------- timeline ---------- */
-.timeline { position: relative; margin: 5mm 0 4mm; padding-left: 25mm; }
-.tl { break-inside: avoid; }
-.timeline::before { content: ""; position: absolute; left: 21mm; top: 1.5mm; bottom: 1.5mm; width: 1.4px; background: var(--ink); }
-.tl { position: relative; margin-bottom: 3.2mm; }
-.tl .t { position: absolute; left: -25mm; width: 18mm; text-align: right; font-family: "Instrument Sans"; font-weight: 700; font-size: 7.8pt; color: var(--mark); top: 0.4mm; }
-.tl::before { content: ""; position: absolute; left: -5.2mm; top: 1.3mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: #fff; border: 1.4px solid var(--ink); }
-.tl b { font-family: "Instrument Sans"; font-size: 9pt; }
-.tl p { margin: 0.4mm 0 0; font-size: 9.4pt; line-height: 1.42; color: var(--ink-2); }
+/* ---------- timeline (pencil line with dots) ---------- */
+.timeline { position: relative; margin: 6mm 0 5mm; padding-left: 28mm; }
+.timeline::before { content: ""; position: absolute; left: 22.5mm; top: 1mm; bottom: 1mm; width: 3mm; background: var(--bg-lineV) center / 100% 100% no-repeat; }
+.tl { position: relative; margin-bottom: 3.4mm; break-inside: avoid; }
+.tl .t { position: absolute; left: -29mm; width: 20mm; text-align: right; font-family: var(--hand); font-weight: 700; font-size: 14.5pt; line-height: 1.05; color: var(--pen); top: -0.6mm; }
+.tl::before { content: ""; position: absolute; left: -7.4mm; top: 1mm; width: 3.8mm; height: 3.8mm; background: var(--bg-dot) center / contain no-repeat; }
+.tl b { font-weight: 600; font-size: 10.8pt; }
+.tl p { margin: 0.3mm 0 0; font-size: 10pt; line-height: 1.5; color: var(--ink-2); }
 
-/* ---------- area cards (2 columns) ---------- */
-.areas { columns: 2; column-gap: 8mm; margin-right: calc(-1 * (var(--side) + var(--gap))); }
-.area { break-inside: avoid; border-top: 1px solid var(--rule); padding: 2.6mm 0 2.2mm; }
-.area .ah { display: flex; gap: 2.4mm; align-items: baseline; }
-.area .ah .ref { font-size: 0.8em; flex: none; vertical-align: 0; }
-.area .ah b { font-family: "Instrument Sans"; font-size: 9.2pt; }
-.area .where { font-family: "Instrument Sans"; font-size: 7.4pt; color: var(--ink-3); margin: 0.4mm 0 1mm 6.6mm; }
-.area .where i { font-style: normal; padding: 0 1.2mm; border-radius: 0.8mm; color: var(--ink); background: var(--c, var(--tint)); }
-.area p { font-size: 9.2pt; line-height: 1.42; margin: 0 0 0.9mm 6.6mm; }
+/* ---------- the 16 areas ---------- */
+.areas { columns: 2; column-gap: 9mm; margin-right: calc(-1 * var(--out)); margin-left: calc(-1 * var(--out) / 2); }
+.area { break-inside: avoid; padding: 2.4mm 0 3.2mm; }
+.area .ah { display: flex; gap: 2.2mm; align-items: center; }
+.area .ah .ref { flex: none; font-size: 1.15em; }
+.area .ah b { font-weight: 600; font-size: 11pt; }
+.area .where { font-family: var(--hand); font-size: 13pt; color: var(--ink-2); margin: 0 0 0.6mm 9mm; line-height: 1.1; }
+.area .where i { font-style: normal; padding: 0 1.4mm; background: var(--c, transparent); border-radius: 40% 55% 45% 50%; color: var(--ink); }
+.area p { font-size: 9.8pt; line-height: 1.48; margin: 0 0 0.8mm 9mm; }
 .area .an { color: var(--ink-2); font-style: italic; }
-.area .ex-refs { font-family: "Instrument Sans"; font-size: 7.4pt; color: var(--mark); font-weight: 700; margin-left: 6.6mm; }
+.area .ex-refs { font-family: var(--hand); font-size: 13pt; color: var(--pen); font-weight: 700; margin-left: 9mm; }
 
-/* ---------- printable pages ---------- */
-.check { list-style: none; padding-left: 0; }
-.check li { position: relative; padding-left: 6.5mm; margin-bottom: 1.5mm; font-family: "Instrument Sans"; font-size: 8.8pt; line-height: 1.38; }
-.check li::before { content: ""; position: absolute; left: 0; top: 0.7mm; width: 3.2mm; height: 3.2mm; border: 1.2px solid var(--ink); border-radius: 0.6mm; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
-.sheet { border: 1.4px solid var(--ink); border-radius: 2mm; padding: 5mm 6mm; break-inside: avoid; }
-.fld { font-family: "Instrument Sans"; font-weight: 700; font-size: 7.8pt; color: var(--ink-2); margin-top: 4mm; }
-.line { border-bottom: 1px solid #BFC3C8; height: 7.5mm; }
-.track { width: 100%; font-size: 8pt; }
-.track td, .track th { text-align: center; padding: 1.6mm 1mm; }
-.track td:first-child, .track th:first-child { text-align: left; }
-.track td.box { border: 1px solid var(--rule); }
-
-/* ---------- toc ---------- */
-.toc { list-style: none; padding: 0; margin: 4mm 0 0; }
-.toc li { display: grid; grid-template-columns: 12mm 1fr 12mm; align-items: baseline; padding: 0.8mm 0; border-bottom: 1px solid var(--rule); margin: 0; }
-.toc li.part-row { border-bottom: 1.4px solid var(--ink); padding-top: 2.8mm; }
-.toc .tn { font-family: "Instrument Sans"; font-weight: 700; font-size: 8.6pt; color: var(--mark); }
-.toc .tt { font-size: 11pt; }
-.toc li.part-row .tt { font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; }
-.toc .tq { display: block; font-size: 8.6pt; color: var(--ink-2); font-style: italic; }
-.toc .tp { font-family: "Instrument Sans"; font-size: 8.6pt; text-align: right; }
-
-/* ---------- references ---------- */
-.refs { padding-left: 2.3em; font-size: 8.2pt; line-height: 1.42; color: var(--ink-2); }
-.refs li { margin-bottom: 1.1mm; break-inside: avoid; }
-.refs a { color: #1F4C78; word-break: break-all; }
-.gloss { columns: 2; column-gap: 8mm; font-size: 9pt; line-height: 1.45; margin-right: calc(-1 * (var(--side) + var(--gap))); }
-.gloss p { break-inside: avoid; margin-bottom: 1.8mm; }
-.mini-key { display: flex; flex-direction: column; gap: 0.8mm; margin: 0 0 2mm; font-size: 7.6pt; color: var(--ink-2); }
-.mini-key .ref { font-size: 0.82em; vertical-align: 0.05em; margin-right: 0.6mm; }
-
-/* ---------- interactive bits ---------- */
-.panel .upside { transform: rotate(180deg); text-align: right; font-family: "Instrument Sans"; font-size: 8.4pt; color: var(--ink-2); margin: 3mm 0 1mm; }
-.panel .credit { font-family: "Instrument Sans"; font-size: 7.2pt; color: var(--ink-3); margin: 0; }
-.habit-group { font-family: "Instrument Sans"; font-size: 9.4pt; font-weight: 700; color: var(--ink); margin: 7mm 0 1.5mm; break-after: avoid; }
-.habit-group + .habit { border-top: 1.4px solid var(--ink); }
+/* ---------- printable pages: notebook paper ---------- */
 .print-page { break-before: page; }
-.print-note { font-family: "Instrument Sans"; font-size: 7.6pt; color: var(--ink-3); margin: 0 0 4mm; }
+.print-note { font-family: var(--hand); font-size: 14pt; color: var(--ink-2); margin: -1mm 0 5mm; }
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 8mm; margin-bottom: 2mm; font-size: 10.2pt; line-height: 1.42; }
+.check li::marker { content: ""; }
+.check li::before { content: ""; position: absolute; left: 0; top: 0.2mm; width: 5mm; height: 5mm; background: var(--bg-box) center / contain no-repeat; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+.cols h4 { margin-top: 3mm; }
+.sheet {
+  position: relative; padding: 8mm 8mm 8mm 18mm; break-inside: avoid; background-color: var(--card);
+  background-image: linear-gradient(90deg, transparent 12mm, rgba(196,72,59,.55) 12mm, rgba(196,72,59,.55) calc(12mm + 1px), transparent calc(12mm + 1px));
+  box-shadow: 0 1px 2px rgba(60,50,30,.12), 0 10px 18px -9px rgba(60,50,30,.3);
+}
+.fld { font-family: var(--hand); font-weight: 700; font-size: 14.5pt; color: var(--pen); margin-top: 2.6mm; line-height: 1.1; }
+.line { height: 6.6mm; background: var(--bg-lineH) left bottom / 100% 4px no-repeat; opacity: .75; }
+.track { width: calc(100% + var(--out)); font-size: 9pt; }
+.track td, .track th { text-align: center; padding: 2mm 1mm; font-size: 13pt; }
+.track th { font-size: 13.5pt; }
+.track td { height: 10mm; }
+.track td:first-child, .track th:first-child { text-align: left; }
+.track td.box { background: var(--bg-lineH) left bottom / 100% 4px no-repeat; }
+
+/* ---------- table of contents ---------- */
+.toc { list-style: none; padding: 0; margin: 2mm 0 0; }
+.toc li { display: grid; grid-template-columns: 12mm 1fr 12mm; align-items: baseline; padding: 0.7mm 0; margin: 0; }
+.toc li::marker { content: ""; }
+.toc li.part-row { padding-top: 4mm; }
+.toc .tn { font-family: var(--hand); font-weight: 700; font-size: 15pt; color: var(--pen); line-height: 1; }
+.toc .tt { font-size: 11.2pt; line-height: 1.3; }
+.toc li.part-row .tt { font-family: var(--hand); font-weight: 700; font-size: 17pt; color: var(--pen); line-height: 1.1; }
+.toc li.part-row .tn { font-size: 17pt; }
+.toc .tq { display: block; font-size: 9.2pt; color: var(--ink-2); font-style: italic; line-height: 1.35; }
+.toc .tp { font-size: 10pt; text-align: right; color: var(--ink-2); }
+
+/* ---------- references and appendix ---------- */
+.refs { padding-left: 2.4em; font-size: 9pt; line-height: 1.45; color: var(--ink-2); }
+.refs li { margin-bottom: 1.2mm; break-inside: avoid; }
+.refs li::marker { font-family: "Literata"; font-size: 1em; font-weight: 400; color: var(--ink-3); }
+.gloss { columns: 2; column-gap: 9mm; font-size: 9.8pt; line-height: 1.5; margin: 0 calc(-1 * var(--out) / 2); }
+.gloss p { break-inside: avoid; margin-bottom: 2mm; }
 
 /* ---------- front matter ---------- */
-.epi-page { break-after: page; padding-top: 70mm; }
-.epi-page .epi { max-width: 120mm; }
-.epi-page .epi p { font-size: 15pt; line-height: 1.4; }
+.epi-page { break-after: page; padding-top: 72mm; }
+.epi-page .epi p { font-size: 16pt; line-height: 1.45; }
 .front { break-before: page; }
-.front-h { font-weight: 400; font-size: 27pt; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 5mm; }
-.lead-in { font-size: 11.4pt; line-height: 1.5; color: var(--ink-2); margin-bottom: 5mm; }
-.onepage { margin: 0; }
-.onepage dt { font-weight: 600; font-size: 11.2pt; margin-top: 3.6mm; border-top: 1px solid var(--rule); padding-top: 2.6mm; }
-.onepage dd { margin: 0.6mm 0 0; }
-.onepage .where { display: block; font-family: "Instrument Sans"; font-size: 7.6pt; color: var(--mark); font-weight: 700; margin-top: 0.8mm; }
-.oneline { margin-top: 6mm; border-top: 1.4px solid var(--ink); padding-top: 3mm; font-size: 11.4pt; }
-.legend-table td { vertical-align: top; }
-.legend-table .ex-id, .hn-inline { font-family: "Instrument Sans"; font-weight: 700; font-size: 9pt; color: var(--mark); }
+.front-h { font-weight: 300; font-size: 34pt; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 5mm; padding-bottom: 4.6mm; background: var(--bg-swoosh) left bottom / 40mm 3mm no-repeat; }
+.lead-in { font-size: 11pt; line-height: 1.5; color: var(--ink-2); margin-bottom: 3mm; }
+/* the book in one page: a pencil trail with eight stops */
+.onepage { position: relative; margin: 2mm 0 0; padding-left: 16mm; }
+.onepage::before { content: ""; position: absolute; left: 5.2mm; top: 4mm; bottom: 8mm; width: 3mm; background: var(--bg-lineV) center / 100% 100% no-repeat; }
+.onepage .op { position: relative; break-inside: avoid; margin-bottom: 1.8mm; counter-increment: op; }
+.onepage .op::before { content: counter(op); position: absolute; left: -16mm; top: -1.4mm; width: 11mm; height: 11mm; line-height: 11.4mm; text-align: center; background: #fff var(--bg-circle2) center / 100% 100% no-repeat;
+  font-family: var(--hand); font-weight: 700; font-size: 17pt; color: var(--pen); }
+.onepage { counter-reset: op; }
+.onepage dt { font-weight: 600; font-size: 11.2pt; line-height: 1.3; }
+.onepage dd { margin: 0.2mm 0 0; font-size: 9.9pt; line-height: 1.45; color: var(--ink); }
+.onepage .where { font-family: var(--hand); font-size: 13.5pt; color: var(--pen); margin-left: 0.4em; white-space: nowrap; }
+.oneline { margin: 3mm 0 0; font-size: 12pt; line-height: 1.55; text-align: center; }
+.legend-table td { vertical-align: middle; }
+.legend-table .ex-id, .hn-inline { font-family: var(--hand); font-weight: 700; font-size: 17pt; color: var(--pen); }
+.legend-table .g { font-size: 15pt; }
 
-table.full { width: calc(100% + var(--side) + var(--gap)); }
-.onepage { columns: 2; column-gap: 8mm; margin-right: calc(-1 * (var(--side) + var(--gap))); }
-.onepage .op { break-inside: avoid; }
-.onepage dt { margin-top: 0; }
-.onepage dd { margin-bottom: 3.6mm; }
+/* front matter is set a little tighter so each piece keeps to its page */
+.front p { font-size: 10.8pt; line-height: 1.52; }
+.front .legend-table { font-size: 9.4pt; margin: 0.4em 0 0.8em; }
+.front .legend-table td { padding: 1.3mm 3mm 1.4mm 0; }
+.front .small { font-size: 9pt; }
