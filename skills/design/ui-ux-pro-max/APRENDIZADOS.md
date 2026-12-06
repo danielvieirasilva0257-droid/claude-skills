@@ -36,3 +36,12 @@ Adendos datados. O mais novo fica embaixo. O `SKILL.md` já incorpora os aprendi
 ## 13/10/2026: arquétipo do vídeo do Rotina
 
 - O "Palco escuro" (um fundo escuro o vídeo todo) deixou o v3 monótono. No v4 voltou o sistema do v2: papel com grade, vermelho e tinta alternando por seção, com o vermelho da marca como acento e como fundo nas viradas. Para vídeo, a variação de fundo entre seções conta mais que a paleta mínima. Detalhes: `projetos/rotina/PASSO-A-PASSO.md` (item 7).
+
+## 06/12/2026: livro em PDF (impressão), não tela
+
+- Usada no livro "Ler com o subconsciente" (A4, 100 páginas). Para **página impressa**, as regras de tela mudam:
+  - **Sombra:** em livro com cara de caderno, uma sombra leve em post-it e ficha ajuda a parecer papel colado. A regra "sem sombra em card" é para interface.
+  - **Medida:** uma coluna de 138 mm em A4 (uns 70 a 75 caracteres em Literata 11,6 pt) leu bem.
+  - **Contraste:** texto quase preto `#1F1D1C` em papel branco; caneta azul `#2747A0` e vermelho `#C83A2E` passam de 4,5:1.
+- **Preferências do Daniel para material impresso:** cara de livro de autoajuda (Greg McKeown), desenhos a lápis, só vermelho, azul, preto e branco, **nada de amarelo**. O visual de "atlas" (blocos, faixas, colunas) foi recusado.
+- **As 4 regras de composição valem no papel:** um quadro que cobria um post-it foi pego na revisão em zoom e corrigido com `clear: both`. Revise as páginas em zoom (60 a 90 dpi), não só em miniatura: em miniatura a sobreposição não aparece.

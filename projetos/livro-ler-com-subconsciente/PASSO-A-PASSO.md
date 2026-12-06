@@ -1,0 +1,79 @@
+# Projeto Livro "Ler com o subconsciente": passo a passo
+
+Livro em PDF A4 que junta as duas pesquisas (metaleitura e subconsciente na leitura) com um objetivo: usar o subconsciente para ler mais rápido e lembrar do que leu, mesmo lendo uma vez só. Feito em 06/12/2026.
+
+Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas. Ele não tem cópia de skills nem o código.
+
+## Onde está cada coisa
+
+- **Livro em PDF (100 páginas, A4):** `reports/Ler com o subconsciente.pdf`
+- **Código-fonte:** branch `projeto-apostila-metaleitura`, pasta `livro-ler-com-subconsciente/` (tem um `LEIA.md` com os comandos e as armadilhas).
+  https://github.com/danielvieirasilva0257-droid/claude-skills/tree/projeto-apostila-metaleitura/livro-ler-com-subconsciente
+- **As duas pesquisas de origem:**
+  - `reports/Metaleitura e neuroaprendizagem.md` (e a apostila `reports/Metaleitura e neuroaprendizagem.pdf`)
+  - `reports/Subconsciente na leitura e memorização.md`
+- **Histórias reais e citações conferidas:** `research_notes/Livro Ler com o subconsciente/` (`historias_reais.md` e `citacoes_verificadas.md`).
+
+## O que tem no livro
+
+- **5 partes e 14 capítulos com nome,** cada um aberto por uma epígrafe de um estudioso e por uma história real com nomes (no estilo de Greg McKeown: história, ideia, prática).
+- **O mapa do cérebro** (gravura 728 da *Anatomia de Gray*, a imagem enviada pelo Daniel) redesenhado a lápis de cor, com as 16 áreas da leitura numeradas. Cada exercício tem um post-it com o minimapa das áreas que ele usa.
+- **23 exercícios,** cada um com "como fazer", **"por que funciona"**, tempo, nota de evidência e cuidados.
+- **15 hábitos** (capítulo 13), um plano de 4 semanas e um dia de exemplo (capítulo 14).
+- **Para imprimir:** registro de progresso, checklist do dia, ficha de leitura e perguntas que fazem lembrar.
+- **Apêndice:** quem é quem, glossário, limites do livro, fontes principais e créditos das imagens.
+
+## Como foi feito
+
+1. **Conteúdo:** as duas pesquisas viraram capítulos. Histórias e citações foram pesquisadas de novo e conferidas na fonte (algumas lendas famosas foram corrigidas).
+2. **Texto:** escrito em português e revisado com a skill `humanizer` (sem travessão, sem "estudos mostram" sem dizer qual estudo).
+3. **Versão 1, tema "Atlas" (80 páginas):** recusada. O Daniel achou "feio, blocado e chato de ler" e pediu cara de livro de autoajuda, com desenhos a lápis.
+4. **Versão 2, tema "lápis e caneta" (100 páginas):**
+   - uma coluna só, Literata no texto e Caveat como letra de mão;
+   - desenhos a lápis feitos em código com rough.js (sacadas dos olhos, curva do esquecimento, hipnograma, ciclo, palácio da memória e outros);
+   - frases-chave sublinhadas à mão em caneta vermelha, notas de caneta azul na margem, post-its e fichas com sombra leve;
+   - cores só vermelho, azul, preto e branco (pedido do Daniel: nada de amarelo).
+5. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+
+## Comandos usados
+
+```bash
+# pegar o código (na branch do projeto)
+git fetch origin projeto-apostila-metaleitura
+git worktree add ../livro projeto-apostila-metaleitura
+cd ../livro/livro-ler-com-subconsciente
+
+# gerar o PDF (precisa do Playwright e do pypdf)
+node build.js "Ler com o subconsciente.pdf"
+
+# revisar páginas em zoom (gera PNGs lado a lado)
+python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
+
+# depois copiar o PDF para reports/ na branch de conhecimento
+```
+
+## Aprendizados
+
+- **Pergunte o gênero do livro antes do visual.** "Livro de estudo" virou "atlas" na primeira tentativa, e o Daniel queria autoajuda. O gênero decide mais que a paleta.
+- **O Chromium corta o que passa da margem do `@page`.** Use margem pequena na página e faça a coluna com `padding` no `body`. Assim, desenhos e notas podem sair da coluna.
+- **Desenho a lápis em código:** rough.js com sementes fixas. As peças pequenas (círculo, sublinhado, seta, fita) viram variáveis CSS em data URL e entram como `background`.
+- **Sublinhado à mão por linha:** `background` com o traço esticado + `box-decoration-break: clone`.
+- **Sumário automático:** o marcador invisível precisa ficar **dentro** do `<h1>`, senão cai uma página antes.
+- **Trocas de ordem no HTML** (post-it antes do texto) rodam antes dos marcadores que inserem `<div>`.
+- **Texto em SVG:** medir a largura das palavras no próprio Chromium antes de posicionar.
+- **Revisar em zoom (60 a 90 dpi),** não só em miniatura: sobreposição de texto não aparece em miniatura.
+- **Não use `rm` com `*`** no container: o filtro de segurança bloqueia. Gere as prévias em pastas novas.
+
+## Habilidades usadas
+
+- `skills/design/frontend-design/SKILL.md`: plano de design e crítica.
+- `skills/design/ui-ux-pro-max/SKILL.md`: tipografia, cor, contraste e revisão.
+- `skills/design/theme-factory/SKILL.md`: tema próprio ("lápis e caneta").
+- `skills/texto/humanizer/SKILL.md`: texto sem cara de IA.
+- Plataforma: `anthropic-skills:pdf` (montagem do PDF) e `anthropic-skills:deep-research` (as pesquisas).
+
+## Próximo passo (se o Daniel quiser)
+
+- Ajustes que o Daniel pedir depois de ler a versão 2.
+- Uma versão curta só com os exercícios, os hábitos e as folhas para imprimir.
+- Transformar o protocolo numa skill `metaleitura` (precisa de aprovação antes de salvar).

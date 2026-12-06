@@ -31,3 +31,20 @@ A skill incorpora os aprendizados até 12/10/2026 (entrada na base).
 ## 25/11/2026: conferida com a origem
 
 - Comparada com `anthropics/skills` no commit `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` (16/11/2026): o `SKILL.md` é **idêntico** ao nosso. Nada a atualizar.
+
+## 06/12/2026: livro em PDF "Ler com o subconsciente"
+
+- **O que foi feito:** o visual de um livro A4 de 100 páginas (HTML + CSS impresso pelo Chromium). Código na branch `projeto-apostila-metaleitura`, pasta `livro-ler-com-subconsciente/`.
+- **A primeira versão foi recusada.** O tema "Atlas" (colunas, faixas, caixas, quatro cores) ficou "feio, blocado e chato de ler". O Daniel queria **cara de livro de autoajuda, tipo Greg McKeown**: uma coluna só, muito respiro e desenhos a lápis. Lição: em livro, pergunte (ou deduza) **o gênero do livro** antes do estilo. "Livro de estudo" não é "atlas".
+- **O que deu certo na versão 2 (a ousadia ficou nos desenhos):**
+  - Uma coluna de 138 mm, Literata 11,6 pt com entrelinha 1,62, e Caveat como "letra de mão" para notas, números e rótulos.
+  - Desenhos a lápis feitos em código com **rough.js** (MIT), com sementes fixas para o livro sair igual a cada geração.
+  - Peças pequenas desenhadas à mão (círculo, sublinhado, seta, fita adesiva, caixinha) viram **variáveis CSS em data URL** (`--bg-*`) e são usadas como `background`. Linhas esticadas usam `preserveAspectRatio="none"` + `vector-effect="non-scaling-stroke"`.
+  - Frase-chave com **sublinhado de caneta vermelha** por linha: `background` + `box-decoration-break: clone`.
+  - Notas de caneta azul na margem, post-its com sombra leve e um pouco girados, fichas com linha vermelha de caderno.
+- **Cores do Daniel:** vermelho, azul, preto e branco. **Ele acha amarelo feio,** até como marca-texto. Destaque se faz com sublinhado à mão.
+- **Armadilhas do Chromium:**
+  - Ele **corta o que passa da margem do `@page`**. Use margem pequena na página (14 mm) e faça a coluna com `padding` no `body` (22 mm). Assim, notas e desenhos podem sair da coluna.
+  - Texto em SVG: meça a largura real das palavras no próprio Chromium antes de posicionar, senão elas se sobrepõem.
+  - Quadro depois de um post-it flutuante precisa de `clear: both`, senão cobre o post-it (texto sobre texto).
+  - Título + subtítulo de exercício: `break-after: avoid` no subtítulo, senão o título fica sozinho no pé da página.

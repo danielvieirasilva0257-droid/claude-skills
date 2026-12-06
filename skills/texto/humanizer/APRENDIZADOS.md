@@ -17,3 +17,10 @@ Adendos datados. O mais novo fica embaixo. Os arquivos oficiais ficam intactos.
 ## 12/10/2026: roteiro do Rotina v3
 
 - `rewrite --purpose marketing`, voz `casual`. Tirou o tom de anúncio ("Aí cada coisa fica num app diferente", "cai direto no gráfico") sem mexer nos fatos nem na CTA. Antes e depois: `research_notes/Rotina v3 2026-10/roteiro/`.
+
+## 06/12/2026: livro "Ler com o subconsciente"
+
+- Usada no texto em português do livro (14 capítulos, no estilo de Greg McKeown: uma história real, a ideia e depois os exercícios).
+- **O que a passada procurou:** frases "não é X, é Y" em série, trios forçados, travessão (o livro final não tem nenhum) e "estudos mostram" sem dizer qual estudo. Cada número do texto tem autor e ano, ou o tamanho da amostra.
+- **Não inventar:** as histórias e citações vieram de notas verificadas (`research_notes/Livro Ler com o subconsciente/`). Quando a fonte não confirmava um detalhe, o detalhe saiu.
+- **Citação nas epígrafes fica intacta,** mesmo que soe "formal": é a fala do autor.
