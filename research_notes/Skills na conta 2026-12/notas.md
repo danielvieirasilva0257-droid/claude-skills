@@ -21,3 +21,9 @@ Na conta elas aparecem como `anthropic-skills:<nome>` e valem em todas as conver
 ## Quando uma skill do repositório mudar
 
 Rode o script de novo e reenvie só o `.skill` dela; salvar com o mesmo nome substitui a antiga na conta.
+
+## 06/12/2026: segunda e terceira tentativas
+
+- Trocar o nome resolveu `brand-guidelines` e `theme-factory` (`-daniel`) e depois `humanizer` (`humanizer-daniel`). Tirar só o `allowed-tools` não bastou.
+- `shadcn-daniel`, `playwright-cli-daniel` e `deploy-to-vercel-daniel` ainda não aparecem na conta. Motivo desconhecido (não foi o nome nem o `allowed-tools`). Pacotes diferentes dos outros: shadcn tem .mjs/.tsx/.png/.yml; deploy-to-vercel tem .sh e um .zip dentro; playwright-cli só .md.
+- Teste de uso: `anthropic-skills:humanizer-daniel` carregou pela ferramenta Skill e leu o próprio `CONTEXTO.md` e `APRENDIZADOS.md` na pasta da conta. Conferência: as 51 skills da conta têm `SKILL.md` e `CONTEXTO.md`, e a pasta da `remotion-video` na conta é idêntica ao pacote enviado.
