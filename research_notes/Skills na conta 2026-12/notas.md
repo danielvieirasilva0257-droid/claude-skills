@@ -27,3 +27,8 @@ Rode o script de novo e reenvie só o `.skill` dela; salvar com o mesmo nome sub
 - Trocar o nome resolveu `brand-guidelines` e `theme-factory` (`-daniel`) e depois `humanizer` (`humanizer-daniel`). Tirar só o `allowed-tools` não bastou.
 - `shadcn-daniel`, `playwright-cli-daniel` e `deploy-to-vercel-daniel` ainda não aparecem na conta. Motivo desconhecido (não foi o nome nem o `allowed-tools`). Pacotes diferentes dos outros: shadcn tem .mjs/.tsx/.png/.yml; deploy-to-vercel tem .sh e um .zip dentro; playwright-cli só .md.
 - Teste de uso: `anthropic-skills:humanizer-daniel` carregou pela ferramenta Skill e leu o próprio `CONTEXTO.md` e `APRENDIZADOS.md` na pasta da conta. Conferência: as 51 skills da conta têm `SKILL.md` e `CONTEXTO.md`, e a pasta da `remotion-video` na conta é idêntica ao pacote enviado.
+
+## 06/12/2026: decisão do Daniel
+
+- `shadcn`, `playwright-cli` e `deploy-to-vercel` ficaram de fora **de propósito**: o Daniel não salvou porque elas rodam comandos sozinhas ("tinham linhas de código rodável, não quero isso"). Não reenviar.
+- Antes de mandar skill nova para a conta, avisar se ela tem scripts (.sh, .py, .js) ou manda rodar comandos.
