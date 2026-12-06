@@ -1,0 +1,90 @@
+// Build "Ler com o subconsciente" (A4 book): node build.js [outfile]
+// parts/*.html are concatenated in name order. Placeholders:
+//   <!--BRAINMAP-->      full Gray's plate with the 16 numbered areas
+//   <!--MINI:1,3,6-->    small plate with only those areas lit
+//   <!--HYPNOGRAM-->     one night of sleep
+// Cover = parts starting with 00 (printed with no margin). TOC: <span class="tp" data-p="Pn"></span>
+// is filled from hidden markers @@Pn@@ (class "pm") found in the first PDF pass.
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const bm = require('./brainmap.js');
+const EPI = require('./epigrafes.js');
+const dir = __dirname;
+const out = process.argv[2] || path.join(dir, 'livro.pdf');
+const TITLE = 'Ler com o subconsciente';
+const hypno = fs.readFileSync(path.join(dir, 'hypnogram.svg'), 'utf8');
+const css = '<link rel="stylesheet" href="style.css">';
+const wrap = (body, extra = '') => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${TITLE}</title>${css}${extra}</head><body>${body}</body></html>`;
+
+const parts = fs.readdirSync(path.join(dir, 'parts')).filter(f => f.endsWith('.html')).sort();
+const cover = parts.filter(f => f.startsWith('00'));
+const body = parts.filter(f => !f.startsWith('00'));
+// which exercises light each brain area: read every exercise id followed by its mini map
+const exByArea = {};
+for (const f of parts) {
+  const t = fs.readFileSync(path.join(dir, 'parts', f), 'utf8');
+  for (const m of t.matchAll(/class="ex-id">E(\d+)<\/span>[\s\S]*?<!--MINI:([\d,\s]+)-->/g))
+    for (const a of m[2].split(',').map(x => +x.trim())) (exByArea[a] = exByArea[a] || []).push(+m[1]);
+}
+const exrefs = a => { const l = [...new Set(exByArea[a] || [])].sort((x, y) => x - y); return l.length ? 'Exercícios: ' + l.map(n => 'E' + n).join(', ') : 'Sem exercício próprio: trabalha em segundo plano'; };
+// typographic quotes in text only (never inside tags, <style> or <svg>)
+const AREA = { 1: 'olhos', 2: 'tálamo', 3: 'córtex visual', 4: 'campos oculares', 5: 'tronco encefálico', 6: 'forma da palavra', 7: 'giro angular', 8: 'giro supramarginal',
+  9: 'Wernicke', 10: 'Broca', 11: 'central de significados', 12: 'pré-frontal', 13: 'cingulado anterior', 14: 'hipocampo', 15: 'amígdala', 16: 'cerebelo' };
+const curly = html => html.split(/(<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->|<[^>]+>)/).map((seg, i) => i % 2 ? seg :
+  seg.replace(/(^|[\s(\[\u00a0/])"/g, '$1\u201C').replace(/"/g, '\u201D').replace(/'/g, '\u2019')).join('');
+const miniWithKey = l => bm.mini(l) + '<div class="mini-key">' + String(l).split(',').map(x => +x.trim()).filter(Boolean)
+  .map(n => `<span><span class="ref on">${n}</span> ${AREA[n]}</span>`).join('') + '</div>';
+const epi = n => { const e = EPI[n]; if (!e) throw new Error('missing epigraph ' + n); return curly(`<blockquote class="epi"><p>${e[0]}</p><span class="who">${e[1]}</span></blockquote>`); };
+const read = f => curly(fs.readFileSync(path.join(dir, 'parts', f), 'utf8'))
+  .replace(/<!--EPI:(\d+)-->/g, (m, n) => epi(+n))
+  .replace(/<!--BRAINMAP-->/g, () => bm.full())
+  .replace(/<!--MINI:([\d,\s]+)-->/g, (m, l) => miniWithKey(l))
+  .replace(/<!--HYPNOGRAM-->/g, hypno)
+  .replace(/<!--COVERMAP-->/g, () => bm.cover())
+  .replace(/<!--EXREFS:(\d+)-->/g, (m, a) => exrefs(+a));
+fs.writeFileSync(path.join(dir, 'cover.html'), wrap(cover.map(read).join('\n'), '<style>@page{size:A4;margin:0}</style>'));
+fs.writeFileSync(path.join(dir, 'book.html'), wrap(body.map(read).join('\n')));
+
+const footer = `<div style="width:100%;font-family:'Instrument Sans',sans-serif;font-size:7.2pt;color:#80858D;padding:0 20mm 0 22mm;display:flex;justify-content:space-between"><span>${TITLE}</span><span class="pageNumber"></span></div>`;
+const pdfOpts = file => ({ path: file, format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: '<div></div>', footerTemplate: footer });
+
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  await p.goto('file://' + path.join(dir, 'cover.html'), { waitUntil: 'networkidle' });
+  await p.pdf({ path: path.join(dir, 'cover.pdf'), format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  const coverPages = Number(execFileSync('python3', ['-c', 'import sys;from pypdf import PdfReader;print(len(PdfReader(sys.argv[1]).pages))', path.join(dir, 'cover.pdf')]).toString());
+  await p.goto('file://' + path.join(dir, 'book.html'), { waitUntil: 'networkidle' });
+  await p.pdf(pdfOpts(path.join(dir, 'body.pdf')));
+  const map = JSON.parse(execFileSync('python3', ['-c', `
+import sys, json, re
+from pypdf import PdfReader
+r = PdfReader(sys.argv[1]); out = {}
+for i, pg in enumerate(r.pages):
+    for m in re.findall(r'@@(P\\w+)@@', pg.extract_text() or ''):
+        out.setdefault(m, []).append(i + 1)
+bad = {k: v for k, v in out.items() if len(v) != 1}
+if bad: print('WARNING markers on more than one page:', bad, file=sys.stderr)
+print(json.dumps({k: v[0] for k, v in out.items()}))
+`, path.join(dir, 'body.pdf')]).toString());
+  console.log('toc', JSON.stringify(map), 'cover pages', coverPages);
+  let html = fs.readFileSync(path.join(dir, 'book.html'), 'utf8');
+  html = html.replace(/<span class="tp" data-p="(P\w+)"><\/span>/g, (m, k) => `<span class="tp">${map[k] || ''}</span>`);
+  html = html.replace(/<span class="pm">@@P\w+@@<\/span>/g, ''); // markers only needed for the first pass
+  fs.writeFileSync(path.join(dir, 'book.html'), html);
+  await p.goto('file://' + path.join(dir, 'book.html'), { waitUntil: 'networkidle' });
+  await p.pdf(pdfOpts(path.join(dir, 'body.pdf')));
+  await b.close();
+  execFileSync('python3', ['-c', `
+from pypdf import PdfReader, PdfWriter
+import sys
+w = PdfWriter()
+for f in sys.argv[1:-1]:
+    for pg in PdfReader(f).pages: w.add_page(pg)
+w.add_metadata({'/Title': '${TITLE}: como ler mais rápido e lembrar do que leu', '/Author': 'Pesquisa organizada pelo Claude para o Daniel', '/Subject': 'Metaleitura, neuroaprendizagem e o subconsciente na leitura'})
+w.write(sys.argv[-1])
+print(len(w.pages), 'pages')
+`, path.join(dir, 'cover.pdf'), path.join(dir, 'body.pdf'), out], { stdio: 'inherit' });
+})();

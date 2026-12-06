@@ -1,0 +1,8 @@
+body.pdf
+cover.pdf
+book.html
+cover.html
+prev/
+test.pdf
+*.png
+!img/*.png
