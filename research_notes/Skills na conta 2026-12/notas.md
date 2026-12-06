@@ -32,3 +32,11 @@ Rode o script de novo e reenvie só o `.skill` dela; salvar com o mesmo nome sub
 
 - `shadcn`, `playwright-cli` e `deploy-to-vercel` ficaram de fora **de propósito**: o Daniel não salvou porque elas rodam comandos sozinhas ("tinham linhas de código rodável, não quero isso"). Não reenviar.
 - Antes de mandar skill nova para a conta, avisar se ela tem scripts (.sh, .py, .js) ou manda rodar comandos.
+
+## 06/12/2026: revisão de segurança do código das skills da conta
+
+Pedido do Daniel: ver se o código das 15 skills da conta que têm scripts é malicioso. Revisados 66 arquivos (~7.300 linhas), nas cópias da conta.
+
+- **Resultado: nada malicioso.** Nenhum envio de dados para servidor desconhecido, nenhum código escondido (sem base64 de comandos, sem linhas gigantes, sem caracteres invisíveis), nenhum acesso a senhas, SSH ou arquivos do sistema, nenhum comando que apague coisas fora da própria pasta de trabalho.
+- **Internet (só endereços oficiais):** Google Gemini (voz-pt-br, trilha-e-mixagem, com a chave do Daniel), download.blender.org com conferência SHA-256 e Poly Haven (blender-ia), GitHub no commit fixado (referencia-sites), Hugging Face (scroll-cinematico). Os componentes .tsx de exemplo carregam imagens de dicebear.com, cdn.21st.dev e fontes do Google.
+- **Pontos de atenção (não são maliciosos):** setup.sh do motion-video e motion-video-director instalam pacotes (npm, pip); webapp-testing/with_server.py roda o comando de servidor que receber (shell=True); motion-video sobe um servidor local só em 127.0.0.1 que grava só dentro de projects/; render.sh usa eval no project.js do próprio projeto.
