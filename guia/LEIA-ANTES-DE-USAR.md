@@ -111,6 +111,7 @@ claude-skills/
 │       └── combo-site-premium/        SKILL.md, APRENDIZADOS.md (site do zero, com 5 aprovações)
 │
 ├── projetos/                          UM PASSO-A-PASSO POR PROJETO (só esse arquivo)
+│   ├── apostila-metaleitura/PASSO-A-PASSO.md
 │   └── rotina/PASSO-A-PASSO.md
 │
 ├── reports/                           RELATÓRIOS FINAIS, em português
@@ -119,12 +120,14 @@ claude-skills/
 │   ├── Caça de skills de design e animação (2026-10-11).md
 │   ├── Blender premium, sites com IA, scroll e vídeo com IA (2026-10-12).md
 │   ├── Pendências e porcentagem de pesquisa (2026-10-12).md     o que está incompleto, com %
-│   └── Vídeo Rotina v3, skills e combos usados (2026-10-12).md   skills e combos do v3 + propostas novas
+│   ├── Vídeo Rotina v3, skills e combos usados (2026-10-12).md   skills e combos do v3 + propostas novas
+│   └── Metaleitura e neuroaprendizagem.md e .pdf                  relatório + apostila em PDF (06/12/2026)
 │
 └── research_notes/                    ANOTAÇÕES BRUTAS DE PESQUISA, uma pasta por tema
     ├── Motion design 3D e voz IA/     (com samples/ de voz)
     ├── Framer Motion 2026/
     ├── Rotina v3 2026-10/             mapa das 39 skills para um vídeo, briefing e roteiro do v3
+    ├── Metaleitura e neuroaprendizagem/   6 notas: cérebro na leitura, leitura dinâmica, memória, sono, estímulos, estudiosos
     └── Caça de skills 2026-10/        pesquisa e transcrição de cada rodada da caça de skills
         ├── motion-oficial/  button-animation/  ui-ux-pro-max/  refero-estilos/
         ├── blender-ia/  blender-premium/  video-ia/  sites/      (pesquisa-A, pesquisa-B, TRANSCRICAO, RESUMO)
@@ -137,6 +140,7 @@ claude-skills/
 
 Outras branches:
 - rotina-video                         código, áudio e vídeos do projeto Rotina (pasta rotina-video/)
+- projeto-apostila-metaleitura         código-fonte do PDF da apostila Metaleitura (pasta apostila-metaleitura/)
 - proposta-* / outras antigas          backups de propostas e PRs já mesclados (não apagar sem pedir)
 ```
 

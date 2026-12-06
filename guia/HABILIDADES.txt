@@ -101,6 +101,9 @@ relatório: vídeo Rotina v3 (12/10/2026): cada skill e combo usado, como foi us
 notas: Rotina v3: mapa das 39 skills para um vídeo (o que cada uma faz, conflitos, receita de design e animação, checklist de revisão), briefing e roteiro (copy → humanizado) | research_notes/Rotina v3 2026-10/ (comece pelo MAPA-SKILLS.md)
 notas: kit motion-video e dicas (Google AI Studio) | research_notes/Motion design 3D e voz IA/motion_video_kit_e_dicas.md
 notas: Framer Motion / Motion 14 (versão atual, novidades, skill e MCP oficiais, teste de compatibilidade) | research_notes/Framer Motion 2026/notas.md
+relatório: Metaleitura e neuroaprendizagem (06/12/2026): o que acontece no cérebro quando lemos, com as 16 áreas explicadas; técnicas com nota de evidência (forte a mito); protocolo de 8 fases; sono e "mente inconsciente"; olhos, luz e som; estudiosos com nota A a D; 235 fontes | reports/Metaleitura e neuroaprendizagem.md
+apostila em PDF: Metaleitura (42 páginas, para estudar e aplicar: mapa do cérebro, protocolo com minimapas, plano de 4 semanas, checklist e ficha de leitura para imprimir) | reports/Metaleitura e neuroaprendizagem.pdf (código-fonte: branch projeto-apostila-metaleitura)
+notas: metaleitura e neuroaprendizagem (neuroanatomia da leitura, leitura dinâmica, memória e metaaprendizagem, sono, estímulos visuais e sonoros, estudiosos) | research_notes/Metaleitura e neuroaprendizagem/
 amostras de voz (Kokoro, Piper, Chatterbox, Gemini, edge) e legendas alinhadas | research_notes/Motion design 3D e voz IA/samples/
 regras do repositório e do ambiente | CLAUDE.md
 manual de utilização do repositório (pastas, arquivos, receitas, GitHub, aprovação) | guia/LEIA-ANTES-DE-USAR.md
@@ -108,6 +111,7 @@ manual de utilização do repositório (pastas, arquivos, receitas, GitHub, apro
 2b) PROJETOS (cada um tem só um PASSO-A-PASSO com o que foi feito e os caminhos das habilidades)
 --------------------------------------------------------------------------------------------------
 El Bravo Hamburgueria (redesenho da marca em 2D: mascote lutador mexicano de MMA, mascot folio, logofolio, conceito da marca e aplicações em caixa, saco de delivery, camiseta, pôster, cartão, ticket; começou em 25/11/2026) | projetos/el-bravo/PASSO-A-PASSO.md (o trabalho visual fica no artifact de Design do Claude; o link está no PASSO-A-PASSO)
+Apostila Metaleitura (pesquisa de metaleitura e neuroaprendizagem virou relatório + apostila em PDF com protocolo; 06/12/2026) | projetos/apostila-metaleitura/PASSO-A-PASSO.md (código do PDF: branch projeto-apostila-metaleitura, pasta apostila-metaleitura/)
 Rotina (vídeos do app: teaser 10 s, explicativo 60 s, promo v2/v2.1 30 s com celular 3D, promo v3 30 s com o celular todo no Blender e promo v4 30 s = celular do Blender + visual papel e tinta do v2) | projetos/rotina/PASSO-A-PASSO.md (código: branch rotina-video, pasta rotina-video/)
 
 3) HABILIDADES DA PLATAFORMA (não estão no repositório; chamar pelo nome com a ferramenta Skill)
