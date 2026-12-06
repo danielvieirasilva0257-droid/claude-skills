@@ -1,0 +1,218 @@
+/* Apostila Metaleitura: print stylesheet for Chromium page.pdf */
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Lora"; src: url("fonts/Lora-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Italic.ttf"); font-weight: 400; font-style: italic; }
+
+:root {
+  --ink: #1C2230;
+  --ink-2: #4A5163;
+  --muted: #7C8191;
+  --rule: #E3DFD6;
+  --paper: #FFFFFF;
+  --cream: #F7F3EA;
+  --accent: #C8553D;      /* coral: chamadas e destaques */
+  --accent-soft: #F8E6DF;
+  --frontal: #F2D7B6;
+  --parietal: #CFE3E0;
+  --occipital: #D3DCEF;
+  --temporal: #E4D6EA;
+  --cerebelo: #C9D6C3;
+  --deep: #ECE7DE;
+  --forte: #2F7D5B;
+  --moderada: #2D6A9F;
+  --fraca: #B7791F;
+  --mito: #B4413A;
+}
+
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 10.4pt;
+  line-height: 1.58;
+  color: var(--ink);
+  background: var(--paper);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-rendering: optimizeLegibility;
+}
+p { margin: 0 0 0.7em; orphans: 3; widows: 3; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+ul, ol { margin: 0 0 0.8em; padding-left: 1.25em; }
+li { margin-bottom: 0.25em; }
+li::marker { color: var(--accent); }
+
+h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 34pt; line-height: 1.05; margin: 0 0 0.3em; letter-spacing: -0.01em; }
+h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 21pt; line-height: 1.12; margin: 1.3em 0 0.45em; }
+h3 { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 11.5pt; line-height: 1.3; margin: 1.2em 0 0.35em; letter-spacing: 0.01em; }
+h4 { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 1em 0 0.3em; }
+
+.sans { font-family: "Instrument Sans", sans-serif; }
+.kicker { font-family: "Instrument Sans", sans-serif; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); }
+.lead { font-size: 12pt; line-height: 1.55; color: var(--ink-2); }
+.small { font-size: 8.8pt; line-height: 1.45; color: var(--ink-2); }
+.center { text-align: center; }
+.pb { break-before: page; page-break-before: always; }
+.avoid { break-inside: avoid; page-break-inside: avoid; }
+
+/* ---------- part openers ---------- */
+.part {
+  break-before: page; page-break-before: always;
+  padding-top: 38mm;
+  margin-bottom: 8mm;
+}
+.part .num { font-family: "Instrument Serif", serif; font-size: 80pt; line-height: 0.9; color: var(--accent); }
+.part h1 { margin-top: 4mm; font-size: 38pt; }
+.part .lead { max-width: 135mm; margin-top: 5mm; }
+.part .rule { width: 28mm; height: 3px; background: var(--ink); margin: 7mm 0 0; }
+
+/* ---------- callouts ---------- */
+.box { border-radius: 3mm; padding: 4mm 5mm; margin: 1em 0 1.1em; break-inside: avoid; page-break-inside: avoid; }
+.box > :last-child { margin-bottom: 0; }
+.box .label { font-family: "Instrument Sans", sans-serif; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 1.8mm; display: block; }
+.box.brain { background: var(--cream); border-left: 3px solid var(--ink); }
+.box.brain .label { color: var(--ink); }
+.box.do { background: #EAF3EE; border-left: 3px solid var(--forte); }
+.box.do .label { color: var(--forte); }
+.box.warn { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.box.warn .label { color: var(--accent); }
+.box.info { background: #EAF0F7; border-left: 3px solid var(--moderada); }
+.box.info .label { color: var(--moderada); }
+
+.quote { font-family: "Instrument Serif", serif; font-style: italic; font-size: 17pt; line-height: 1.25; color: var(--ink); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 4mm 0; margin: 1.2em 0; break-inside: avoid; }
+.quote .who { display: block; font-family: "Instrument Sans", sans-serif; font-style: normal; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 2mm; }
+
+/* ---------- evidence badges ---------- */
+.g { display: inline-block; font-family: "Instrument Sans", sans-serif; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; border-radius: 1.2mm; padding: 0.35mm 1.8mm 0.25mm; vertical-align: 1px; white-space: nowrap; }
+.g.forte { background: var(--forte); }
+.g.moderada { background: var(--moderada); }
+.g.fraca { background: var(--fraca); }
+.g.mito { background: var(--mito); }
+.g.prejudica { background: #6B1F1A; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 0.8em 0 1.2em; font-size: 9pt; line-height: 1.42; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.1em; text-align: left; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); padding: 1.8mm 2mm; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--rule); padding: 2mm; vertical-align: top; }
+td:first-child { font-weight: 700; }
+table.plain td:first-child { font-weight: 400; }
+
+/* ---------- brain map ---------- */
+figure { margin: 0.6em 0 1em; break-inside: avoid; page-break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-family: "Instrument Sans", sans-serif; font-size: 8.3pt; color: var(--ink-2); line-height: 1.45; margin-top: 2mm; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 6mm; font-family: "Instrument Sans", sans-serif; font-size: 8.4pt; line-height: 1.35; margin: 2mm 0 0; }
+.legend .it { display: flex; gap: 2mm; align-items: baseline; }
+.dot { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--ink); color: #fff; font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 7.4pt; line-height: 1; position: relative; top: 1px; }
+.swatch { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: 0.8mm; vertical-align: -0.3mm; margin-right: 1mm; border: 1px solid rgba(0,0,0,.15); }
+
+/* ---------- brain area cards ---------- */
+.area { display: grid; grid-template-columns: 11mm 1fr; gap: 0 3.5mm; padding: 3.6mm 0 3.2mm; border-top: 1px solid var(--rule); break-inside: avoid; page-break-inside: avoid; }
+.area .n { width: 9mm; height: 9mm; border-radius: 50%; background: var(--ink); color: #fff; font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 10pt; display: flex; align-items: center; justify-content: center; margin-top: 1mm; }
+.area h3 { margin: 0 0 0.6mm; font-size: 12pt; }
+.area .sci { font-family: "Instrument Sans", sans-serif; font-size: 8.2pt; color: var(--muted); margin-bottom: 1.6mm; }
+.area .sci .lobe { display: inline-block; border-radius: 1mm; padding: 0 1.5mm; color: var(--ink); margin-right: 1.5mm; font-weight: 700; }
+.area p { margin-bottom: 1.4mm; }
+.area .meta { display: grid; grid-template-columns: auto 1fr; gap: 0.6mm 2.5mm; font-size: 9pt; line-height: 1.45; margin-top: 1.2mm; }
+.area .meta b { font-family: "Instrument Sans", sans-serif; font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); padding-top: 0.5mm; white-space: nowrap; }
+.lobe.frontal { background: var(--frontal); } .lobe.parietal { background: var(--parietal); }
+.lobe.occipital { background: var(--occipital); } .lobe.temporal { background: var(--temporal); }
+.lobe.cerebelo { background: var(--cerebelo); } .lobe.profunda { background: var(--deep); }
+
+/* ---------- timeline (journey of a word) ---------- */
+.timeline { position: relative; margin: 6mm 0 4mm; padding-left: 26mm; break-inside: avoid; }
+.timeline::before { content: ""; position: absolute; left: 21mm; top: 1mm; bottom: 1mm; width: 2px; background: var(--rule); }
+.tl { position: relative; margin-bottom: 3.2mm; }
+.tl .t { position: absolute; left: -26mm; width: 18mm; text-align: right; font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 8.6pt; color: var(--accent); top: 0.4mm; }
+.tl::before { content: ""; position: absolute; left: -6.4mm; top: 1.6mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.tl h3 { margin: 0 0 0.5mm; font-size: 10.5pt; }
+.tl p { margin: 0; font-size: 9.4pt; line-height: 1.45; color: var(--ink-2); }
+
+/* ---------- protocol steps ---------- */
+.phase { break-inside: avoid; page-break-inside: avoid; border: 1px solid var(--rule); border-radius: 3mm; margin: 4mm 0 5mm; overflow: hidden; }
+.phase .ph-head { display: flex; align-items: baseline; gap: 4mm; background: var(--ink); color: #fff; padding: 3mm 5mm; }
+.phase .ph-head .ph-n { font-family: "Instrument Serif", serif; font-size: 22pt; line-height: 1; color: #F4B7A6; }
+.phase .ph-head .ph-t { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 12pt; }
+.phase .ph-head .ph-time { margin-left: auto; font-family: "Instrument Sans", sans-serif; font-size: 8.6pt; color: #C9CDD8; white-space: nowrap; }
+.phase .ph-body { padding: 3.5mm 5mm 3mm; }
+.phase .ph-body ol, .phase .ph-body ul { margin-bottom: 0.4em; }
+.phase .ph-brain { background: var(--cream); padding: 3mm 5mm 3.2mm; font-size: 9.2pt; line-height: 1.5; border-top: 1px solid var(--rule); }
+.phase .ph-brain .label { font-family: "Instrument Sans", sans-serif; font-size: 7.6pt; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 1mm; }
+.ref-dot { display: inline-flex; align-items: center; justify-content: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--ink); color: #fff; font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 6.4pt; line-height: 1; vertical-align: 0.2mm; margin: 0 0.4mm; }
+
+/* ---------- checklist ---------- */
+.check { list-style: none; padding-left: 0; }
+.check li { position: relative; padding-left: 7mm; margin-bottom: 1.6mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: 0.9mm; width: 3.6mm; height: 3.6mm; border: 1.5px solid var(--ink); border-radius: 0.8mm; }
+
+/* ---------- two columns ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.cols > div > :first-child { margin-top: 0; }
+
+/* ---------- week plan ---------- */
+.week { border-left: 3px solid var(--accent); padding: 0.5mm 0 0.5mm 5mm; margin: 4mm 0; break-inside: avoid; }
+.week h3 { margin-top: 0; }
+
+/* ---------- worksheet ---------- */
+.sheet { border: 1.5px solid var(--ink); border-radius: 3mm; padding: 5mm 6mm; break-inside: avoid; }
+.sheet .line { border-bottom: 1px solid #CFC9BD; height: 7.5mm; }
+.sheet .fld { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 8.2pt; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4mm; color: var(--ink-2); }
+
+/* ---------- table of contents ---------- */
+.toc { list-style: none; padding: 0; margin: 6mm 0 0; }
+.toc li { display: flex; align-items: baseline; gap: 3mm; padding: 2.4mm 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.toc .tn { font-family: "Instrument Serif", serif; font-size: 18pt; color: var(--accent); width: 10mm; flex: none; line-height: 1; }
+.toc .tt { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 11pt; }
+.toc .td { font-size: 9pt; color: var(--ink-2); display: block; font-family: "Lora", serif; font-weight: 400; }
+
+/* ---------- references ---------- */
+.refs { padding-left: 2.3em; font-size: 8.2pt; line-height: 1.42; color: var(--ink-2); }
+.refs li { margin-bottom: 1.2mm; break-inside: avoid; }
+.refs a { border: 0; color: var(--moderada); word-break: break-all; }
+
+/* ---------- people ---------- */
+.person { padding: 2.6mm 0; border-top: 1px solid var(--rule); break-inside: avoid; }
+.person .nm { font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 10.5pt; }
+.person .rl { font-family: "Instrument Sans", sans-serif; font-size: 8.2pt; color: var(--muted); }
+.person p { margin: 1mm 0 0; font-size: 9.3pt; line-height: 1.48; }
+
+/* ---------- evidence tags inside protocol ---------- */
+.tag { display: inline-block; font-family: "Instrument Sans", sans-serif; font-size: 6.8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 1mm; padding: 0.1mm 1.4mm 0; vertical-align: 0.5px; white-space: nowrap; }
+.tag.ev { background: #E1EFE7; color: var(--forte); }
+.tag.es { background: #F3EAD9; color: #8A5A12; }
+.tag.no { background: #F6E1DE; color: var(--mito); }
+
+/* ---------- phase layout (long phases may break across pages) ---------- */
+.phase { break-inside: auto; page-break-inside: auto; border: 0; border-radius: 0; overflow: visible; margin: 7mm 0 4mm; }
+.phase .ph-head { border-radius: 2.5mm; break-after: avoid; page-break-after: avoid; }
+.phase .ph-why { font-style: italic; color: var(--ink-2); margin: 3mm 0 2mm; break-after: avoid; }
+.phase .ph-body { padding: 0; }
+.phase .ph-body ol > li { margin-bottom: 1.6mm; }
+.phase .ph-brain { display: grid; grid-template-columns: 1fr 52mm; gap: 5mm; align-items: start; border-radius: 2.5mm; border: 0; margin-top: 3mm; padding: 4mm 5mm; break-inside: avoid; page-break-inside: avoid; }
+.phase .ph-brain svg { width: 52mm; height: auto; display: block; }
+.mini-cap { font-family: "Instrument Sans", sans-serif; font-size: 7pt; color: var(--muted); text-align: center; margin-top: 1mm; line-height: 1.3; }
+.pm { font-size: 1pt; color: #fff; line-height: 0; }
+.toc .tp { margin-left: auto; font-family: "Instrument Sans", sans-serif; font-weight: 700; font-size: 10pt; color: var(--ink-2); }
+
+/* ---------- images ---------- */
+.part.has-fig { display: grid; grid-template-columns: 1fr 60mm; column-gap: 10mm; align-items: start; }
+.part-fig img { width: 100%; display: block; }
+.credit { font-family: "Instrument Sans", sans-serif; font-size: 7pt; line-height: 1.35; color: var(--muted); margin-top: 1.5mm; }
+.fig-real img { width: 100%; display: block; }
+.area .side-img { float: right; width: 46mm; margin: 0 0 2mm 4mm; }
+.area .side-img img { width: 100%; display: block; }
+svg.hypno { width: 100%; height: auto; display: block; }

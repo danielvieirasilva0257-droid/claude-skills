@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" class="hypno" role="img" aria-label="Hipnograma de uma noite de 8 horas">
+<line x1="112" x2="780" y1="34" y2="34" stroke="#E3DFD6" stroke-width="1"/>
+<text x="102" y="38" text-anchor="end" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#4A5163">Acordado</text>
+<line x1="112" x2="780" y1="74" y2="74" stroke="#E3DFD6" stroke-width="1"/>
+<text x="102" y="78" text-anchor="end" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#C8553D">Sono REM</text>
+<line x1="112" x2="780" y1="108" y2="108" stroke="#E3DFD6" stroke-width="1"/>
+<text x="102" y="112" text-anchor="end" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#4A5163">Leve (N1)</text>
+<line x1="112" x2="780" y1="142" y2="142" stroke="#E3DFD6" stroke-width="1"/>
+<text x="102" y="146" text-anchor="end" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#4A5163">Leve (N2)</text>
+<line x1="112" x2="780" y1="180" y2="180" stroke="#E3DFD6" stroke-width="1"/>
+<text x="102" y="184" text-anchor="end" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#2D6A9F">Profundo (N3)</text>
+<line x1="112.0" x2="112.0" y1="196" y2="202" stroke="#7C8191"/>
+<text x="112.0" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">0 h</text>
+<line x1="195.5" x2="195.5" y1="196" y2="202" stroke="#7C8191"/>
+<text x="195.5" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">1 h</text>
+<line x1="279.0" x2="279.0" y1="196" y2="202" stroke="#7C8191"/>
+<text x="279.0" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">2 h</text>
+<line x1="362.5" x2="362.5" y1="196" y2="202" stroke="#7C8191"/>
+<text x="362.5" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">3 h</text>
+<line x1="446.0" x2="446.0" y1="196" y2="202" stroke="#7C8191"/>
+<text x="446.0" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">4 h</text>
+<line x1="529.5" x2="529.5" y1="196" y2="202" stroke="#7C8191"/>
+<text x="529.5" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">5 h</text>
+<line x1="613.0" x2="613.0" y1="196" y2="202" stroke="#7C8191"/>
+<text x="613.0" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">6 h</text>
+<line x1="696.5" x2="696.5" y1="196" y2="202" stroke="#7C8191"/>
+<text x="696.5" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">7 h</text>
+<line x1="780.0" x2="780.0" y1="196" y2="202" stroke="#7C8191"/>
+<text x="780.0" y="216" text-anchor="middle" font-family="Instrument Sans" font-size="11.5" fill="#7C8191">8 h</text>
+<rect x="142.6" y="180" width="55.7" height="12" fill="#2D6A9F" opacity=".85"/>
+<rect x="217.8" y="68" width="13.9" height="12" rx="3" fill="#C8553D"/>
+<rect x="251.2" y="180" width="52.9" height="12" fill="#2D6A9F" opacity=".85"/>
+<rect x="334.7" y="68" width="27.8" height="12" rx="3" fill="#C8553D"/>
+<rect x="390.3" y="180" width="19.5" height="12" fill="#2D6A9F" opacity=".85"/>
+<rect x="454.4" y="68" width="36.2" height="12" rx="3" fill="#C8553D"/>
+<rect x="554.5" y="68" width="52.9" height="12" rx="3" fill="#C8553D"/>
+<rect x="665.9" y="68" width="75.1" height="12" rx="3" fill="#C8553D"/>
+<path d="M112.0,34 L120.3,34 L120.3,108 L128.7,108 L128.7,142 L142.6,142 L142.6,180 L198.3,180 L198.3,142 L217.8,142 L217.8,74 L231.7,74 L231.7,142 L251.2,142 L251.2,180 L304.1,180 L304.1,142 L334.7,142 L334.7,74 L362.5,74 L362.5,142 L390.3,142 L390.3,180 L409.8,180 L409.8,142 L454.4,142 L454.4,74 L490.5,74 L490.5,108 L501.7,108 L501.7,142 L554.5,142 L554.5,74 L607.4,74 L607.4,34 L615.8,34 L615.8,142 L665.9,142 L665.9,74 L741.0,74 L741.0,34 L780.0,34" fill="none" stroke="#1C2230" stroke-width="2" stroke-linejoin="round"/>
+<line x1="446.0" x2="446.0" y1="14" y2="196" stroke="#1C2230" stroke-dasharray="3 4" opacity=".45"/>
+<text x="279.0" y="240" text-anchor="middle" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#2D6A9F">1ª metade: mais sono profundo, o hipocampo reprisa o dia</text>
+<text x="613.0" y="240" text-anchor="middle" font-family="Instrument Sans" font-size="12.5" font-weight="700" fill="#C8553D">2ª metade: mais REM, integração e emoção</text>
+</svg>

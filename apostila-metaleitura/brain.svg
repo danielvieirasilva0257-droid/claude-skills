@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" class="brain-map" role="img" aria-label="Mapa do cérebro: vista lateral do hemisfério esquerdo com as áreas da leitura numeradas">
+  <defs>
+    <clipPath id="cerebrum">
+      <path id="cerebrumPath" d="M110,300 C70,240 85,150 160,110 C240,55 380,40 480,52 C590,65 690,130 715,230 C728,285 705,330 660,348 C610,362 560,372 520,385 C450,405 340,412 285,385 C245,365 238,330 262,312 C230,318 200,325 170,322 C140,320 120,312 110,300 Z"/>
+    </clipPath>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C8553D"/>
+    </marker>
+  </defs>
+
+  <!-- brainstem and cerebellum (behind) -->
+  <path d="M468,370 C480,420 486,470 478,530 L522,530 C516,470 516,420 532,378 Z" fill="#D9D3C7" stroke="#8A8275" stroke-width="1.5"/>
+  <path d="M540,382 C580,356 662,348 704,360 C740,374 740,424 702,444 C650,466 578,458 546,432 C526,415 526,394 540,382 Z" fill="#C9D6C3" stroke="#6F8566" stroke-width="1.5"/>
+  <g stroke="#6F8566" stroke-width="1" fill="none" opacity=".7">
+    <path d="M556,400 C600,388 660,386 716,396"/>
+    <path d="M552,416 C600,408 660,410 712,416"/>
+    <path d="M566,432 C610,428 660,430 698,432"/>
+  </g>
+
+  <!-- lobes -->
+  <g clip-path="url(#cerebrum)">
+    <path d="M0,0 L428,0 C418,90 395,190 365,283 L262,318 L0,420 Z" fill="#F2D7B6"/>
+    <path d="M428,0 L625,0 C630,100 635,200 640,300 L480,250 L365,283 C395,190 418,90 428,0 Z" fill="#CFE3E0"/>
+    <path d="M625,0 L800,0 L800,560 L640,560 C645,450 642,360 640,300 C635,200 630,100 625,0 Z" fill="#D3DCEF"/>
+    <path d="M0,420 L262,318 L365,283 L480,250 L640,300 C642,360 645,450 640,560 L0,560 Z" fill="#E4D6EA"/>
+    <!-- gyri hints -->
+    <g stroke="#FFFFFF" stroke-width="2.2" fill="none" opacity=".75" stroke-linecap="round">
+      <path d="M150,150 C210,120 290,108 350,104"/>
+      <path d="M130,215 C200,192 280,182 345,190"/>
+      <path d="M520,110 C560,150 590,190 600,240"/>
+      <path d="M300,340 C380,330 470,318 590,328"/>
+      <path d="M660,170 C680,200 690,240 690,280"/>
+      <path d="M455,70 C450,140 430,210 410,262"/>
+    </g>
+    <!-- major sulci -->
+    <g stroke="#8A7F72" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M428,48 C418,110 398,190 368,280"/>
+      <path d="M262,318 L365,283 L480,250 C520,262 560,268 590,282"/>
+    </g>
+  </g>
+  <use href="#cerebrumPath" fill="none" stroke="#5F574C" stroke-width="2.2"/>
+
+  <!-- lobe labels -->
+  <g font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#6B6157" opacity=".85">
+    <text x="150" y="95" transform="rotate(-18 150 95)">FRONTAL</text>
+    <text x="500" y="70" transform="rotate(10 500 70)">PARIETAL</text>
+    <text x="728" y="168" transform="rotate(68 728 168)">OCCIPITAL</text>
+    <text x="350" y="388">TEMPORAL</text>
+    <text x="595" y="478">CEREBELO</text>
+    <text x="440" y="548">TRONCO</text>
+  </g>
+
+  <!-- eye and optic pathway -->
+  <g transform="translate(34,318)">
+    <path d="M0,14 C14,-2 44,-2 58,14 C44,30 14,30 0,14 Z" fill="#FFFFFF" stroke="#5F574C" stroke-width="2"/>
+    <circle cx="29" cy="14" r="9" fill="#3E6E8E"/>
+    <circle cx="29" cy="14" r="4" fill="#1C2230"/>
+  </g>
+  <path d="M94,332 C220,350 360,330 455,300 C560,268 640,262 690,258" fill="none" stroke="#C8553D" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+
+  <!-- arcuate fasciculus -->
+  <path d="M262,272 C300,215 380,200 450,205 C520,210 560,240 540,282" fill="none" stroke="#7A4E9A" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+
+  <!-- deep structures (dashed) -->
+  <g fill="#FFFFFF" fill-opacity=".55" stroke="#1C2230" stroke-width="1.6" stroke-dasharray="4 3">
+    <ellipse cx="455" cy="298" rx="26" ry="18"/>
+    <ellipse cx="440" cy="350" rx="34" ry="12"/>
+    <ellipse cx="380" cy="345" rx="13" ry="11"/>
+    <ellipse cx="250" cy="205" rx="40" ry="16"/>
+    <ellipse cx="500" cy="395" rx="14" ry="12"/>
+    <ellipse cx="605" cy="368" rx="44" ry="13"/>
+  </g>
+  <!-- numbered markers -->
+  <g font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <g class="mk" data-n="1" transform="translate(63,296)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">1</text></g>
+    <g class="mk" data-n="2" transform="translate(455,298)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">2</text></g>
+    <g class="mk" data-n="3" transform="translate(697,252)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">3</text></g>
+    <g class="mk" data-n="4" transform="translate(330,118)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">4</text></g>
+    <g class="mk" data-n="5" transform="translate(500,395)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">5</text></g>
+    <g class="mk" data-n="6" transform="translate(605,368)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">6</text></g>
+    <g class="mk" data-n="7" transform="translate(592,205)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">7</text></g>
+    <g class="mk" data-n="8" transform="translate(515,186)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">8</text></g>
+    <g class="mk" data-n="9" transform="translate(562,300)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">9</text></g>
+    <g class="mk" data-n="10" transform="translate(252,282)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">10</text></g>
+    <g class="mk" data-n="11" transform="translate(300,352)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">11</text></g>
+    <g class="mk" data-n="12" transform="translate(180,165)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">12</text></g>
+    <g class="mk" data-n="13" transform="translate(250,205)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">13</text></g>
+    <g class="mk" data-n="14" transform="translate(445,350)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">14</text></g>
+    <g class="mk" data-n="15" transform="translate(380,345)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">15</text></g>
+    <g class="mk" data-n="16" transform="translate(655,418)"><circle r="12" fill="#1C2230" stroke="#FFFFFF" stroke-width="2"/><text y="4.6" fill="#FFFFFF">16</text></g>
+  </g>
+</svg>
