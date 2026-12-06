@@ -121,13 +121,15 @@ claude-skills/
 │   ├── Blender premium, sites com IA, scroll e vídeo com IA (2026-10-12).md
 │   ├── Pendências e porcentagem de pesquisa (2026-10-12).md     o que está incompleto, com %
 │   ├── Vídeo Rotina v3, skills e combos usados (2026-10-12).md   skills e combos do v3 + propostas novas
-│   └── Metaleitura e neuroaprendizagem.md e .pdf                  relatório + apostila em PDF (06/12/2026)
+│   ├── Metaleitura e neuroaprendizagem.md e .pdf                  relatório + apostila em PDF (06/12/2026)
+│   └── Subconsciente na leitura e memorização.md                  o que o cérebro faz sozinho, mitos e protocolo (06/12/2026)
 │
 └── research_notes/                    ANOTAÇÕES BRUTAS DE PESQUISA, uma pasta por tema
     ├── Motion design 3D e voz IA/     (com samples/ de voz)
     ├── Framer Motion 2026/
     ├── Rotina v3 2026-10/             mapa das 39 skills para um vídeo, briefing e roteiro do v3
     ├── Metaleitura e neuroaprendizagem/   6 notas: cérebro na leitura, leitura dinâmica, memória, sono, estímulos, estudiosos
+    ├── Subconsciente na leitura e memorização/   5 notas: leitura automática, sono, emoção e imagens, mitos, incubação
     └── Caça de skills 2026-10/        pesquisa e transcrição de cada rodada da caça de skills
         ├── motion-oficial/  button-animation/  ui-ux-pro-max/  refero-estilos/
         ├── blender-ia/  blender-premium/  video-ia/  sites/      (pesquisa-A, pesquisa-B, TRANSCRICAO, RESUMO)
