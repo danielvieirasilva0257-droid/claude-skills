@@ -24,7 +24,7 @@ Os prompts estão em inglês com títulos em chinês; o essencial está aqui em 
 | `09-bauhaus` | Geométrico / Bauhaus | 7,71 | marca de design, poster animado |
 | `10-synthwave` | Synthwave / VHS / Y2K | 8,21 | retrô, música, evento noturno |
 | `12-aurora-glass` | Aurora + vidro (glassmorphism) | 8,07 | app tech, SaaS (cuidado com o "azul-roxo de IA") |
-| `18-hanazi` | Letreiro de programa de TV (花字) | 7,64 | Reels engraçado, legenda chamativa 9:16 |
+| `18-hanazi` | Letreiro de programa de TV | 7,64 | Reels engraçado, legenda chamativa 9:16 |
 | `19-paperclip` | Explicativo com personagens adesivo | 7,71 | explicar um assunto com humor |
 | `20-pixel` | Pixel art 8-bit | 8,07 | jogo, nostalgia, promoção divertida |
 | `22-hud` | HUD / FUI cyberpunk | 7,93 | tech, segurança, dados ao vivo |

@@ -1,26 +1,26 @@
-# 液态流动 Liquid Motion
+# Liquid Motion
 
-**原片**：drop.「万物始于一滴」 · 1920×1080 · 30 fps · 10 秒 · AI 评审终评 7.57 / 10
+**Original film:** drop. "Everything starts with a drop" · 1920×1080 · 30 fps · 10 s · final AI jury score 7.57 / 10
 
-**源码**：[demos/07-liquid/](../demos/07-liquid/)
+**Source:** [demos/07-liquid/](../demos/07-liquid/)
 
-## 怎么用
+## How to use
 
-1. 新建一个空文件夹，在里面打开一个能写代码、能执行命令的 AI 助手（例如 Claude Code）。本机需要能跑网页渲染（Node + Chrome）和 ffmpeg。
-2. 把下面「提示词」整段复制进去发送。
-3. 想换成自己的内容：改 `Creative seed` 里的故事、品牌名、文案和配色，或者改 `Output` 里的尺寸（比如竖屏 1080×1920）。不要删 `Signature features` 那一段，它是这种风格被一眼认出来的依据。
-4. 想再提高：成片出来后，另开一个 AI 用 [rubric.md](../rubric.md) 评审，把评审意见贴回给制作的 AI 再改一轮。原片就是这样改了两轮。
+1. Create an empty folder and open an AI assistant that can write code and run commands in it (for example Claude Code). The machine needs to render web pages (Node + Chrome) and run ffmpeg.
+2. Copy the whole "Prompt" below and send it.
+3. To use your own content: change the story, brand name, copy and colours in `Creative seed`, or the size in `Output` (for example vertical 1080×1920). Do not delete the `Signature features` section: it is what makes this style recognisable at a glance.
+4. To push it further: once the film is rendered, have a second AI review it with [rubric.md](../rubric.md), then paste the review back to the AI that made it for another round. The original films went through two rounds like this.
 
-## 提示词
+## Prompt
 
 ```text
 You are the director, motion designer, engineer and sound designer of ONE 10-second motion-design film.
 The goal is the most classic, yet most stunning form of this style — award-shortlist / high-end commercial quality. A clean,
 template-looking result is a fail. Benchmarks: Buck, ManvsMachine, Ordinary Folk, Giant Ant, Territory Studio, Apple keynote
-motion, Pentagram motion identities, top Behance/Motionographer features, top 抖音/B站 designer accounts.
+motion, Pentagram motion identities, top Behance/Motionographer features, top Douyin/Bilibili designer accounts.
 
 # Style
-液态流动 Liquid Motion
+Liquid Motion
 
 # Output (fixed)
 - 1920×1080, 30 fps, exactly 10.000 s (300 frames), H.264 MP4 with stereo AAC audio (48 kHz), mastered to −14 LUFS
@@ -31,7 +31,7 @@ HTML WebGL2 fragment shader: 2D SDF metaballs (smooth-min) + fake 3D lighting fr
 (You may choose a better route if it clearly raises quality; say why.)
 
 # Creative seed
-「液态创世」Liquid logo genesis — glossy, organic, high energy.
+"Liquid genesis": Liquid logo genesis — glossy, organic, high energy.
 - Deep plum ground; glossy candy liquid (hot orange → pink → violet) with specular highlights and fresnel rim so it reads like thick 3D liquid, not flat blobs.
 - 0–2s: droplets fall and splash with squash on landing; 2–4s: blobs merge via metaball fusion — stretched necks, snap, 2–3 frame rebound; secondary droplets follow 2–3 frames late;
 - 4–6s: a big liquid wave floods across the frame as a transition (wavy front with 3–5 phase-offset bulges);
@@ -43,13 +43,13 @@ Sound: bubbly gloops, pour, splash, drip, deep bass swell under a glossy synth b
 You are the director: you may change the concept, copy, story beats and brand names if you find a stronger idea, but the result must remain the CANONICAL, instantly-recognisable form of this style and must hit its signature features below.
 
 # Signature features and key techniques (the result is judged against these)
-图形像液体一样流动、拉丝、滴落、融合：转场是一泼颜料漫过屏幕，logo 从一滴液体聚合成形。有机、解压、高能量，广泛用于音乐视频、食品饮料广告和转场包装。
-视觉特征 波浪边缘转场, 拉丝与滴落, metaball融合, 次级液滴跟随, 有机曲线永不直线
-关键技法 液态转场：遮罩路径手 K 波浪形前沿扫过画面，前沿加 3~5 个错相位的凸起
-metaball 融合的通用伪造法：高斯模糊(20px+) → 提高对比度阈值（AE 用 Levels 收紧、Web 用 feColorMatrix alpha 阈值），两球靠近即自动'粘连'
-拉丝-断裂-回弹：主形离开时留一条细颈，断裂瞬间两端各回弹 2~3 帧
-缓动前快后慢 cubic-bezier(0.22,1,0.36,1)，液体只会被'甩'出去不会匀速
-次级液滴延迟主体 2~3 帧跟随（follow-through），落地做扁平化 squash
+Shapes flow, stretch, drip and merge like liquid: a transition is a splash of paint sweeping across the screen, and the logo gathers out of a single drop. Organic, satisfying, high energy; widely used in music videos, food and drink ads and transition packs.
+Visual features: wavy-edged transitions, stretching and dripping, metaball merging, secondary droplets following, organic curves and never a straight line
+Key techniques: liquid transition: a hand-keyframed wavy front sweeps across the frame, with 3–5 bulges out of phase on the front
+The universal metaball fake: Gaussian blur (20 px+) → raise a contrast threshold (tighten Levels in AE, feColorMatrix alpha threshold on the web); two blobs "stick" automatically when they get close
+Stretch – snap – recoil: when the main shape leaves it keeps a thin neck; at the snap both ends recoil for 2–3 frames
+Fast-then-slow easing cubic-bezier(0.22,1,0.36,1); liquid is "flung", never moving at constant speed
+Secondary droplets follow 2–3 frames behind the main shape (follow-through) and squash flat on landing
 
 # How to work
 1. Treatment. Write down one clear idea: a hook in the first 0.5 s (never open on more than 0.3 s of empty or black), an
