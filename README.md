@@ -12,6 +12,15 @@ Cada pasta tem o `SKILL.md` (a skill original) e, quando houver, o `APRENDIZADOS
 |---|---|---|
 | `remotion-video` | Vídeos com Remotion (React): promos e explicativos de app, legendas, 3D, voz, música e regras de motion premium | `skills/video/remotion-video/` |
 | `motion-video` | Kit de motion design em canvas (sem Remotion), com iPhone realista, cards 3D e sons sintetizados | `skills/video/motion-video/` (veja o `APRENDIZADOS.md` dela) |
+| `remotion-oficial` | As 14 skills oficiais do Remotion (criar, Studio, render, legendas, Elements, atualizar) | `skills/video/remotion-oficial/` |
+| `cinetic` | Diretor de filme em Remotion com biblioteca de movimentos e medição de quadros (Leonxlnx, MIT) | `skills/video/cinetic/` |
+| `motionmaxxing` | Direção de filme de marca com curvas medidas em peças profissionais (Apache-2.0) | `skills/video/motionmaxxing/` |
+| `reanimate` | Copiar uma animação de site/vídeo quadro a quadro e provar que bateu (MIT) | `skills/video/reanimate/` |
+| `mg-estilos` | 15 estilos clássicos de motion com prompt, código e rubrica (nossa, sobre o MG Styles 15) | `skills/video/mg-estilos/` |
+| `anidoodle` | 32 estilos de desenho e animação feitos em código (Apache-2.0) | `skills/video/anidoodle/` |
+| `blender-pacote` | 7 skills de Blender 5.2+ (core, animação, render, luz, materiais, geometry nodes, simulação) (MIT) | `skills/video/blender-pacote/` |
+| `motion-design` | Princípios de motion da LottieFiles (MIT) | `skills/design/motion-design/` |
+| `combo-recriar-animacao`, `combo-filme-de-marca`, `combo-estilos-mg` | **Combos** de animação (07/12/2026) | `skills/combos/` |
 | `copywriting` | Escrever texto que convence e converte, com a lista de frases de IA a evitar (skill de terceiros, MIT) | `skills/texto/copywriting/` |
 | `humanizer` | Tirar o jeito de IA de um texto, com detecção, nota e 5 vozes (skill de terceiros, MIT) | `skills/texto/humanizer/` |
 | `voz-pt-br` | Narração em português (Gemini, Kokoro), licença da voz e legendas sincronizadas | `skills/audio/voz-pt-br/` |

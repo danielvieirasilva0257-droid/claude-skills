@@ -18,6 +18,10 @@ Este combo **não repete** o conteúdo das skills: ele diz qual usar em cada pas
 | Regras de movimento e sons sintetizados | motion-video | `skills/video/motion-video/.claude/skills/motion-video/SKILL.md` |
 | Botões e micro-interações (toque, anel girando, molas) | button-animation | `skills/design/button-animation/SKILL.md` |
 | Paleta, fonte e estilo | ui-ux-pro-max | `skills/design/ui-ux-pro-max/SKILL.md` |
+| API oficial do Remotion: criar, Studio, render, legendas, componentes prontos (Elements), atualizar versão | remotion-oficial (14 skills, roteador `remotion-best-practices`) | `skills/video/remotion-oficial/` |
+| Biblioteca de movimentos prontos (tipografia cinética, câmera 3D, UI de produto, transições) e medição de quadros | cinetic | `skills/video/cinetic/SKILL.md` |
+
+**Desde 07/12/2026:** no passo 5, antes de escrever um movimento do zero, procure no catálogo do cinetic (`references/library.md`). Para dúvida de API do Remotion, use as skills oficiais (`remotion-docs`, `remotion-captions`, `remotion-render`) em vez de adivinhar. As regras do `remotion-video` e as 4 regras do editor continuam mandando.
 
 Exemplos reais feitos com este combo: `projetos/rotina/PASSO-A-PASSO.md` (explicativo de 60 s e promo v2 de 30 s).
 
@@ -110,3 +114,4 @@ Exemplos reais feitos com este combo: `projetos/rotina/PASSO-A-PASSO.md` (explic
     - os efeitos pela mesma lista de palavras;
     - a medição da voz contra o fundo;
     - o rascunho em meia resolução para revisão.
+- **07/12/2026:** entraram as 14 skills oficiais do Remotion (`skills/video/remotion-oficial/`) e o kit cinetic como biblioteca de movimentos (aprovado pelo Daniel na análise das 18 ferramentas de animação).

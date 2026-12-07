@@ -2,7 +2,7 @@
 
 Origem: post do @nikolassfaria (Threads) com 18 links. Clonei os 10 repositórios que são skills ou têm material para skill e conferi o que tem dentro de cada um: SKILL.md, scripts, licença, chaves de API e acesso à internet. Os outros 8 são bibliotecas e programas, não skills.
 
-**Status:** analisado. **Nada foi instalado** e nenhuma skill entrou em `skills/`: isso espera a aprovação do Daniel.
+**Status (07/12/2026):** aprovado pelo Daniel. Entraram no repositório: reanimate, cinetic, motionmaxxing, anidoodle, mg-estilos (nossa), remotion-oficial (14), blender-pacote (7) e motion-design; combos novos: recriar-animacao, filme-de-marca, estilos-mg; combo-video-explicativo atualizado. Os `.skill` foram enviados para instalar na conta (cinetic e anidoodle com o código compactado, por causa do limite de 200 arquivos). huashu-art-motion ficou só como referência.
 
 ## Resumo em uma tabela
 
@@ -65,4 +65,4 @@ Pela regra do `/instalar-skill`, quem baixa coisas da internet, roda scripts ou 
 
 ## Próximo passo
 
-Esperando o Daniel escolher: quais instalar na conta, quais entram no repositório (`skills/video/`, `skills/design/`) e quais combos criar.
+Usar os combos num projeto real (ex.: El Bravo) e registrar o resultado no histórico de cada combo. Ideias do huashu (câmera como pontuação, um estilo por filme) podem entrar no APRENDIZADOS do motion-video quando forem testadas.
