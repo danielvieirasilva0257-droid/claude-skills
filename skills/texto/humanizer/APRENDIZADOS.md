@@ -24,3 +24,9 @@ Adendos datados. O mais novo fica embaixo. Os arquivos oficiais ficam intactos.
 - **O que a passada procurou:** frases "não é X, é Y" em série, trios forçados, travessão (o livro final não tem nenhum) e "estudos mostram" sem dizer qual estudo. Cada número do texto tem autor e ano, ou o tamanho da amostra.
 - **Não inventar:** as histórias e citações vieram de notas verificadas (`research_notes/Livro Ler com o subconsciente/`). Quando a fonte não confirmava um detalhe, o detalhe saiu.
 - **Citação nas epígrafes fica intacta,** mesmo que soe "formal": é a fala do autor.
+
+## 07/12/2026: voz do autor no livro
+
+- O Daniel pediu trechos pessoais, "como se eu estivesse escrevendo" para o leitor. Foram escritos uma carta de abertura e 7 trechos curtos em primeira pessoa.
+- **Sem inventar fato:** só o que se sabe dele (editor de motion, aprendendo inglês) e opiniões. Cenas do dia a dia ficam genéricas (sem data, nome ou número) e o Daniel é avisado de que são rascunhos para trocar por lembranças reais.
+- O que deu voz: falar "você" direto, confessar ("eu era do time da releitura"), opinião assumida ("aqui vou ser direto") e analogias do ofício dele (edição, linha do tempo, atalho de teclado).

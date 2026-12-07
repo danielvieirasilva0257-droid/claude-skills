@@ -6,7 +6,7 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
 
 ## Onde está cada coisa
 
-- **Livro em PDF (100 páginas, A4):** `reports/Ler com o subconsciente.pdf`
+- **Livro em PDF (102 páginas, A4):** `reports/Ler com o subconsciente.pdf`
 - **Código-fonte:** branch `projeto-apostila-metaleitura`, pasta `livro-ler-com-subconsciente/` (tem um `LEIA.md` com os comandos e as armadilhas).
   https://github.com/danielvieirasilva0257-droid/claude-skills/tree/projeto-apostila-metaleitura/livro-ler-com-subconsciente
 - **As duas pesquisas de origem:**
@@ -33,7 +33,8 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
    - desenhos a lápis feitos em código com rough.js (sacadas dos olhos, curva do esquecimento, hipnograma, ciclo, palácio da memória e outros);
    - frases-chave sublinhadas à mão em caneta vermelha, notas de caneta azul na margem, post-its e fichas com sombra leve;
    - cores só vermelho, azul, preto e branco (pedido do Daniel: nada de amarelo).
-5. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+5. **Voz do autor (07/12/2026, pedido do Daniel):** uma carta de abertura, "Antes de começar", assinada "Daniel", e trechos em primeira pessoa nos capítulos 1, 3, 6, 9, 12, 13 e 14 (o último é o fecho "Antes de virar a página"). Eles falam direto com o leitor e são marcados com um risco de caneta azul na margem (classe `.voz`). Usam só fatos conhecidos sobre o Daniel: editor de motion e aprendendo inglês. As cenas do dia a dia (tutorial esquecido, atalho que só os dedos sabem, assistir ao corte de manhã, "time da releitura") são rascunhos: o Daniel pode trocar por lembranças reais.
+6. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
 
 ## Comandos usados
 
@@ -62,6 +63,7 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
 - **Trocas de ordem no HTML** (post-it antes do texto) rodam antes dos marcadores que inserem `<div>`.
 - **Texto em SVG:** medir a largura das palavras no próprio Chromium antes de posicionar.
 - **Revisar em zoom (60 a 90 dpi),** não só em miniatura: sobreposição de texto não aparece em miniatura.
+- **Trecho pessoal sem inventar fato:** escreva a partir do que se sabe da pessoa (profissão, o que está aprendendo) e de opiniões, sem datas, nomes ou números inventados. Avise quais cenas são rascunho.
 - **Não use `rm` com `*`** no container: o filtro de segurança bloqueia. Gere as prévias em pastas novas.
 
 ## Habilidades usadas
