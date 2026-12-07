@@ -63,6 +63,21 @@ Pela regra do `/instalar-skill`, quem baixa coisas da internet, roda scripts ou 
 | huashu-art-motion | 144 MB | **Grande demais** para o Save skill; em chinês |
 | anidoodle | 17 MB | Chaves opcionais (ElevenLabs, Gemini, OpenAI) |
 
+## Mais 6 ferramentas (enviadas depois, mesmo dia)
+
+Dois prints novos do mesmo autor. Todas aprovadas pelo Daniel, instaladas na conta (arquivos `.skill`) e salvas aqui:
+
+| Ferramenta | O que tem | Onde ficou |
+|---|---|---|
+| **Liquid Glass** (bilalgursen, MIT) | Componentes React de vidro líquido com refração real em WebGL2, instalados como arquivos | `skills/design/liquid-glass/` |
+| **Visual Explainer** (nicobailon, MIT) | Explicações visuais em HTML (diagramas, comparações, slides, explicativo animado) e vídeo MP4 narrado; chaves de voz opcionais | `skills/video/visual-explainer/` |
+| **Archify** (tt-a1i, Apache-2.0/MIT) | Diagramas de arquitetura, fluxo, sequência, dados, estados, ERD em HTML, com exportação em imagem, SVG e WebM; archify-pr explica PRs | `skills/apps-e-codigo/archify/` e `archify-pr/` |
+| **Understand-Anything** (Lum1104, MIT) | Plugin: /understand gera um grafo do código e 8 skills usam o grafo (chat, dashboard, diff, domínio, explicar, Figma, conhecimento, onboarding) | `skills/apps-e-codigo/understand-anything/` |
+| **Caveman** (JuliusBrussee, Apache-2.0) | ~30 skills de economia de tokens; trouxemos só caveman, ultracave e megacave (modos de resposta curtos) | `skills/modos-de-resposta/` |
+| **I have ADHD** (ayghri, MIT) | Modo de resposta: próxima ação primeiro, passos numerados, sem desvios | `skills/modos-de-resposta/i-have-adhd/` |
+
+Ajustes só para a conta (o repositório guarda tudo intacto): Archify com `modules/`, `renderers/` e `examples/` compactados; Understand com o plugin inteiro em `plugin.tar.gz` (descompactar em `$HOME/.understand-anything-plugin`); Visual Explainer sem a pasta `.claude-plugin`. Categorias novas `apps-e-codigo` e `modos-de-resposta` aprovadas pelo Daniel.
+
 ## Próximo passo
 
 Usar os combos num projeto real (ex.: El Bravo) e registrar o resultado no histórico de cada combo. Ideias do huashu (câmera como pontuação, um estilo por filme) podem entrar no APRENDIZADOS do motion-video quando forem testadas.

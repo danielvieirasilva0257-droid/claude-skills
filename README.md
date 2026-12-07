@@ -4,7 +4,7 @@ Base de conhecimento e habilidades (skills) do Claude para os projetos do Daniel
 
 **Antes de usar, leia o [`guia/LEIA-ANTES-DE-USAR.md`](guia/LEIA-ANTES-DE-USAR.md)**, o manual de utilização do repositório.
 
-## Habilidades (`skills/<categoria>/<nome>/`: video, audio, design, texto, sites, ferramentas-de-skills e combos)
+## Habilidades (`skills/<categoria>/<nome>/`: video, audio, design, texto, sites, apps-e-codigo, modos-de-resposta, ferramentas-de-skills e combos)
 
 Cada pasta tem o `SKILL.md` (a skill original) e, quando houver, o `APRENDIZADOS.md` com os adendos do que foi aprendido usando a skill. As pastas `combo-*` juntam várias skills com um passo a passo pronto.
 
@@ -21,6 +21,11 @@ Cada pasta tem o `SKILL.md` (a skill original) e, quando houver, o `APRENDIZADOS
 | `blender-pacote` | 7 skills de Blender 5.2+ (core, animação, render, luz, materiais, geometry nodes, simulação) (MIT) | `skills/video/blender-pacote/` |
 | `motion-design` | Princípios de motion da LottieFiles (MIT) | `skills/design/motion-design/` |
 | `combo-recriar-animacao`, `combo-filme-de-marca`, `combo-estilos-mg` | **Combos** de animação (07/12/2026) | `skills/combos/` |
+| `liquid-glass` | Vidro líquido estilo Apple em React, com refração real (MIT) | `skills/design/liquid-glass/` |
+| `visual-explainer` | Explicações visuais em HTML e vídeo narrado (MIT) | `skills/video/visual-explainer/` |
+| `archify`, `archify-pr` | Diagramas de arquitetura, fluxo e banco de dados dos apps, exportáveis (Apache-2.0/MIT) | `skills/apps-e-codigo/` |
+| `understand-anything` | Mapa interativo do código de um app, com 9 skills (MIT) | `skills/apps-e-codigo/understand-anything/` |
+| `caveman`, `i-have-adhd` | Modos de resposta: curtíssimo / próxima ação primeiro (Apache-2.0, MIT) | `skills/modos-de-resposta/` |
 | `copywriting` | Escrever texto que convence e converte, com a lista de frases de IA a evitar (skill de terceiros, MIT) | `skills/texto/copywriting/` |
 | `humanizer` | Tirar o jeito de IA de um texto, com detecção, nota e 5 vozes (skill de terceiros, MIT) | `skills/texto/humanizer/` |
 | `voz-pt-br` | Narração em português (Gemini, Kokoro), licença da voz e legendas sincronizadas | `skills/audio/voz-pt-br/` |
