@@ -46,6 +46,8 @@ const bg = {
   // pen underline for key sentences: two quick passes, slightly uneven, stretched per line
   under: (seed = 14) => url(svg(600, 14, P(gen.curve([[3, 8], [150, 6], [320, 8.5], [470, 6.5], [597, 7]], pencil({ stroke: C.red, strokeWidth: 2.2, roughness: 1.3, bowing: 0.8, seed })), 'vector-effect="non-scaling-stroke"')
     + P(gen.curve([[12, 10.5], [200, 9], [380, 10.8], [590, 9.4]], pencil({ stroke: C.red, strokeWidth: 1.2, roughness: 1.2, seed: seed + 1 })), 'vector-effect="non-scaling-stroke" opacity=".7"'), 'preserveAspectRatio="none"')),
+  // blue pen mark in the margin: the author talking to the reader
+  penV: (seed = 15) => url(svg(10, 600, P(gen.curve([[6, 4], [4.2, 160], [5.4, 310], [3.8, 460], [5.2, 596]], pencil({ stroke: C.pen, strokeWidth: 2, roughness: 1.1, bowing: 0.5, seed })), 'vector-effect="non-scaling-stroke"'), 'preserveAspectRatio="none"')),
   dot: (seed = 10) => url(svg(24, 24, P(gen.circle(12, 12, 15, pencil({ strokeWidth: 1.4, fill: '#fff', fillStyle: 'solid', seed }))))),
   tape: () => url(svg(120, 34, `<path d="M3 5 L117 2 L114 31 L6 33 Z" fill="#D9DCE0" fill-opacity=".8"/>`)),
 };

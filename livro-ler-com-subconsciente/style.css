@@ -301,3 +301,11 @@ table.full, table.wide { width: calc(100% + var(--out)); margin-right: calc(-1 *
 .front .legend-table { font-size: 9.4pt; margin: 0.4em 0 0.8em; }
 .front .legend-table td { padding: 1.3mm 3mm 1.4mm 0; }
 .front .small { font-size: 9pt; }
+
+/* the author's voice: first-person asides marked with a blue pen line in the margin */
+.voz { position: relative; margin: 0 0 1em; break-inside: avoid; }
+.voz::before { content: ""; position: absolute; left: -6.5mm; top: 0.4em; bottom: 0.3em; width: 2.4mm; background: var(--bg-penV) center / 100% 100% no-repeat; }
+.voz > p:last-child { margin-bottom: 0; }
+.letter p { font-size: 11.6pt; line-height: 1.62; }
+.letter .sign { font-family: var(--hand); font-weight: 600; font-size: 30pt; color: var(--pen); line-height: 1; margin: 5mm 0 0 62%; transform: rotate(-4deg); }
+.toc li.pre-row .tt { font-family: var(--hand); font-weight: 700; font-size: 17pt; color: var(--pen); line-height: 1.1; }

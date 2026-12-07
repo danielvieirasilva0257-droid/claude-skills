@@ -20,7 +20,7 @@ const D = require('./drawings.js');
 const B = S.bg;
 const vars = {
   'circle1': B.circle(11), 'circle2': B.circle(12), 'circle3': B.circle(13), 'lineH': B.lineH(3), 'lineH2': B.lineH(5, S.C.graf, 1.5),
-  'lineV': B.lineV(4), 'swoosh': B.swoosh(5), 'squiggle': B.squiggle(6), 'box': B.box(8), 'arrow': B.arrow(9), 'dot': B.dot(10), 'tape': B.tape(), 'under1': B.under(14),
+  'lineV': B.lineV(4), 'swoosh': B.swoosh(5), 'squiggle': B.squiggle(6), 'box': B.box(8), 'arrow': B.arrow(9), 'dot': B.dot(10), 'tape': B.tape(), 'under1': B.under(14), 'penV': B.penV(15),
 };
 const css = '<link rel="stylesheet" href="style.css"><style>:root{' + Object.entries(vars).map(([k, v]) => `--bg-${k}:${v}`).join(';') + '}</style>';
 const wrap = (body, extra = '') => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${TITLE}</title>${css}${extra}</head><body>${body}</body></html>`;
