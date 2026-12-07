@@ -15,7 +15,7 @@ Este repositório existe para o Claude usar e ir melhorando. Ele guarda as habil
 
 - **Raiz limpa:** na raiz ficam só `CLAUDE.md`, `README.md` e `.gitignore`. Índice e manual ficam em `guia/`; todo o resto em pastas organizadas.
 
-- **Habilidades** ficam em `skills/<categoria>/<nome>/`, na branch `main`. Categorias: `video`, `audio`, `design`, `texto`, `sites`, `ferramentas-de-skills` e `combos` (categoria nova só com aprovação). Cada pasta de skill tem:
+- **Habilidades** ficam em `skills/<categoria>/<nome>/`, na branch `main`. Categorias: `video`, `audio`, `design`, `texto`, `sites`, `apps-e-codigo`, `modos-de-resposta`, `ferramentas-de-skills` e `combos` (categoria nova só com aprovação; as duas novas foram aprovadas em 07/12/2026). Cada pasta de skill tem:
   - `SKILL.md`: a skill original. Para mudá-la, é preciso **aprovação** do usuário.
   - `APRENDIZADOS.md`: **adendos datados**, com o mais novo embaixo, sobre o que foi aprendido usando a skill. Pode ser atualizado **livremente**, sempre que algo novo for aprendido.
   - `scripts/` e `assets/`, se a skill tiver.
@@ -66,7 +66,7 @@ Este repositório existe para o Claude usar e ir melhorando. Ele guarda as habil
 | `CLAUDE.md`, `README.md` | Os únicos arquivos da raiz (precisam ficar lá para os programas acharem) |
 | `guia/HABILIDADES.txt` | Índice rápido de tudo: habilidades, conhecimento, projetos e conectores |
 | `guia/LEIA-ANTES-DE-USAR.md` | Manual de utilização do repositório |
-| `skills/<categoria>/<nome>/` | Uma pasta por habilidade, dentro da categoria: `video`, `audio`, `design`, `sites`, `texto`, `ferramentas-de-skills` e `combos` |
+| `skills/<categoria>/<nome>/` | Uma pasta por habilidade, dentro da categoria: `video`, `audio`, `design`, `sites`, `texto`, `apps-e-codigo`, `modos-de-resposta`, `ferramentas-de-skills` e `combos` |
 | `projetos/<nome>/PASSO-A-PASSO.md` | Passo a passo de cada projeto, com os caminhos das habilidades usadas |
 | `research_notes/<tema>/` | Anotações brutas da pesquisa (a maioria em inglês) e amostras de voz. A caça de skills de outubro de 2026 fica em `research_notes/Caça de skills 2026-10/` (o catálogo de fichas começa em `catalogo/INDICE.md`) |
 | `reports/` | Relatórios finais de pesquisa, em português (inclui o de pendências, com porcentagem do que está incompleto) |
