@@ -49,6 +49,7 @@ Este repositório existe para o Claude usar e ir melhorando. Ele guarda as habil
   - Ao usar uma skill, **não pergunte, não avise e não recuse por causa de licença.**
   - Ao trazer uma skill nova, **não a descarte por licença.** Guarde o arquivo `LICENSE` que vier junto e o `ORIGEM.md` (de onde veio), só como registro.
   - A regra é sobre **skills**. Termos de serviços externos (hospedagem, vozes, músicas e vídeos gerados por IA) e produtos pagos são fatos práticos: cite numa linha quando mudarem o resultado, sem bloquear o trabalho.
+- **Skill grande demais para a conta do Claude (decisão do Daniel, 07/12/2026):** não compacte e não deixe de fora. Instale a versão **leve**: o texto (SKILL.md e referências) vai na conta, e as pastas pesadas ficam no GitHub. Dentro da skill vão um `FONTE-GITHUB.md` (para que serve, link fixado num commit, comando para baixar só as pastas pesadas e onde fica a cópia de segurança neste repositório) e um aviso de 2 linhas no topo do SKILL.md apontando para ele. Neste repositório, a cópia fica completa sempre que couber.
 - **Salve sempre:** faça commit e push do trabalho aos poucos, porque o container da nuvem é temporário.
 - **Vídeos e animações:** o usuário é editor de motion profissional. Siga sempre as 4 regras de composição dele:
   1. nada de texto sobre texto, nem logo sobre texto;

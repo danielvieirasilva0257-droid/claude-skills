@@ -78,6 +78,12 @@ Dois prints novos do mesmo autor. Todas aprovadas pelo Daniel, instaladas na con
 
 Ajustes só para a conta (o repositório guarda tudo intacto): Archify com `modules/`, `renderers/` e `examples/` compactados; Understand com o plugin inteiro em `plugin.tar.gz` (descompactar em `$HOME/.understand-anything-plugin`); Visual Explainer sem a pasta `.claude-plugin`. Categorias novas `apps-e-codigo` e `modos-de-resposta` aprovadas pelo Daniel.
 
+## Skills grandes: versão leve que busca no GitHub (pedido do Daniel, 07/12/2026)
+
+Regra nova: quando uma skill não cabe na conta (200 arquivos), ela vai **leve**: o texto (SKILL.md e referências) fica na conta, e as pastas pesadas ficam no GitHub. Dentro da skill vão um `FONTE-GITHUB.md` (para que serve, link fixado num commit, comando para baixar só as pastas pesadas, cópia de segurança no repositório do Daniel) e um aviso de 2 linhas no topo do SKILL.md.
+
+Refeitas assim (substituem as versões com código compactado): cinetic (`kit/`), anidoodle (`engine/`, `example/`), archify (`modules/`, `renderers/`, `examples/`), understand (plugin inteiro em `$HOME/.understand-anything-plugin`) e huashu-art-motion (`scripts/`, `assets/`, `tests/`), que antes tinha ficado de fora. O comando de download foi testado no archify (baixou os 501 arquivos certos). O huashu entrou aqui também na versão leve: `skills/video/huashu-art-motion/`.
+
 ## Próximo passo
 
 Usar os combos num projeto real (ex.: El Bravo) e registrar o resultado no histórico de cada combo. Ideias do huashu (câmera como pontuação, um estilo por filme) podem entrar no APRENDIZADOS do motion-video quando forem testadas.
