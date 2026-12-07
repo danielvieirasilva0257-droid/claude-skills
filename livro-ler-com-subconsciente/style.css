@@ -105,7 +105,7 @@ h4 { font-family: var(--hand); font-weight: 700; font-size: 17pt; line-height: 1
 /* the true story that opens each chapter */
 .story { margin: 0 0 1em; }
 .story p:first-of-type::first-letter { font-size: 3.4em; line-height: 0.88; float: left; padding: 0.05em 0.09em 0 0; font-weight: 300; color: var(--ink); }
-.lesson { font-size: 14pt; line-height: 1.5; font-style: italic; font-weight: 400; margin: 1.1em 0 1.3em; padding: 0 4mm; text-align: center; text-wrap: balance; }
+.lesson { break-inside: avoid; font-size: 14pt; line-height: 1.5; font-style: italic; font-weight: 400; margin: 1.1em 0 1.3em; padding: 0 4mm; text-align: center; text-wrap: balance; }
 
 /* ---------- drawings ---------- */
 .draw { margin: 6mm calc(-1 * var(--out) / 2) 7mm; break-inside: avoid; text-align: center; }
