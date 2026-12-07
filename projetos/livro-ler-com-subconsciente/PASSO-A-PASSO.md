@@ -6,7 +6,7 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
 
 ## Onde está cada coisa
 
-- **Livro em PDF (102 páginas, A4):** `reports/Ler com o subconsciente.pdf`
+- **Livro em PDF (104 páginas, A4):** `reports/Ler com o subconsciente.pdf`
 - **Código-fonte:** branch `projeto-apostila-metaleitura`, pasta `livro-ler-com-subconsciente/` (tem um `LEIA.md` com os comandos e as armadilhas).
   https://github.com/danielvieirasilva0257-droid/claude-skills/tree/projeto-apostila-metaleitura/livro-ler-com-subconsciente
 - **As duas pesquisas de origem:**
@@ -34,7 +34,19 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
    - frases-chave sublinhadas à mão em caneta vermelha, notas de caneta azul na margem, post-its e fichas com sombra leve;
    - cores só vermelho, azul, preto e branco (pedido do Daniel: nada de amarelo).
 5. **Voz do autor (07/12/2026, pedido do Daniel):** uma carta de abertura, "Antes de começar", assinada "Daniel", e trechos em primeira pessoa nos capítulos 1, 3, 6, 9, 12, 13 e 14 (o último é o fecho "Antes de virar a página"). Eles falam direto com o leitor e são marcados com um risco de caneta azul na margem (classe `.voz`). Usam só fatos conhecidos sobre o Daniel: editor de motion e aprendendo inglês. As cenas do dia a dia (tutorial esquecido, atalho que só os dedos sabem, assistir ao corte de manhã, "time da releitura") são rascunhos: o Daniel pode trocar por lembranças reais.
-6. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+6. **Mais trechos pessoais (07/12/2026, pedido do Daniel):** com base nos projetos dele. Ele é barbeiro, edita motion, tem o app de produtividade Rotina e um app para barbearia, e está fazendo um rebranding. A carta de abertura agora começa com "Eu sou barbeiro". Trechos novos:
+   - cap. 2: Cajal, autor dos desenhos das partes, foi aprendiz de barbeiro (história verificada em `research_notes/Livro Ler com o subconsciente/historias_reais.md`, item 22);
+   - cap. 4: o barbeiro vê o corte em blocos (lateral, nuca, topo, degradê), como o mestre de xadrez;
+   - cap. 5: o Rotina não tem aba para o sono, e o sono devia vir primeiro;
+   - cap. 7: a conversa antes de ligar a máquina = as perguntas antes de ler;
+   - cap. 8: no rebranding da hamburgueria El Bravo, folhear referências e estudar a fundo só quatro;
+   - cap. 10: a barbearia como palácio da memória;
+   - cap. 11: o cheiro da barbearia (talco, loção) como a madeleine de Proust;
+   - cap. 12: quem mexe com marketing reconhece a receita dos cursos; "Vitória em cada mordida!" exagera de um jeito que todo mundo entende;
+   - cap. 13: app de hábito não deve zerar a sequência por um dia perdido;
+   - cap. 14: agenda de cliente nunca sai como planejado, por isso importa a ordem, e não o relógio.
+   - O texto que falava do Daniel na terceira pessoa ("o Daniel escolheu") passou para a primeira ("eu escolhi"). A capa ainda diz "organizados pelo Claude para o Daniel": falta o Daniel decidir.
+7. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
 
 ## Comandos usados
 
