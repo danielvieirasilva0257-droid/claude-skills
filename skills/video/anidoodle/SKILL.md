@@ -57,6 +57,10 @@ or in 3D (one medium per film), what **shape** (1x1, 9x16, 16x9, 4x5 or any W x 
    objects and people alike. → `references/realism-and-craft.md`, `references/anatomy.md`
 3. **A style is a way of making marks.** Change the medium, the edge and the order of the marks,
    beyond the palette. → `references/styles.md`
+   For a historical art style (cave painting, mosaic, Gothic, Leonardo, Monet, Van Gogh, Mucha,
+   Cubism, Bauhaus, Pop, 8-bit, ink painting, Klimt, Munch, Dalí, Hopper and more), read the
+   technique card in `references/styles/art-history/INDEX.md`; to check that a scene moves enough
+   and stays stable, `references/styles/art-history/motion-check.md`.
 4. **Prove the look on ONE still, then build end to end.** After that, gates cost more than they
    save. → `references/working-method.md`
 5. **The contract is absolute.** Pure in `(frame, env)` (and the input log, for interactive

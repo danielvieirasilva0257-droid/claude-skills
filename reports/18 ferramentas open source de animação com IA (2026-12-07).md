@@ -87,3 +87,12 @@ Refeitas assim (substituem as versões com código compactado): cinetic (`kit/`)
 ## Próximo passo
 
 Usar os combos num projeto real (ex.: El Bravo) e registrar o resultado no histórico de cada combo. Ideias do huashu (câmera como pontuação, um estilo por filme) podem entrar no APRENDIZADOS do motion-video quando forem testadas.
+
+## Atualização (07/12/2026, à tarde): huashu-art-motion e megacave descartadas
+
+- **huashu-art-motion:** o Daniel decidiu não manter a skill, porque era quase toda em chinês e repetia o que já temos (anidoodle, mg-estilos, visual-explainer e os combos).
+  - Saiu do repositório e não vai para a conta.
+  - Ficou só o que não tínhamos, traduzido para o inglês e colocado dentro da anidoodle, em `skills/video/anidoodle/references/styles/art-history/`: 24 fichas de técnica de estilos da história da arte e o guia `motion-check.md`.
+  - O combo-estilos-mg agora aponta para a anidoodle.
+- **megacave:** removida (era só em chinês). Ficam a caveman e a ultracave.
+- **archify:** a frase em chinês da descrição foi tirada.
