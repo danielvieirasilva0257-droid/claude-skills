@@ -1,6 +1,6 @@
 ---
 name: huashu-art-motion
-description: "艺术与视频动画：拆解复刻动画；36种既有实做风格＋16种可迁移研究配方；9种解说动画语法，8种可按口播参数渲片段；含口播整片参考代码及框景检查；人用AI生帧；可选已有录音、系统声音与语音复刻，按需配置。"
+description: "Animação de ilustração e vídeo explicativo feitos em código (skill original em chinês): 36 estilos artísticos prontos e 16 receitas de estilo, 9 gramáticas de explicativo (Kurzgesagt, Vox, 3Blue1Brown, quadro branco, tipografia cinética, UI estilo Keynote, gráfico de finanças, storytime, apresentador), tabela de cenas com verificação, QA e entrega com sinal vermelho, narração opcional. Use quando pedirem animar uma ilustração ou obra de arte, vídeo explicativo no estilo Kurzgesagt, Vox ou 3Blue1Brown, quadro branco animado, ou recriar uma animação de referência."
 metadata:
   author: "花叔"
   homepage: "https://github.com/alchaincyf"
