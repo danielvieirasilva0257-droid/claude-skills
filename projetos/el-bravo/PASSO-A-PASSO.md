@@ -80,6 +80,10 @@ Redesenho da marca da hamburgueria El Bravo em 2D, com mascote, logofolio e conc
    - Faltam os adesivos aprovados em 27/11: Brinde do Bravo (presente), doce (troféu, "CONQUISTOU!!!") e salgado.
    - A cabeça Face 01 (item 6) provavelmente fica para trás, porque o mascote agora é o dos adesivos do Daniel (confirmar com ele).
 
+9. **09/12/2026, aprovado pelo Daniel:** logo, tipografia e adesivos dele estão aprovados. Nas aplicações vai a **versão sem cor** (impressão em 1 cor); ele confirmou o problema do degradê no "BRAVO" colorido. A apresentação no **Behance** fica para depois das aplicações.
+   - Prompts das 3 primeiras aplicações para o Higgsfield (camiseta preta com impressão branca, copo de papel branco com impressão preta, sacola kraft com o nome em cima e a cabeça espiando pela borda de baixo): branch `projeto-el-bravo`, `el-bravo/prompts/aplicacoes-v1.md`.
+   - Referências em 1 cor (selo, nome e 3 adesivos convertidos por código: vermelho e preto viram preto; dourado, creme e branco viram branco): `el-bravo/aplicacoes/refs/` na mesma branch.
+
 ## Aprendizados
 
 - O Behance não abre pela nuvem (o endereço não está liberado para o Claude). Para mostrar referências, mande as imagens no chat ou descreva o que gostou.
@@ -92,6 +96,6 @@ Redesenho da marca da hamburgueria El Bravo em 2D, com mascote, logofolio e conc
 
 ## Próximo passo
 
-1. Daniel responde à revisão do item 8: alinhar o logo ao estilo dos adesivos (ou o contrário), trocar as estrelas do selo e definir a versão reduzida (só a cabeça).
-2. Fazer os adesivos que faltam (Brinde do Bravo, doce, salgado) no mesmo estilo dos adesivos dele.
-3. Aplicações (saquinho com "EL BRAVO, VITÓRIA EM CADA MORDIDA!", caixa, sacola de delivery com a cabeça na metade de baixo, camiseta, pôster, cartão, ticket), uma por vez, com as fotos que o Daniel juntar ou do banco de imagens.
+1. Daniel gera camiseta, copo e sacola no Higgsfield com os prompts v1 e mostra o resultado. Se o logo sair deformado: plano B do arquivo de prompts (mockup liso e o Claude aplica o logo por código).
+2. Depois: saquinho do lanche ("EL BRAVO, VITÓRIA EM CADA MORDIDA!"), adesivos do Brinde do Bravo (presente, doce com troféu, salgado), caixa, cartão, ticket e pôster.
+3. Por último: apresentação do projeto no Behance.
