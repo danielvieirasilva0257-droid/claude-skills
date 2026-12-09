@@ -70,6 +70,16 @@ Redesenho da marca da hamburgueria El Bravo em 2D, com mascote, logofolio e conc
    - Teste de tamanho pequeno da `character-design`: lê bem em 128, 64 e 32 px.
    - Cores medidas: máscara #D7261E, dourado #F2AE2E, costura #8E1611, pele #C8743E, contorno #1A0D08, língua #E06A6E, dentes #FFF6E8.
 
+7. **27/11/2026, prompts para o Higgsfield (sem gerar nada):** prompt base de folha do mascote + 5 estilos (tom sobre tom, adesivo, doido, risografia, HQ/anime) e 15 referências em JPEG numeradas (01 = logo original inteiro; 02–15 = todas as fotos das 4 marcas). Arquivos na branch `projeto-el-bravo`, pasta `el-bravo/prompts/` (`mascote-modelos-v2.md` é o atual).
+
+8. **09/12/2026, o Daniel fez por conta própria o logo, a tipografia e os adesivos** e mandou a pasta do Drive: https://drive.google.com/drive/folders/1cEQQVewm_yZ-XC8m55QTqueshYiDJ3l4 (pasta `designs/el bravo hamburgueria`).
+   - `Logo e tipografia/`: `Logotipo El Bravo.png` (selo colorido, 2048 px, fundo já transparente), `Logotipo monocromático ele bravo.png`, `Tipografia El Bravo` (só o nome, sem selo) e `Tipografia monocromática Ela Bravo.jpg`.
+   - `macotfolio versão 1/`: `el_bravo_prancha_completa.png` (prancha com 20 adesivos) e a pasta `Strikers PNG/` com cada adesivo recortado (adesivo_01–19, poses_01/02/04/06, selos_02/07/08).
+   - Mascote dos adesivos: estilo retrô chapado (traço preto, meio-tom, pele creme), luvas de MMA, calção preto, capa e lenço vermelhos; rostos (preguiçoso, piscando, rindo, língua de fora, susto, olhos de estrela) e poses com comida (segurando o lanche, mordendo, dormindo no bacon, lendo o cardápio na mesa, correndo com sacola e copo, espiando pela borda de baixo).
+   - Revisão do Claude (esperando o Daniel decidir): (a) logo e adesivos estão em dois estilos e duas paletas (logo: vermelho vivo ~#CC0C24, contorno vinho, letras com degradê, pele pêssego; adesivos: vermelho tijolo ~#CC3C3C, contorno preto, pele creme); (b) o selo tem 8 estrelas douradas sobre vermelho, o que pode trazer de volta a leitura política que tirou a estrela da testa (trocar por brilho de 4 pontas ou raio); (c) teste de tamanho: o selo some em 32 px e "HAMBURGUERIA" não lê em 64 px; a cabeça sozinha dos adesivos lê bem em 32 px, então é ela que serve de avatar e favicon; (d) as letras de "BRAVO" têm degradê, precisa de versão chapada para impressão em 1 ou 2 cores (a monocromática já resolve 1 cor).
+   - Faltam os adesivos aprovados em 27/11: Brinde do Bravo (presente), doce (troféu, "CONQUISTOU!!!") e salgado.
+   - A cabeça Face 01 (item 6) provavelmente fica para trás, porque o mascote agora é o dos adesivos do Daniel (confirmar com ele).
+
 ## Aprendizados
 
 - O Behance não abre pela nuvem (o endereço não está liberado para o Claude). Para mostrar referências, mande as imagens no chat ou descreva o que gostou.
@@ -78,9 +88,10 @@ Redesenho da marca da hamburgueria El Bravo em 2D, com mascote, logofolio e conc
 - **Ritmo:** uma parte por vez, na ordem do pedido: primeiro o mascote, depois o logo, depois as aplicações.
 - As referências ficam no **Google Drive** do Daniel. Para ler, é preciso o conector do Google Drive. Para as fotos das aplicações (mockups), a ideia é usar um banco de imagens (sugerido o conector Unsplash).
 - O Daniel aceita o mascote feito em código (vetor), desde que a qualidade chegue no nível das referências que ele mandar.
+- Quando o Daniel manda peças prontas, abrir pela pasta do Drive (conector), conferir transparência, cores e o teste de tamanho pequeno (256/128/64/32 px) antes de comentar. O download do conector fica salvo em `/tmp/claude-tool-results/`, dá para processar com Python sem baixar de novo.
 
 ## Próximo passo
 
-1. Daniel avalia a cabeça Face 01 e diz o que ajustar.
-2. Depois: folha de rostos (expressões diferentes, como Face 01, 02…), seguindo a `concept-art` (aprovação a cada etapa) e a `character-design`. Partindo deste SVG, cada expressão muda só olhos, sobrancelha da máscara e boca.
-3. Depois do mascote: o kit do logo. Por último, as aplicações (com as fotos que o Daniel juntar ou do banco de imagens).
+1. Daniel responde à revisão do item 8: alinhar o logo ao estilo dos adesivos (ou o contrário), trocar as estrelas do selo e definir a versão reduzida (só a cabeça).
+2. Fazer os adesivos que faltam (Brinde do Bravo, doce, salgado) no mesmo estilo dos adesivos dele.
+3. Aplicações (saquinho com "EL BRAVO, VITÓRIA EM CADA MORDIDA!", caixa, sacola de delivery com a cabeça na metade de baixo, camiseta, pôster, cartão, ticket), uma por vez, com as fotos que o Daniel juntar ou do banco de imagens.
