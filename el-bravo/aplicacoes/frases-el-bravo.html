@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Bravo · Frases</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lilita-one@5/index.css">
+<style>
+  /* Ellak (paga, Idealeksis Studio). Se estiver instalada no computador, ou se o arquivo Ellak.otf
+     estiver na mesma pasta deste HTML, ela é usada. Senão, entra a Lilita One (gratuita). */
+  @font-face {
+    font-family: "Ellak";
+    src: local("Ellak"), local("Ellak Regular"), url("Ellak.otf") format("opentype");
+  }
+  :root { --cream:#F6EFDD; --red:#D7261E; --wine:#8E1611; --gold:#F2AE2E; --ink:#1A0D08; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:#2a2420; font-family:"Ellak","Lilita One",sans-serif; padding:40px; display:grid; gap:40px; }
+  .card { border-radius:16px; padding:70px 60px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:420px; }
+  .kraft { background:#C9A57A; color:var(--wine); }
+  .red { background:var(--red); color:var(--cream); }
+  .cream { background:var(--cream); color:var(--ink); }
+  .big { font-size:clamp(64px,11vw,150px); line-height:.9; letter-spacing:.01em; }
+  .mid { font-size:clamp(34px,5.5vw,72px); line-height:1; margin-top:.25em; }
+  .bang { display:inline-block; transform-origin:bottom center; }
+  .b1 { transform:rotate(8deg); font-size:1.08em; }
+  .b2 { transform:rotate(16deg) translateY(.04em); font-size:.86em; margin-left:-.02em; }
+  .b3 { transform:rotate(24deg) translateY(.08em); font-size:.68em; margin-left:-.02em; }
+  .label { font-family:system-ui,sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.6; margin-bottom:24px; color:inherit; }
+</style>
+</head>
+<body>
+
+  <section class="card kraft">
+    <p class="label">Caixa do doce</p>
+    <div class="big">CONQUISTOU<span class="bang b1">!</span><span class="bang b2">!</span></div>
+    <div class="mid">Ganhou um doce do Bravo</div>
+  </section>
+
+  <section class="card red">
+    <p class="label">Suporte de copos</p>
+    <div class="mid" style="font-size:clamp(44px,7vw,96px)">Vitória se conquista.</div>
+    <div class="mid" style="font-size:clamp(44px,7vw,96px)">Brinde se merece<span class="bang b1">!</span><span class="bang b2">!</span><span class="bang b3">!</span></div>
+  </section>
+
+  <section class="card cream">
+    <p class="label">Sacola</p>
+    <div class="big" style="font-size:clamp(56px,9vw,120px)">VITÓRIA EM CADA</div>
+    <div class="big" style="font-size:clamp(56px,9vw,120px)">MORDIDA<span class="bang b1">!</span></div>
+  </section>
+
+</body>
+</html>
