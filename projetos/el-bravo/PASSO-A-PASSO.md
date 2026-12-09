@@ -35,7 +35,11 @@ Redesenho da marca da hamburgueria El Bravo em 2D, com mascote, logofolio e conc
 
 ## Textos e conceitos aprovados pelo Daniel (27/11/2026)
 
-- **Saquinho do lanche:** slogan principal **"EL BRAVO, VITÓRIA EM CADA MORDIDA!"**. Frases secundárias, que complementam e não substituem o slogan: "El Bravo, seu troféu vem com queijo e pão." e "Toda vitória merece El Bravo."
+- **Lista oficial de frases (consolidada pelo Daniel em 09/12/2026, vale sobre qualquer versão anterior; as outras sugestões antigas foram descartadas):**
+  - Lanches: "El Bravo, vitória em cada mordida." · "El Bravo, seu troféu vem com queijo e pão." · "Toda vitória merece um El Bravo."
+  - Sobremesas: "Lutou, venceu e ganhou sobremesa." · "A vitória nunca foi tão doce." · "Aqui até a sobremesa sobe no pódio."
+  - "CONQUISTOU!!! GANHOU DOCE DA CASA" é frase promocional, separada dessas seis.
+- **Saquinho do lanche:** slogan principal "El Bravo, vitória em cada mordida." (em caixa alta no saquinho: "EL BRAVO, VITÓRIA EM CADA MORDIDA!"), com as outras frases de lanche como complemento.
 - **Brinde do Bravo:** recompensa que acompanha o lanche (doce ou salgado). iFood: "Compre um lanche e ganhe um Brinde do Bravo!". Na caixa do brinde: "Parabéns! Ganhou um Brinde do Bravo!".
 - **Adesivo redondo da caixa de brindes:** mascote segurando um **presente**, nome BRINDE DO BRAVO, mesmo padrão para doce e salgado, frase muda conforme o conteúdo.
 - **Adesivo do brinde doce:** mascote segurando um **troféu**; destaque "CONQUISTOU!!!" e complemento "GANHOU DOCE DA CASA.".
