@@ -10,65 +10,88 @@
 <style>
   /* Display: Ellak (paga). Instalada ou com Ellak.otf na pasta, ela entra; senão, Lilita One. */
   @font-face{font-family:"Ellak";src:local("Ellak"),local("Ellak Regular"),url("Ellak.otf") format("opentype")}
-  :root{--red:#D7261E;--wine:#7A120C;--gold:#F2AE2E;--cream:#F6EFDD;--ink:#1A0D08;--kraft:#C9A57A;
+  :root{--pw:min(100vw,1000px);--u:calc(var(--pw)/1400);--red:#D7261E;--wine:#7A120C;--gold:#F2AE2E;--cream:#F6EFDD;--ink:#1A0D08;--kraft:#C9A57A;
         --display:"Ellak","Lilita One",sans-serif;--body:"Nunito",sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#141414;font-family:var(--body);color:var(--ink)}
-  .page{max-width:1400px;margin:0 auto;background:var(--cream);overflow:hidden}
+  .page{width:var(--pw);margin:0 auto;background:var(--cream);overflow:hidden}
   section{position:relative;overflow:hidden}
   img,video{display:block;width:100%}
   video{object-fit:cover}
-  .st{position:absolute;width:auto;filter:drop-shadow(0 16px 14px rgba(40,0,0,.35)) drop-shadow(0 3px 3px rgba(40,0,0,.25))}
+  .st{position:absolute;width:auto;filter:drop-shadow(0 calc(16*var(--u)) calc(14*var(--u)) rgba(40,0,0,.35)) drop-shadow(0 calc(3*var(--u)) calc(3*var(--u)) rgba(40,0,0,.25))}
   .fade{position:absolute;width:auto;opacity:.14;pointer-events:none}
 
   /* rótulo de módulo, estilo Behance */
-  .mod{display:flex;justify-content:space-between;align-items:flex-end;padding:110px 110px 56px}
-  .mod .n{font-family:var(--display);font-size:120px;line-height:.8;color:var(--red)}
-  .mod .h{font-family:var(--display);font-size:64px;line-height:.95;text-align:right}
-  .mod .h small{display:block;font-family:var(--body);font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-top:14px}
+  .mod{display:flex;justify-content:space-between;align-items:flex-end;padding:calc(110*var(--u)) calc(110*var(--u)) calc(56*var(--u))}
+  .mod .n{font-family:var(--display);font-size:calc(120*var(--u));line-height:.8;color:var(--red)}
+  .mod .h{font-family:var(--display);font-size:calc(64*var(--u));line-height:.95;text-align:right}
+  .mod .h small{display:block;font-family:var(--body);font-weight:800;font-size:calc(14*var(--u));letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-top:calc(14*var(--u))}
   .dark .mod .h{color:var(--cream)} .dark .mod .n{color:var(--gold)}
-  .gap{display:grid;gap:12px}
+  .gap{display:grid;gap:calc(12*var(--u))}
   .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr 1fr}
   .tile{display:grid;place-items:center;aspect-ratio:1/1}
   .tile img{width:68%}
 
   /* capa */
-  .cover{background:var(--red);height:1640px}
-  .cover .selo{position:absolute;left:50%;top:240px;width:900px;transform:translateX(-50%);filter:drop-shadow(0 30px 30px rgba(60,0,0,.45))}
-  .cover .meta{position:absolute;left:110px;right:110px;bottom:90px;display:flex;justify-content:space-between;color:var(--cream);font-weight:800;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
-  .cover .tag{position:absolute;left:0;right:0;top:1200px;text-align:center;font-family:var(--display);font-size:72px;color:var(--gold)}
+  .cover{background:var(--red);height:calc(1200*var(--u))}
+  .cover .selo{position:absolute;left:50%;top:calc(150*var(--u));width:calc(720*var(--u));transform:translateX(-50%);filter:drop-shadow(0 calc(30*var(--u)) calc(30*var(--u)) rgba(60,0,0,.45))}
+  .cover .meta{position:absolute;left:calc(110*var(--u));right:calc(110*var(--u));bottom:calc(70*var(--u));display:flex;justify-content:space-between;color:var(--cream);font-weight:800;font-size:calc(15*var(--u));letter-spacing:.24em;text-transform:uppercase}
+  .cover .tag{position:absolute;left:0;right:0;top:calc(920*var(--u));text-align:center;font-family:var(--display);font-size:calc(72*var(--u));color:var(--gold)}
 
   /* intro */
-  .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding:140px 110px}
-  .intro p{font-weight:700;font-size:21px;line-height:1.6;color:var(--wine)}
-  .intro .k{font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
-  .intro .big{font-family:var(--display);font-size:118px;line-height:.92;color:var(--red)}
+  .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:calc(80*var(--u));padding:calc(140*var(--u)) calc(110*var(--u))}
+  .intro p{font-weight:700;font-size:calc(21*var(--u));line-height:1.6;color:var(--wine)}
+  .intro .k{font-weight:800;font-size:calc(14*var(--u));letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:calc(22*var(--u))}
+  .intro .big{font-family:var(--display);font-size:calc(118*var(--u));line-height:.92;color:var(--red)}
 
   /* antes e depois */
   .ba{display:grid;grid-template-columns:1fr 1fr}
-  .ba figure{height:760px;display:grid;place-items:center;position:relative}
+  .ba figure{height:calc(760*var(--u));display:grid;place-items:center;position:relative}
   .ba img{width:78%}
-  .ba figcaption{position:absolute;left:40px;top:34px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:14px}
+  .ba figcaption{position:absolute;left:calc(40*var(--u));top:calc(34*var(--u));font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:calc(14*var(--u))}
 
-  .colors{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr;height:600px}
-  .colors div{padding:40px 30px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:15px;letter-spacing:.08em}
-  .colors b{font-family:var(--display);font-weight:400;font-size:36px;letter-spacing:0;display:block;margin-bottom:6px}
+  .colors{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr;height:calc(600*var(--u))}
+  .colors div{padding:calc(40*var(--u)) calc(30*var(--u));display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:calc(15*var(--u));letter-spacing:.08em}
+  .colors b{font-family:var(--display);font-weight:400;font-size:calc(36*var(--u));letter-spacing:0;display:block;margin-bottom:calc(6*var(--u))}
 
   .spec{display:grid;grid-template-columns:1fr 1fr}
-  .spec div{padding:90px}
-  .spec .aa{font-size:240px;line-height:.9;color:var(--red)}
-  .spec .abc{font-size:30px;line-height:1.35;margin-top:20px;color:var(--wine)}
-  .spec .k{font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--wine);opacity:.7}
+  .spec div{padding:calc(90*var(--u))}
+  .spec .aa{font-size:calc(240*var(--u));line-height:.9;color:var(--red)}
+  .spec .abc{font-size:calc(30*var(--u));line-height:1.35;margin-top:calc(20*var(--u));color:var(--wine)}
+  .spec .k{font-weight:800;font-size:calc(14*var(--u));letter-spacing:.24em;text-transform:uppercase;color:var(--wine);opacity:.7}
 
-  .poses{position:relative;background:var(--red);height:920px}
-  .phrases{background:var(--wine);color:var(--cream);padding:0 110px 120px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
-  .phrases h3{font-weight:800;letter-spacing:.24em;font-size:14px;color:var(--gold);text-transform:uppercase;margin-bottom:26px}
-  .phrases p{font-family:var(--display);font-size:46px;line-height:1.05;margin-bottom:26px}
+  .poses{position:relative;background:var(--red);height:calc(920*var(--u))}
+  .phrases{background:var(--wine);color:var(--cream);padding:0 calc(110*var(--u)) calc(120*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(60*var(--u))}
+  .phrases h3{font-weight:800;letter-spacing:.24em;font-size:calc(14*var(--u));color:var(--gold);text-transform:uppercase;margin-bottom:calc(26*var(--u))}
+  .phrases p{font-family:var(--display);font-size:calc(46*var(--u));line-height:1.05;margin-bottom:calc(26*var(--u))}
 
-  .end{background:var(--red);height:1150px;text-align:center}
-  .end .t{position:absolute;left:0;right:0;top:150px;font-family:var(--display);font-size:150px;line-height:1.02;color:var(--gold)}
-  .end .m{position:absolute;left:50%;bottom:0;width:520px;transform:translateX(-50%)}
-  .end .meta{position:absolute;left:110px;right:110px;top:70px;display:flex;justify-content:space-between;color:var(--cream);font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase}
+  .end{background:var(--red);height:calc(1150*var(--u));text-align:center}
+  .end .t{position:absolute;left:0;right:0;top:calc(150*var(--u));font-family:var(--display);font-size:calc(150*var(--u));line-height:1.02;color:var(--gold)}
+  .end .m{position:absolute;left:50%;bottom:0;width:calc(520*var(--u));transform:translateX(-50%)}
+  .end .meta{position:absolute;left:calc(110*var(--u));right:calc(110*var(--u));top:calc(70*var(--u));display:flex;justify-content:space-between;color:var(--cream);font-weight:800;font-size:calc(14*var(--u));letter-spacing:.24em;text-transform:uppercase}
+  html{-webkit-text-size-adjust:100%}
+  /* celular: texto corrido maior e blocos de texto empilhados */
+  @media (max-width:700px){
+    .intro{grid-template-columns:1fr;gap:28px;padding:56px 24px}
+    .intro p{font-size:15px}
+    .intro .k{font-size:10px}
+    .intro .big{font-size:52px}
+    .mod{padding:44px 24px 20px}
+    .mod .n{font-size:44px}
+    .mod .h{font-size:24px}
+    .mod .h small{font-size:9px;letter-spacing:.18em;margin-top:6px}
+    .phrases{grid-template-columns:1fr;gap:10px;padding:0 24px 56px}
+    .phrases h3{font-size:10px;margin-bottom:12px}
+    .phrases p{font-size:24px;margin-bottom:14px}
+    .colors b{font-size:13px}
+    .colors div{font-size:8px;padding:12px 8px;letter-spacing:.02em}
+    .spec div{padding:24px 16px}
+    .spec .k{font-size:9px}
+    .spec .abc{font-size:11px}
+    .cover .meta{font-size:7px;letter-spacing:.12em;left:16px;right:16px}
+    .end .meta{font-size:8px;letter-spacing:.12em;left:16px;right:16px}
+    .ba figcaption{font-size:9px;left:12px;top:10px}
+  }
 </style>
 </head>
 <body>
@@ -76,12 +99,12 @@
 
 <!-- CAPA -->
 <section class="cover">
-  <img class="fade" src="img/raios.png" style="left:60px;top:120px;width:260px;opacity:.2">
-  <img class="fade" src="img/raios.png" style="right:80px;top:880px;width:240px;opacity:.2">
-  <img class="st" src="img/cabeca-fome.png" style="left:70px;top:820px;width:300px;transform:rotate(-12deg)">
-  <img class="st" src="img/mordendo.png" style="right:60px;top:150px;width:300px;transform:rotate(10deg)">
-  <img class="st" src="img/copo.png" style="right:170px;top:700px;width:120px;transform:rotate(12deg)">
-  <img class="st" src="img/lanche.png" style="left:140px;top:170px;width:190px;transform:rotate(-8deg)">
+  <img class="fade" src="img/raios.png" style="left:calc(60*var(--u));top:calc(120*var(--u));width:calc(260*var(--u));opacity:.2">
+  <img class="fade" src="img/raios.png" style="right:calc(80*var(--u));top:calc(700*var(--u));width:calc(240*var(--u));opacity:.2">
+  <img class="st" src="img/cabeca-fome.png" style="left:calc(70*var(--u));top:calc(620*var(--u));width:calc(300*var(--u));transform:rotate(-12deg)">
+  <img class="st" src="img/mordendo.png" style="right:calc(60*var(--u));top:calc(150*var(--u));width:calc(300*var(--u));transform:rotate(10deg)">
+  <img class="st" src="img/copo.png" style="right:calc(170*var(--u));top:calc(560*var(--u));width:calc(120*var(--u));transform:rotate(12deg)">
+  <img class="st" src="img/lanche.png" style="left:calc(140*var(--u));top:calc(170*var(--u));width:calc(190*var(--u));transform:rotate(-8deg)">
   <img class="selo" src="img/selo.png" alt="El Bravo Hamburgueria">
   <div class="tag">Vitória em cada mordida.</div>
   <div class="meta"><span>El Bravo Hamburgueria</span><span>Branding · Mascote · Aplicações</span><span>2026</span></div>
@@ -92,7 +115,7 @@
   <div>
     <div class="k">Sobre o projeto</div>
     <p>El Bravo é uma hamburgueria com alma de ringue. O rebranding nasceu do personagem: um lutador mexicano de MMA com máscara de lucha libre, centrado na luta e simpático no balcão.</p>
-    <p style="margin-top:20px">Cada pedido vira uma pequena vitória: o lanche é o troféu, o doce é a recompensa e o cliente é o campeão.</p>
+    <p style="margin-top:calc(20*var(--u))">Cada pedido vira uma pequena vitória: o lanche é o troféu, o doce é a recompensa e o cliente é o campeão.</p>
   </div>
   <div class="big">Vitória<br>em cada<br>mordida.</div>
 </section>
@@ -101,7 +124,7 @@
 <section>
   <div class="mod"><div class="n">01</div><div class="h">Rebranding<small>Antes e depois</small></div></div>
   <div class="ba">
-    <figure style="background:#E9E1CC"><figcaption>Antes</figcaption><img src="img/antes.jpg" alt="" style="width:70%;border-radius:12px"></figure>
+    <figure style="background:#E9E1CC"><figcaption>Antes</figcaption><img src="img/antes.jpg" alt="" style="width:70%;border-radius:calc(12*var(--u))"></figure>
     <figure style="background:var(--red);color:var(--cream)"><figcaption>Depois</figcaption><img src="img/selo.png" alt=""></figure>
   </div>
 </section>
@@ -115,7 +138,7 @@
     <div class="tile" style="background:#fff"><img src="img/selo-mono.png" alt=""></div>
     <div class="tile" style="background:var(--ink)"><img src="img/selo-mono.png" alt=""></div>
   </div>
-  <div class="gap g2" style="margin-top:12px">
+  <div class="gap g2" style="margin-top:calc(12*var(--u))">
     <img src="img/tipo-cor.jpg" alt=""><img src="img/tipo-mono.jpg" alt="">
   </div>
 </section>
@@ -139,25 +162,25 @@
     <div style="background:var(--wine);color:var(--cream)"><b>Vinho</b>#7A120C</div>
     <div style="background:var(--ink);color:var(--cream)"><b>Carvão</b>#1A0D08</div>
   </div>
-  <img src="img/padrao.jpg" alt="Padrão de raios, estrelas e chamas" style="margin-top:12px">
+  <img src="img/padrao.jpg" alt="Padrão de raios, estrelas e chamas" style="margin-top:calc(12*var(--u))">
 </section>
 
 <!-- 05 MASCOTE -->
 <section>
   <div class="mod"><div class="n">05</div><div class="h">El Bravo<small>Mascot folio</small></div></div>
   <img src="img/prancha.jpg" alt="Prancha de adesivos">
-  <div class="gap g2" style="margin-top:12px;grid-template-columns:repeat(4,1fr)">
+  <div class="gap g2" style="margin-top:calc(12*var(--u));grid-template-columns:repeat(4,1fr)">
     <div class="tile" style="background:#EDE4CC"><img src="img/cabeca-preguica.png" alt="" style="width:78%"></div>
     <div class="tile" style="background:var(--gold)"><img src="img/cabeca-piscando.png" alt="" style="width:78%"></div>
     <div class="tile" style="background:var(--red)"><img src="img/cabeca-lingua.png" alt="" style="width:78%"></div>
     <div class="tile" style="background:var(--ink)"><img src="img/cabeca-fome.png" alt="" style="width:84%"></div>
   </div>
-  <div class="poses" style="margin-top:12px">
-    <img class="fade" src="img/raios.png" style="left:560px;top:330px;width:280px;opacity:.2">
-    <img class="st" src="img/dormindo-bacon.png" style="left:80px;top:90px;width:520px;transform:rotate(-5deg)">
-    <img class="st" src="img/correndo.png" style="right:90px;top:80px;width:430px;transform:rotate(6deg)">
-    <img class="st" src="img/mordendo.png" style="left:150px;top:500px;width:420px;transform:rotate(4deg)">
-    <img class="st" src="img/espiando.png" style="right:120px;top:560px;width:440px;transform:rotate(-4deg)">
+  <div class="poses" style="margin-top:calc(12*var(--u))">
+    <img class="fade" src="img/raios.png" style="left:calc(560*var(--u));top:calc(330*var(--u));width:calc(280*var(--u));opacity:.2">
+    <img class="st" src="img/dormindo-bacon.png" style="left:calc(80*var(--u));top:calc(90*var(--u));width:calc(520*var(--u));transform:rotate(-5deg)">
+    <img class="st" src="img/correndo.png" style="right:calc(90*var(--u));top:calc(80*var(--u));width:calc(430*var(--u));transform:rotate(6deg)">
+    <img class="st" src="img/mordendo.png" style="left:calc(150*var(--u));top:calc(500*var(--u));width:calc(420*var(--u));transform:rotate(4deg)">
+    <img class="st" src="img/espiando.png" style="right:calc(120*var(--u));top:calc(560*var(--u));width:calc(440*var(--u));transform:rotate(-4deg)">
   </div>
 </section>
 
@@ -165,9 +188,9 @@
 <section>
   <div class="mod"><div class="n">06</div><div class="h">Aplicações<small>Embalagens</small></div></div>
   <video src="vid/c1.mp4" poster="img/poster1.jpg" autoplay muted loop playsinline></video>
-  <img src="img/adesivos-sacola.jpg" alt="Adesivos na sacola" style="margin-top:12px">
-  <video src="vid/c3.mp4" poster="img/poster3.jpg" autoplay muted loop playsinline style="margin-top:12px"></video>
-  <video src="vid/c2.mp4" poster="img/poster2.jpg" autoplay muted loop playsinline style="margin-top:12px"></video>
+  <img src="img/adesivos-sacola.jpg" alt="Adesivos na sacola" style="margin-top:calc(12*var(--u))">
+  <video src="vid/c3.mp4" poster="img/poster3.jpg" autoplay muted loop playsinline style="margin-top:calc(12*var(--u))"></video>
+  <video src="vid/c2.mp4" poster="img/poster2.jpg" autoplay muted loop playsinline style="margin-top:calc(12*var(--u))"></video>
 </section>
 
 <section>
@@ -178,7 +201,7 @@
 <section>
   <div class="mod"><div class="n">08</div><div class="h">Cartão<small>Fidelidade</small></div></div>
   <img src="img/cartoes.jpg" alt="Cartão e cartão fidelidade">
-  <img src="img/cartoes-cenas.jpg" alt="" style="margin-top:12px">
+  <img src="img/cartoes-cenas.jpg" alt="" style="margin-top:calc(12*var(--u))">
 </section>
 
 <section>
@@ -187,7 +210,7 @@
     <img src="img/bandana.jpg" alt="Bandana" style="height:100%;object-fit:cover">
     <video src="vid/c5.mp4" poster="img/poster5.jpg" autoplay muted loop playsinline style="height:100%"></video>
   </div>
-  <video src="vid/c4.mp4" poster="img/poster4.jpg" autoplay muted loop playsinline style="margin-top:12px"></video>
+  <video src="vid/c4.mp4" poster="img/poster4.jpg" autoplay muted loop playsinline style="margin-top:calc(12*var(--u))"></video>
 </section>
 
 <!-- 10 FRASES -->
@@ -202,8 +225,8 @@
 <!-- FIM -->
 <section class="end">
   <div class="meta"><span>El Bravo Hamburgueria</span><span>Obrigado</span></div>
-  <img class="fade" src="img/raios.png" style="left:90px;top:520px;width:240px;opacity:.2">
-  <img class="fade" src="img/raios.png" style="right:90px;top:470px;width:240px;opacity:.2">
+  <img class="fade" src="img/raios.png" style="left:calc(90*var(--u));top:calc(520*var(--u));width:calc(240*var(--u));opacity:.2">
+  <img class="fade" src="img/raios.png" style="right:calc(90*var(--u));top:calc(470*var(--u));width:calc(240*var(--u));opacity:.2">
   <div class="t">VALEU,<br>CAMPEÃO!</div>
   <img class="m" src="img/mascote.png" alt="">
 </section>
