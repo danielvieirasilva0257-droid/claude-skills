@@ -239,3 +239,19 @@ Desenho: um cérebro gigante, visto de frente, com as duas metades lado a lado, 
 
 O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. O cérebro e o menino são os elementos mais fortes e mais nítidos; o resto fica mais leve, como esboço.
 ```
+
+## Capítulo 4 (nova ideia): O piloto automático
+
+Ideia do Daniel (10/12/2026), substitui o prompt do capítulo 4 acima: dois cérebros, um com informações soltas e outro com as mesmas informações em bolinhas ligadas umas às outras, como uma rede. Cada um com um rótulo escrito à mão e uma setinha. Combina com a seção "Saber do assunto é o acelerador".
+
+Referência para anexar: `ref-cap04-o-piloto-automatico.png` (e `ref-00-capa-principal.png`)
+
+```text
+Ilustração para a página de abertura de um capítulo de livro de autoajuda, em formato retrato, na proporção de uma folha A4 (210 × 297 mm), ou 3:4 vertical se não der. Estilo: desenho à mão em papel branco liso, traço de lápis grafite solto e um pouco irregular, sombras em hachura de lápis, detalhes em caneta esferográfica azul (#2747A0) e poucos acentos em lápis vermelho (#C83A2E). Cores só azul, vermelho, preto e branco, com tons claros de azul e de vermelho feitos em lápis de cor. Nada de amarelo, verde, roxo ou laranja. Sem degradê digital, sem 3D, sem fotografia, sem moldura. Muito espaço em branco, como os rabiscos de caderno de um livro do Greg McKeown. Siga o traço, as cores e as letras das imagens de referência anexadas.
+
+Texto na página, escrito exatamente assim, sem mudar nenhuma letra nem acento: no alto, à esquerda, em letra cursiva de caneta azul, "Capítulo 4"; logo abaixo, em fonte serifada fina, preta e grande, "O piloto automático". Um risco curto de caneta azul, feito à mão, sublinha o título. O texto fica numa área branca limpa no terço de cima da página: nenhum desenho passa por trás ou por cima das letras. Fora isso, nenhum outro texto na imagem, além dos dois rótulos dos cérebros.
+
+Desenho: dois cérebros do mesmo tamanho, lado a lado, vistos de lado, desenhados a lápis só com o contorno e algumas dobras leves. No cérebro da esquerda, as informações estão soltas e bagunçadas: pequenos desenhos espalhados sem ordem, como um número 7, a letra A, uma nota musical, uma chave, um relógio, um olho, uma estrela e um ponto de interrogação, uns virados, outros caindo para fora do cérebro, sem nenhuma ligação entre eles. No cérebro da direita estão os mesmos pequenos desenhos, mas cada um dentro de uma bolinha desenhada em caneta azul, e as bolinhas estão ligadas umas às outras por linhas finas de caneta azul, formando uma rede, como neurônios conectados. Algumas ligações estão reforçadas em lápis vermelho. O cérebro da direita é o mais forte e o mais nítido; o da esquerda fica um pouco mais leve. Embaixo de cada cérebro, numa área branca, um rótulo escrito à mão em letra cursiva de caneta azul, com uma setinha curva, também em caneta azul, que sai do rótulo e aponta para o cérebro. Embaixo do cérebro da esquerda está escrito exatamente assim: "várias informações soltas". Embaixo do cérebro da direita está escrito exatamente assim: "informações correlacionadas formando uma rede neural própria". Os rótulos não encostam em nenhum desenho; só a ponta da seta chega perto do cérebro.
+
+O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. Os dois cérebros são os elementos mais fortes; o resto fica mais leve, como esboço.
+```
