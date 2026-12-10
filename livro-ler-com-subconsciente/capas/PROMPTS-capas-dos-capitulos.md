@@ -209,3 +209,33 @@ Desenho: uma trilha de terra em forma de laço oval, vista de cima e um pouco de
 
 O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. O elemento principal é o mais forte e o mais nítido; o resto fica mais leve, como esboço.
 ```
+
+## Parte III: Antes, durante e depois da página
+
+Ideia do Daniel (10/12/2026): um menino de costas olhando um cérebro gigante, de frente, feito de lembranças; a área que guarda as memórias acesa. Duas versões: A (bolinhas de memória) e B (objetos da infância). O nome do filme da Pixar ficou de fora de propósito: citado, o Gemini puxa o visual 3D colorido do filme. O "aceso" é em vermelho, porque amarelo está fora da paleta.
+
+Referência para anexar: `ref-parte3-antes-durante-e-depois-da-pagina.png` (e `ref-00-capa-principal.png`)
+
+### Versão A: bolinhas de memória
+
+```text
+Ilustração para a página de abertura de uma parte de um livro de autoajuda, em formato retrato, na proporção de uma folha A4 (210 × 297 mm), ou 3:4 vertical se não der. Estilo: desenho à mão em papel branco liso, traço de lápis grafite solto e um pouco irregular, sombras em hachura de lápis, detalhes em caneta esferográfica azul (#2747A0) e poucos acentos em lápis vermelho (#C83A2E). Cores só azul, vermelho, preto e branco, com tons claros de azul e de vermelho feitos em lápis de cor. Nada de amarelo, verde, roxo ou laranja. Sem degradê digital, sem 3D, sem fotografia, sem moldura. Muito espaço em branco, como os rabiscos de caderno de um livro do Greg McKeown. Siga o traço, as cores e as letras das imagens de referência anexadas.
+
+Texto na página, escrito exatamente assim, sem mudar nenhuma letra nem acento: no alto, à esquerda, em letra cursiva de caneta azul, "Parte III"; logo abaixo, em fonte serifada fina, preta e grande, "Antes, durante e depois da página". Um risco curto de caneta azul, feito à mão, sublinha o título. O texto fica numa área branca limpa no terço de cima da página: nenhum desenho passa por trás ou por cima das letras. Fora isso, nenhum outro texto na imagem.
+
+Desenho: um cérebro gigante, visto de frente, com as duas metades lado a lado, parado no ar no meio da página. Ele é todo feito de centenas de bolinhas de vidro transparentes, do tamanho de bolas de gude grandes, encaixadas umas nas outras até formar as dobras do cérebro. Dentro de cada bolinha há uma lembrança de infância desenhada bem pequena, a lápis: um bolo de aniversário com velas, uma bicicleta, um cachorro, um castelo de areia na praia, uma sala de aula, a mão de um avô segurando a de uma criança, uma bola de futebol na rua. As bolinhas têm um brilho suave em lápis de cor azul-claro. Na parte de baixo do cérebro, perto do centro, fica a área que guarda as memórias: ali, as bolinhas estão acesas em lápis vermelho, com pequenos traços de luz em volta. Embaixo, em primeiro plano, um menino de uns 8 anos, bem menor que o cérebro, de costas para quem olha a página, de camiseta e bermuda, com a cabeça levantada, olhando o cérebro de frente. Algumas bolinhas soltas flutuam entre o menino e o cérebro, como lembranças chegando para ser guardadas.
+
+O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. O cérebro e o menino são os elementos mais fortes e mais nítidos; o resto fica mais leve, como esboço.
+```
+
+### Versão B: objetos da infância
+
+```text
+Ilustração para a página de abertura de uma parte de um livro de autoajuda, em formato retrato, na proporção de uma folha A4 (210 × 297 mm), ou 3:4 vertical se não der. Estilo: desenho à mão em papel branco liso, traço de lápis grafite solto e um pouco irregular, sombras em hachura de lápis, detalhes em caneta esferográfica azul (#2747A0) e poucos acentos em lápis vermelho (#C83A2E). Cores só azul, vermelho, preto e branco, com tons claros de azul e de vermelho feitos em lápis de cor. Nada de amarelo, verde, roxo ou laranja. Sem degradê digital, sem 3D, sem fotografia, sem moldura. Muito espaço em branco, como os rabiscos de caderno de um livro do Greg McKeown. Siga o traço, as cores e as letras das imagens de referência anexadas.
+
+Texto na página, escrito exatamente assim, sem mudar nenhuma letra nem acento: no alto, à esquerda, em letra cursiva de caneta azul, "Parte III"; logo abaixo, em fonte serifada fina, preta e grande, "Antes, durante e depois da página". Um risco curto de caneta azul, feito à mão, sublinha o título. O texto fica numa área branca limpa no terço de cima da página: nenhum desenho passa por trás ou por cima das letras. Fora isso, nenhum outro texto na imagem.
+
+Desenho: um cérebro gigante, visto de frente, com as duas metades lado a lado, parado no ar no meio da página. Ele é todo montado com objetos da infância, encaixados uns nos outros até formar as dobras do cérebro: carrinhos, uma bola de futebol, um pião, uma pipa, um ursinho de pelúcia, lápis de cor, um caderno de escola, um tênis pequeno, uma bicicleta de rodinhas, um dinossauro de brinquedo e figurinhas. Tudo desenhado a lápis, com sombra em hachura, e alguns objetos pintados em lápis de cor azul-claro. Na parte de baixo do cérebro, perto do centro, fica a área que guarda as memórias: ali, os objetos estão acesos em lápis vermelho, com pequenos traços de luz em volta. Embaixo, em primeiro plano, um menino de uns 8 anos, bem menor que o cérebro, de costas para quem olha a página, de camiseta e bermuda, com a cabeça levantada, olhando o cérebro de frente. Um ou dois brinquedos soltos flutuam entre o menino e o cérebro, como lembranças chegando para ser guardadas.
+
+O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. O cérebro e o menino são os elementos mais fortes e mais nítidos; o resto fica mais leve, como esboço.
+```
