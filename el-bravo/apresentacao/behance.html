@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Bravo Hamburgueria · Branding</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lilita-one@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<style>
+  /* Display: Ellak (paga). Instalada ou com Ellak.otf na pasta, ela entra; senão, Lilita One. */
+  @font-face{font-family:"Ellak";src:local("Ellak"),local("Ellak Regular"),url("Ellak.otf") format("opentype")}
+  :root{--red:#D7261E;--wine:#7A120C;--gold:#F2AE2E;--cream:#F6EFDD;--ink:#1A0D08;--kraft:#C9A57A;
+        --display:"Ellak","Lilita One",sans-serif;--body:"Nunito",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#141414;font-family:var(--body);color:var(--ink)}
+  .page{max-width:1400px;margin:0 auto;background:var(--cream);overflow:hidden}
+  section{position:relative;overflow:hidden}
+  img,video{display:block;width:100%}
+  video{object-fit:cover}
+  .st{position:absolute;width:auto;filter:drop-shadow(0 16px 14px rgba(40,0,0,.35)) drop-shadow(0 3px 3px rgba(40,0,0,.25))}
+  .fade{position:absolute;width:auto;opacity:.14;pointer-events:none}
+
+  /* rótulo de módulo, estilo Behance */
+  .mod{display:flex;justify-content:space-between;align-items:flex-end;padding:110px 110px 56px}
+  .mod .n{font-family:var(--display);font-size:120px;line-height:.8;color:var(--red)}
+  .mod .h{font-family:var(--display);font-size:64px;line-height:.95;text-align:right}
+  .mod .h small{display:block;font-family:var(--body);font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;margin-top:14px}
+  .dark .mod .h{color:var(--cream)} .dark .mod .n{color:var(--gold)}
+  .gap{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:1fr 1fr 1fr}
+  .tile{display:grid;place-items:center;aspect-ratio:1/1}
+  .tile img{width:68%}
+
+  /* capa */
+  .cover{background:var(--red);height:1640px}
+  .cover .selo{position:absolute;left:50%;top:240px;width:900px;transform:translateX(-50%);filter:drop-shadow(0 30px 30px rgba(60,0,0,.45))}
+  .cover .meta{position:absolute;left:110px;right:110px;bottom:90px;display:flex;justify-content:space-between;color:var(--cream);font-weight:800;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
+  .cover .tag{position:absolute;left:0;right:0;top:1200px;text-align:center;font-family:var(--display);font-size:72px;color:var(--gold)}
+
+  /* intro */
+  .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;padding:140px 110px}
+  .intro p{font-weight:700;font-size:21px;line-height:1.6;color:var(--wine)}
+  .intro .k{font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+  .intro .big{font-family:var(--display);font-size:118px;line-height:.92;color:var(--red)}
+
+  /* antes e depois */
+  .ba{display:grid;grid-template-columns:1fr 1fr}
+  .ba figure{height:760px;display:grid;place-items:center;position:relative}
+  .ba img{width:78%}
+  .ba figcaption{position:absolute;left:40px;top:34px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:14px}
+
+  .colors{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr;height:600px}
+  .colors div{padding:40px 30px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:15px;letter-spacing:.08em}
+  .colors b{font-family:var(--display);font-weight:400;font-size:36px;letter-spacing:0;display:block;margin-bottom:6px}
+
+  .spec{display:grid;grid-template-columns:1fr 1fr}
+  .spec div{padding:90px}
+  .spec .aa{font-size:240px;line-height:.9;color:var(--red)}
+  .spec .abc{font-size:30px;line-height:1.35;margin-top:20px;color:var(--wine)}
+  .spec .k{font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--wine);opacity:.7}
+
+  .poses{position:relative;background:var(--red);height:920px}
+  .phrases{background:var(--wine);color:var(--cream);padding:0 110px 120px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .phrases h3{font-weight:800;letter-spacing:.24em;font-size:14px;color:var(--gold);text-transform:uppercase;margin-bottom:26px}
+  .phrases p{font-family:var(--display);font-size:46px;line-height:1.05;margin-bottom:26px}
+
+  .end{background:var(--red);height:1150px;text-align:center}
+  .end .t{position:absolute;left:0;right:0;top:150px;font-family:var(--display);font-size:150px;line-height:1.02;color:var(--gold)}
+  .end .m{position:absolute;left:50%;bottom:0;width:520px;transform:translateX(-50%)}
+  .end .meta{position:absolute;left:110px;right:110px;top:70px;display:flex;justify-content:space-between;color:var(--cream);font-weight:800;font-size:14px;letter-spacing:.24em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<section class="cover">
+  <img class="fade" src="img/raios.png" style="left:60px;top:120px;width:260px;opacity:.2">
+  <img class="fade" src="img/raios.png" style="right:80px;top:880px;width:240px;opacity:.2">
+  <img class="st" src="img/cabeca-fome.png" style="left:70px;top:820px;width:300px;transform:rotate(-12deg)">
+  <img class="st" src="img/mordendo.png" style="right:60px;top:150px;width:300px;transform:rotate(10deg)">
+  <img class="st" src="img/copo.png" style="right:170px;top:700px;width:120px;transform:rotate(12deg)">
+  <img class="st" src="img/lanche.png" style="left:140px;top:170px;width:190px;transform:rotate(-8deg)">
+  <img class="selo" src="img/selo.png" alt="El Bravo Hamburgueria">
+  <div class="tag">Vitória em cada mordida.</div>
+  <div class="meta"><span>El Bravo Hamburgueria</span><span>Branding · Mascote · Aplicações</span><span>2026</span></div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div>
+    <div class="k">Sobre o projeto</div>
+    <p>El Bravo é uma hamburgueria com alma de ringue. O rebranding nasceu do personagem: um lutador mexicano de MMA com máscara de lucha libre, centrado na luta e simpático no balcão.</p>
+    <p style="margin-top:20px">Cada pedido vira uma pequena vitória: o lanche é o troféu, o doce é a recompensa e o cliente é o campeão.</p>
+  </div>
+  <div class="big">Vitória<br>em cada<br>mordida.</div>
+</section>
+
+<!-- 01 ANTES E DEPOIS -->
+<section>
+  <div class="mod"><div class="n">01</div><div class="h">Rebranding<small>Antes e depois</small></div></div>
+  <div class="ba">
+    <figure style="background:#E9E1CC"><figcaption>Antes</figcaption><img src="img/antes.jpg" alt="" style="width:70%;border-radius:12px"></figure>
+    <figure style="background:var(--red);color:var(--cream)"><figcaption>Depois</figcaption><img src="img/selo.png" alt=""></figure>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section>
+  <div class="mod"><div class="n">02</div><div class="h">O selo<small>Logo e versões</small></div></div>
+  <div class="gap g2">
+    <div class="tile" style="background:var(--cream)"><img src="img/selo.png" alt=""></div>
+    <div class="tile" style="background:var(--red)"><img src="img/selo-mono.png" alt=""></div>
+    <div class="tile" style="background:#fff"><img src="img/selo-mono.png" alt=""></div>
+    <div class="tile" style="background:var(--ink)"><img src="img/selo-mono.png" alt=""></div>
+  </div>
+  <div class="gap g2" style="margin-top:12px">
+    <img src="img/tipo-cor.jpg" alt=""><img src="img/tipo-mono.jpg" alt="">
+  </div>
+</section>
+
+<!-- 03 TIPOGRAFIA -->
+<section>
+  <div class="mod"><div class="n">03</div><div class="h">Tipografia<small>Cartaz de luta</small></div></div>
+  <div class="spec">
+    <div style="background:var(--gold)"><div class="k">Display · Ellak</div><div class="aa" style="font-family:var(--display)">Aa</div><div class="abc" style="font-family:var(--display)">ABCDEFGHIJKLMN<br>OPQRSTUVWXYZ<br>0123456789 !?</div></div>
+    <div style="background:#EDE4CC"><div class="k">Texto · Nunito</div><div class="aa" style="font-family:var(--body);font-weight:800">Aa</div><div class="abc" style="font-family:var(--body);font-weight:800">ABCDEFGHIJKLMN<br>OPQRSTUVWXYZ<br>0123456789 !?</div></div>
+  </div>
+</section>
+
+<!-- 04 CORES -->
+<section>
+  <div class="mod"><div class="n">04</div><div class="h">Cores<small>Paleta</small></div></div>
+  <div class="colors">
+    <div style="background:var(--red);color:var(--cream)"><b>Vermelho Bravo</b>#D7261E</div>
+    <div style="background:var(--gold);color:var(--wine)"><b>Dourado</b>#F2AE2E</div>
+    <div style="background:#EDE4CC;color:var(--wine)"><b>Creme</b>#F6EFDD</div>
+    <div style="background:var(--wine);color:var(--cream)"><b>Vinho</b>#7A120C</div>
+    <div style="background:var(--ink);color:var(--cream)"><b>Carvão</b>#1A0D08</div>
+  </div>
+  <img src="img/padrao.jpg" alt="Padrão de raios, estrelas e chamas" style="margin-top:12px">
+</section>
+
+<!-- 05 MASCOTE -->
+<section>
+  <div class="mod"><div class="n">05</div><div class="h">El Bravo<small>Mascot folio</small></div></div>
+  <img src="img/prancha.jpg" alt="Prancha de adesivos">
+  <div class="gap g2" style="margin-top:12px;grid-template-columns:repeat(4,1fr)">
+    <div class="tile" style="background:#EDE4CC"><img src="img/cabeca-preguica.png" alt="" style="width:78%"></div>
+    <div class="tile" style="background:var(--gold)"><img src="img/cabeca-piscando.png" alt="" style="width:78%"></div>
+    <div class="tile" style="background:var(--red)"><img src="img/cabeca-lingua.png" alt="" style="width:78%"></div>
+    <div class="tile" style="background:var(--ink)"><img src="img/cabeca-fome.png" alt="" style="width:84%"></div>
+  </div>
+  <div class="poses" style="margin-top:12px">
+    <img class="fade" src="img/raios.png" style="left:560px;top:330px;width:280px;opacity:.2">
+    <img class="st" src="img/dormindo-bacon.png" style="left:80px;top:90px;width:520px;transform:rotate(-5deg)">
+    <img class="st" src="img/correndo.png" style="right:90px;top:80px;width:430px;transform:rotate(6deg)">
+    <img class="st" src="img/mordendo.png" style="left:150px;top:500px;width:420px;transform:rotate(4deg)">
+    <img class="st" src="img/espiando.png" style="right:120px;top:560px;width:440px;transform:rotate(-4deg)">
+  </div>
+</section>
+
+<!-- 06 APLICAÇÕES -->
+<section>
+  <div class="mod"><div class="n">06</div><div class="h">Aplicações<small>Embalagens</small></div></div>
+  <video src="vid/c1.mp4" poster="img/poster1.jpg" autoplay muted loop playsinline></video>
+  <img src="img/adesivos-sacola.jpg" alt="Adesivos na sacola" style="margin-top:12px">
+  <video src="vid/c3.mp4" poster="img/poster3.jpg" autoplay muted loop playsinline style="margin-top:12px"></video>
+  <video src="vid/c2.mp4" poster="img/poster2.jpg" autoplay muted loop playsinline style="margin-top:12px"></video>
+</section>
+
+<section>
+  <div class="mod"><div class="n">07</div><div class="h">Cardápio<small>Três dobras</small></div></div>
+  <img src="img/cardapio.jpg" alt="Cardápio">
+</section>
+
+<section>
+  <div class="mod"><div class="n">08</div><div class="h">Cartão<small>Fidelidade</small></div></div>
+  <img src="img/cartoes.jpg" alt="Cartão e cartão fidelidade">
+  <img src="img/cartoes-cenas.jpg" alt="" style="margin-top:12px">
+</section>
+
+<section>
+  <div class="mod"><div class="n">09</div><div class="h">Uniforme<small>Bandana e camiseta</small></div></div>
+  <div class="gap g2" style="align-items:stretch">
+    <img src="img/bandana.jpg" alt="Bandana" style="height:100%;object-fit:cover">
+    <video src="vid/c5.mp4" poster="img/poster5.jpg" autoplay muted loop playsinline style="height:100%"></video>
+  </div>
+  <video src="vid/c4.mp4" poster="img/poster4.jpg" autoplay muted loop playsinline style="margin-top:12px"></video>
+</section>
+
+<!-- 10 FRASES -->
+<section style="background:var(--wine)" class="dark">
+  <div class="mod"><div class="n">10</div><div class="h">Tom de voz<small>Frases da marca</small></div></div>
+  <div class="phrases">
+    <div><h3>Lanches</h3><p>El Bravo, vitória em cada mordida.</p><p>El Bravo, seu troféu vem com queijo e pão.</p><p>Toda vitória merece um El Bravo.</p></div>
+    <div><h3>Sobremesas</h3><p>Lutou, venceu e ganhou sobremesa.</p><p>A vitória nunca foi tão doce.</p><p>Aqui até a sobremesa sobe no pódio.</p></div>
+  </div>
+</section>
+
+<!-- FIM -->
+<section class="end">
+  <div class="meta"><span>El Bravo Hamburgueria</span><span>Obrigado</span></div>
+  <img class="fade" src="img/raios.png" style="left:90px;top:520px;width:240px;opacity:.2">
+  <img class="fade" src="img/raios.png" style="right:90px;top:470px;width:240px;opacity:.2">
+  <div class="t">VALEU,<br>CAMPEÃO!</div>
+  <img class="m" src="img/mascote.png" alt="">
+</section>
+
+</div>
+</body>
+</html>
