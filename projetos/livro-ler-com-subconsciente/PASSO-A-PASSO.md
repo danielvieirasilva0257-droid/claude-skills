@@ -6,7 +6,7 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
 
 ## Onde está cada coisa
 
-- **Livro em PDF (104 páginas, A4):** `reports/Ler com o subconsciente.pdf`
+- **Livro em PDF (108 páginas, A4, com as capas dos capítulos 1, 3, 4 e 5):** `reports/Ler com o subconsciente.pdf`
 - **Código-fonte:** branch `projeto-apostila-metaleitura`, pasta `livro-ler-com-subconsciente/` (tem um `LEIA.md` com os comandos e as armadilhas).
   https://github.com/danielvieirasilva0257-droid/claude-skills/tree/projeto-apostila-metaleitura/livro-ler-com-subconsciente
 - **As duas pesquisas de origem:**
@@ -48,7 +48,9 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
    - O texto que falava do Daniel na terceira pessoa ("o Daniel escolheu") passou para a primeira ("eu escolhi"). A capa ainda diz "organizados pelo Claude para o Daniel": falta o Daniel decidir.
 7. **Sem menções a IA nem às pesquisas de origem (10/12/2026, pedido do Daniel):** a capa perdeu "Pesquisa e texto organizados pelo Claude" e "Duas pesquisas reunidas num livro só"; a carta, a página-resumo e o apêndice não falam mais das "duas pesquisas" nem do repositório; o autor nos metadados do PDF é "Daniel". Onde "a pesquisa" queria dizer ciência em geral, virou "os estudos". Os pesquisadores citados nas histórias continuam.
 8. **Capas dos capítulos (10/12/2026):** 14 prompts para o Daniel gerar no Gemini, um por capítulo, com o título, no estilo lápis e caneta, e as imagens de referência (capa, abertura de cada capítulo, página interna e cérebro a lápis). Ficam na branch do projeto, em `livro-ler-com-subconsciente/capas/` (`PROMPTS-capas-dos-capitulos.md` e `referencias/`). Próximo passo: quando ele mandar as imagens, entram como página inteira antes de cada capítulo.
-9. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+9. **Ideias do Daniel para as capas (10/12/2026):** ele trocou três prompts por ideias próprias. Cap. 3: um menino de costas olhando um cérebro gigante feito de bolinhas de memória, com a área da memória acesa. Cap. 4: dois cérebros, "várias informações soltas" e "informações correlacionadas formando uma rede neural própria". Cap. 5: uma pessoa dormindo com uma gaveta na cabeça, recebendo as bolinhas. Os prompts novos estão no fim do `PROMPTS-capas-dos-capitulos.md`.
+10. **Capas no livro (10/12/2026):** as imagens prontas ficam em `livro-ler-com-subconsciente/capas/prontas/` (nome `gemini_lapis-e-caneta_capNN-titulo.jpg`). O `build.js` corta cada uma para A4, deixa o papel no branco do livro e põe a imagem como página inteira, sem número, antes do capítulo. O sumário e os números de página não mudam. Entraram as capas 1, 3, 4 e 5.
+11. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
 
 ## Comandos usados
 
@@ -78,6 +80,9 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
 - **Texto em SVG:** medir a largura das palavras no próprio Chromium antes de posicionar.
 - **Revisar em zoom (60 a 90 dpi),** não só em miniatura: sobreposição de texto não aparece em miniatura.
 - **Trecho pessoal sem inventar fato:** escreva a partir do que se sabe da pessoa (profissão, o que está aprendendo) e de opiniões, sem datas, nomes ou números inventados. Avise quais cenas são rascunho.
+- **Capa do Gemini:** ele copia o que vê na referência. Na capa 1, repetiu o desenho das sacadas da página de abertura, e uma imagem saiu sem título, misturando palavras do sono com os ganchos das perguntas. Em outra, esqueceu o elemento principal (a gaveta do cap. 5). Confira cada imagem contra o prompt antes de pôr no livro.
+- **Não cite filme no prompt** (ex.: Divertidamente): o Gemini puxa o visual do filme. Descreva o objeto (bolinhas de vidro com uma lembrança dentro).
+- **Imagem 3:4 em página A4:** cortar uns 3% de cada lado e levar o papel ao branco do livro (percentil 20 das bordas). Sem isso, a página da capa fica acinzentada ao lado das outras.
 - **Não use `rm` com `*`** no container: o filtro de segurança bloqueia. Gere as prévias em pastas novas.
 
 ## Habilidades usadas
@@ -90,7 +95,7 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
 
 ## Próximo passo (se o Daniel quiser)
 
-- Colocar no livro as capas dos capítulos que o Daniel gerar no Gemini.
+- Colocar no livro as capas que faltam (2 e 6 a 14) e a versão do cap. 5 com a gaveta, quando o Daniel mandar.
 - Ajustes que o Daniel pedir depois de ler a versão 2.
 - Uma versão curta só com os exercícios, os hábitos e as folhas para imprimir.
 - Transformar o protocolo numa skill `metaleitura` (precisa de aprovação antes de salvar).
