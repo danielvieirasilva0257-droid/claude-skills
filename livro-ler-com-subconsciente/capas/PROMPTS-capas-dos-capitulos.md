@@ -255,3 +255,19 @@ Desenho: dois cérebros do mesmo tamanho, lado a lado, vistos de lado, desenhado
 
 O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. Os dois cérebros são os elementos mais fortes; o resto fica mais leve, como esboço.
 ```
+
+## Capítulo 5 (nova ideia): O turno da noite
+
+Ideia do Daniel (10/12/2026), substitui o prompt do capítulo 5 acima: uma pessoa dormindo com uma gaveta na cabeça, e as bolinhas de informação entrando na gaveta durante a noite. As bolinhas são as mesmas do capítulo 3, para as capas conversarem entre si.
+
+Referência para anexar: `ref-cap05-o-turno-da-noite.png` (e `ref-00-capa-principal.png`)
+
+```text
+Ilustração para a página de abertura de um capítulo de livro de autoajuda, em formato retrato, na proporção de uma folha A4 (210 × 297 mm), ou 3:4 vertical se não der. Estilo: desenho à mão em papel branco liso, traço de lápis grafite solto e um pouco irregular, sombras em hachura de lápis, detalhes em caneta esferográfica azul (#2747A0) e poucos acentos em lápis vermelho (#C83A2E). Cores só azul, vermelho, preto e branco, com tons claros de azul e de vermelho feitos em lápis de cor. Nada de amarelo, verde, roxo ou laranja. Sem degradê digital, sem 3D, sem fotografia, sem moldura. Muito espaço em branco, como os rabiscos de caderno de um livro do Greg McKeown. Siga o traço, as cores e as letras das imagens de referência anexadas.
+
+Texto na página, escrito exatamente assim, sem mudar nenhuma letra nem acento: no alto, à esquerda, em letra cursiva de caneta azul, "Capítulo 5"; logo abaixo, em fonte serifada fina, preta e grande, "O turno da noite". Um risco curto de caneta azul, feito à mão, sublinha o título. O texto fica numa área branca limpa no terço de cima da página: nenhum desenho passa por trás ou por cima das letras. Fora isso, nenhum outro texto na imagem.
+
+Desenho: uma pessoa dormindo de lado numa cama simples, de olhos fechados e rosto tranquilo, coberta com um lençol, desenhada a lápis. Da parte de cima da cabeça dela sai uma gaveta de madeira aberta, como a gaveta de um arquivo antigo, com puxador de metal, desenhada com cuidado e bem nítida: é o elemento principal da imagem. Do livro aberto deixado no criado-mudo sobe uma fila de pequenas bolinhas de vidro transparentes, cada uma com uma informação desenhada bem pequena dentro, a lápis: uma página com linhas, um número, uma letra, uma fórmula rabiscada, um mapa, um rosto. As bolinhas fazem uma curva no ar e vão caindo, uma por uma, dentro da gaveta, onde algumas já estão guardadas em fila, arrumadas. As bolinhas têm um brilho suave em lápis de cor azul-claro, e a que está entrando na gaveta agora brilha em lápis vermelho. Pela janela, ao fundo e bem leve, uma lua crescente em lápis vermelho e algumas estrelas em caneta azul.
+
+O desenho ocupa os dois terços de baixo e pode sair pelas bordas da página, mas nenhuma caixa ou recorte corta o desenho no meio da página. A pessoa e a gaveta são os elementos mais fortes e mais nítidos; o resto fica mais leve, como esboço.
+```
