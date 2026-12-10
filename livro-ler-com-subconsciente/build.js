@@ -94,14 +94,40 @@ print(json.dumps({k: v[0] for k, v in out.items()}))
   await p.goto('file://' + path.join(dir, 'book.html'), { waitUntil: 'networkidle' });
   await p.pdf(pdfOpts(path.join(dir, 'body.pdf')));
   await b.close();
+  // Chapter covers (capas/prontas/*capNN*.jpg, 3:4 images made in Gemini) go in as unnumbered full-bleed
+  // plates right before the chapter's first page, so the printed page numbers and the TOC stay as they are.
   execFileSync('python3', ['-c', `
 from pypdf import PdfReader, PdfWriter
-import sys
+from PIL import Image
+import sys, os, re, io, json
+cover, body, capdir, tocmap = sys.argv[1], sys.argv[2], sys.argv[3], json.loads(sys.argv[4])
+plates = {}
+for f in sorted(os.listdir(capdir)) if os.path.isdir(capdir) else []:
+    m = re.search(r'cap(\\d\\d)', f)
+    if not m or not f.lower().endswith(('.jpg', '.jpeg', '.png')): continue
+    im = Image.open(os.path.join(capdir, f)).convert('RGB')
+    W, H = im.size
+    if W / H > 210 / 297:  # wider than A4: crop the sides evenly
+        w2 = round(H * 210 / 297); x = (W - w2) // 2; im = im.crop((x, 0, x + w2, H))
+    else:                   # taller than A4: crop top and bottom evenly
+        h2 = round(W * 297 / 210); y = (H - h2) // 2; im = im.crop((0, y, W, y + h2))
+    # Gemini sometimes paints a warm grey paper: push the paper (border strips) to the book's white.
+    import numpy as np
+    a = np.asarray(im).astype(np.float32); b = max(8, a.shape[1] // 30)
+    edge = np.concatenate([a[:b].reshape(-1, 3), a[-b:].reshape(-1, 3), a[:, :b].reshape(-1, 3), a[:, -b:].reshape(-1, 3)])
+    wp = np.percentile(edge, 20, axis=0)
+    if wp.min() < 254: im = Image.fromarray(np.clip(a * (255.0 / np.maximum(wp, 200)), 0, 255).astype(np.uint8))
+    buf = io.BytesIO(); im.save(buf, 'PDF', resolution=im.size[0] / (210 / 25.4), quality=92)
+    page_no = tocmap.get('P%d' % int(m.group(1)))
+    if page_no: plates[page_no] = PdfReader(io.BytesIO(buf.getvalue())).pages[0]
 w = PdfWriter()
-for f in sys.argv[1:-1]:
-    for pg in PdfReader(f).pages: w.add_page(pg)
+for pg in PdfReader(cover).pages: w.add_page(pg)
+for i, pg in enumerate(PdfReader(body).pages, 1):
+    if i in plates: w.add_page(plates[i])
+    w.add_page(pg)
+print(len(plates), 'chapter covers')
 w.add_metadata({'/Title': '${TITLE}: como ler mais rápido e lembrar do que leu', '/Author': 'Daniel', '/Subject': 'Metaleitura, neuroaprendizagem e o subconsciente na leitura'})
 w.write(sys.argv[-1])
 print(len(w.pages), 'pages')
-`, path.join(dir, 'cover.pdf'), path.join(dir, 'body.pdf'), out], { stdio: 'inherit' });
+`, path.join(dir, 'cover.pdf'), path.join(dir, 'body.pdf'), path.join(dir, 'capas', 'prontas'), JSON.stringify(map), out], { stdio: 'inherit' });
 })();

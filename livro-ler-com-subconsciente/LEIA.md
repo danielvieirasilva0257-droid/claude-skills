@@ -28,6 +28,7 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 1 2 3   # páginas em z
 - `drawings.js`: os desenhos dos capítulos (`<!--DRAW:nome-->`): sacadas, curva do esquecimento, blocos, hipnograma, Wallas, ganchos, medidor, Roediger, palácio da memória, rosa, atalho, curva do hábito, arco do dia; e o ciclo do capítulo 6 (`<!--CYCLE-->`).
 - `brainmap.js`: o mapa do cérebro (Gray 728) redesenhado a lápis de cor, com as 16 áreas numeradas (`<!--BRAINMAP-->`, `<!--MINI:a,b-->`, `<!--COVERMAP-->`, `<!--PLATE-->`).
 - `epigrafes.js`: as citações de abertura de cada capítulo (`<!--EPI:n-->`).
+- `capas/prontas/*capNN*.jpg`: capas ilustradas dos capítulos, feitas pelo Daniel no Gemini com os prompts de `capas/PROMPTS-capas-dos-capitulos.md`. O `build.js` corta cada imagem para A4 (3:4 perde uns 3% de cada lado), deixa o papel no mesmo branco do livro e põe a imagem como página inteira sem número, logo antes da primeira página do capítulo NN. Os números de página e o sumário não mudam. Para trocar uma capa, substitua o arquivo e rode o build de novo.
 - `rough.cjs.js`: rough.js (licença MIT, em `LICENSE-roughjs.txt`).
 - `img/`: imagens de domínio público (Cajal, Gray) e a imagem enviada pelo Daniel.
 - `fonts2/`: Literata e Caveat (licença OFL).
