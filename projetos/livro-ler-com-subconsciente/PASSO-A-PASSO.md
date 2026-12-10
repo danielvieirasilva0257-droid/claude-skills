@@ -46,7 +46,9 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
    - cap. 13: app de hábito não deve zerar a sequência por um dia perdido;
    - cap. 14: agenda de cliente nunca sai como planejado, por isso importa a ordem, e não o relógio.
    - O texto que falava do Daniel na terceira pessoa ("o Daniel escolheu") passou para a primeira ("eu escolhi"). A capa ainda diz "organizados pelo Claude para o Daniel": falta o Daniel decidir.
-7. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+7. **Sem menções a IA nem às pesquisas de origem (10/12/2026, pedido do Daniel):** a capa perdeu "Pesquisa e texto organizados pelo Claude" e "Duas pesquisas reunidas num livro só"; a carta, a página-resumo e o apêndice não falam mais das "duas pesquisas" nem do repositório; o autor nos metadados do PDF é "Daniel". Onde "a pesquisa" queria dizer ciência em geral, virou "os estudos". Os pesquisadores citados nas histórias continuam.
+8. **Capas dos capítulos (10/12/2026):** 14 prompts para o Daniel gerar no Gemini, um por capítulo, com o título, no estilo lápis e caneta, e as imagens de referência (capa, abertura de cada capítulo, página interna e cérebro a lápis). Ficam na branch do projeto, em `livro-ler-com-subconsciente/capas/` (`PROMPTS-capas-dos-capitulos.md` e `referencias/`). Próximo passo: quando ele mandar as imagens, entram como página inteira antes de cada capítulo.
+9. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
 
 ## Comandos usados
 
@@ -88,6 +90,7 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
 
 ## Próximo passo (se o Daniel quiser)
 
+- Colocar no livro as capas dos capítulos que o Daniel gerar no Gemini.
 - Ajustes que o Daniel pedir depois de ler a versão 2.
 - Uma versão curta só com os exercícios, os hábitos e as folhas para imprimir.
 - Transformar o protocolo numa skill `metaleitura` (precisa de aprovação antes de salvar).
