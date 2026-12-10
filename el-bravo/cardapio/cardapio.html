@@ -59,10 +59,18 @@
   .p2 .list{margin-top:22px}
 
   .p3 .mascote{position:absolute;right:-24px;bottom:-14px;width:250px;transform:rotate(3deg)}
-  .p3 .bottom{position:absolute;left:44px;bottom:48px;width:170px;font-family:var(--display);color:var(--red);font-size:34px;line-height:.95}
+  .p3 .bottom{position:absolute;left:44px;bottom:56px;width:220px;font-family:var(--display);color:var(--red);font-size:34px;line-height:.95}
 
   /* ===== adesivos flutuantes ===== */
   .st{position:absolute;filter:drop-shadow(0 18px 16px rgba(60,0,0,.40)) drop-shadow(0 3px 3px rgba(60,0,0,.30))}
+
+  /* composição de fundo dentro do cardápio (transparência baixa, atrás do texto) */
+  .deco{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .deco img{position:absolute;opacity:.13}
+  .p2 .deco img{opacity:.16;mix-blend-mode:multiply}
+  .deco .mascote-bg{opacity:.14}
+  .item,.tag,.list,.frase,.selo{position:relative;z-index:1}
+  .hero,.p3 .bottom{z-index:1}
 </style>
 </head>
 <body>
@@ -71,7 +79,13 @@
 <div class="menu">
   <!-- Dobra 1: lanches -->
   <section class="panel p1">
-    <span class="tag">LANCHES</span>
+    <div class="deco">
+      <img src="img/raios.png" style="right:-20px;top:20px;width:150px;transform:rotate(12deg)">
+      <img src="img/copo.png" style="left:330px;top:300px;width:70px;transform:rotate(-14deg)">
+      <img src="img/lanche.png" style="left:20px;top:440px;width:110px;transform:rotate(10deg)">
+      <img src="img/raios.png" style="left:250px;top:470px;width:120px;transform:rotate(-20deg)">
+    </div>
+        <span class="tag">LANCHES</span>
     <div class="item"><h3>Bravo Duplo <span class="price">R$ 36,90</span></h3>
       <p>Dois smash de 90 g, cheddar duplo, cebola na chapa e molho do Bravo no pão brioche.</p></div>
     <div class="item"><h3>Lanche do Bravo <span class="price">R$ 29,90</span></h3>
@@ -86,7 +100,14 @@
 
   <!-- Dobra 2: marca + acompanhamentos -->
   <section class="panel p2">
-    <img class="selo" src="img/selo.png" alt="El Bravo Hamburgueria">
+    <div class="deco">
+      <img src="img/raios.png" style="left:-30px;top:330px;width:150px;transform:rotate(-10deg)">
+      <img src="img/lanche.png" style="right:-20px;top:300px;width:130px;transform:rotate(-12deg)">
+      <img src="img/copo.png" style="left:30px;bottom:30px;width:80px;transform:rotate(10deg)">
+      <img src="img/raios.png" style="right:10px;bottom:20px;width:150px;transform:rotate(18deg)">
+      <img src="img/lanche.png" style="left:180px;bottom:140px;width:90px;transform:rotate(6deg)">
+    </div>
+        <img class="selo" src="img/selo.png" alt="El Bravo Hamburgueria">
     <div class="frase">Vitória em cada mordida.</div>
     <div class="list">
       <span class="tag">ACOMPANHAMENTOS</span>
@@ -101,7 +122,12 @@
 
   <!-- Dobra 3: bebidas + sobremesa + mascote -->
   <section class="panel p3">
-    <span class="tag">BEBIDAS</span>
+    <div class="deco">
+      <img class="mascote-bg" src="img/mascote.png" style="right:-150px;bottom:-40px;width:600px;transform:rotate(4deg)">
+      <img src="img/raios.png" style="right:10px;top:10px;width:120px;transform:rotate(14deg)">
+      <img src="img/copo.png" style="left:330px;top:420px;width:60px;transform:rotate(12deg)">
+    </div>
+        <span class="tag">BEBIDAS</span>
     <div class="item"><h3>Refri lata <span class="price">R$ 7,00</span></h3>
       <p>Coca-Cola, Guaraná ou Sprite, 350 ml.</p></div>
     <div class="item"><h3>Suco natural <span class="price">R$ 10,90</span></h3>
@@ -112,7 +138,6 @@
     <div class="item"><h3>Doce do Bravo <span class="price">R$ 12,90</span></h3>
       <p style="max-width:220px">Folhado de banana com canela e caramelo.</p></div>
     <div class="bottom">A vitória nunca foi tão doce.</div>
-    <img class="mascote" src="img/mascote.png" alt="">
   </section>
 </div>
 
