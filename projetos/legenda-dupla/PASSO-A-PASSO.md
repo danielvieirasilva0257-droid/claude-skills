@@ -480,3 +480,21 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
 ### Não testado / próximo passo
 - **Não testado no celular:** acessibilidade de verdade em WhatsApp e Instagram, colar no campo, OCR e qualidade da legenda ao vivo.
 - **Parte 3 (próxima): transcrever o áudio de outros apps.** Captura de áudio de reprodução (`AudioPlaybackCapture` + `MediaProjection`, Android 10+; alguns apps bloqueiam), depois o "Pelo som"/Whisper e a tradução, para vídeos sem nenhuma legenda.
+
+## 10/12/2026: versão 0.7.1 (Play Protect bloqueou a 0.7.0: refeito sem acessibilidade)
+
+- **O que aconteceu:** o Google Play Protect mostrou "O app foi bloqueado para proteger seu dispositivo" ao instalar a 0.7.0.
+  - **Causa:** a proteção contra fraude do Play Protect, em piloto no Brasil, bloqueia apps instalados de fora da loja (navegador, WhatsApp, gerenciador de arquivos) que pedem permissões sensíveis.
+  - O blog de segurança do Google confirma o Brasil no piloto: https://security.googleblog.com/2024/02/piloting-new-ways-to-protect-Android-users-from%20financial-fraud.html (a página não abriu daqui).
+  - A lista de permissões (ler SMS, receber SMS, ler notificações e **acessibilidade**) é de memória, desse mesmo anúncio. A 0.7.0 tinha um `AccessibilityService`.
+- **Solução:** nada de pedir ao usuário para desligar o Play Protect. O recurso foi refeito **sem acessibilidade**:
+  1. **`ProcessTextActivity`:** "Traduzir (Legenda Dupla)" no **menu de seleção de texto do Android** (`ACTION_PROCESS_TEXT`), em qualquer app e sem permissão. Mostra a tradução e, se o texto é editável, **"Trocar pelo inglês"** devolve `EXTRA_PROCESS_TEXT` e o Android troca o texto selecionado. É o novo jeito de "traduzir o que escrevi e colar".
+  2. **`OverlayService`** (no lugar do `ScreenTranslateService`):
+     - serviço em primeiro plano do tipo `mediaProjection`;
+     - janelas `TYPE_APPLICATION_OVERLAY` (permissão "Sobrepor a outros apps") para o ícone, o cartão, o menu e a faixa;
+     - **captura de tela** (`MediaProjection` → `VirtualDisplay` → `ImageReader`, o mesmo recurso do gravador de tela) + OCR do ML Kit para ler o texto tocado e a área da legenda.
+     - O Android pede a permissão de captura toda vez que o tradutor é ligado. A notificação desliga o serviço.
+  3. **Permissões do APK:** INTERNET, SYSTEM_ALERT_WINDOW, FOREGROUND_SERVICE e FOREGROUND_SERVICE_MEDIA_PROJECTION. Nenhuma da lista do Play Protect; conferido com `aapt2 dump`.
+- **O que saiu:** ler o texto pela árvore de acessibilidade (agora tudo é por OCR) e colar direto no campo (agora é pelo menu de seleção). O `ScreenText` fica no código para uma versão futura (por exemplo, via Play Store).
+- **Testes:** 28 passando (o fluxo do Whisper fica pulado sem as variáveis). O `OverlayScreensTest` fotografa o novo serviço.
+- **Aprendizado:** app instalado fora da loja no Brasil **não pode pedir acessibilidade, SMS nem leitura de notificações**: o Play Protect bloqueia. Para ler a tela, use captura de tela + OCR; para trocar texto em outros apps, use `ACTION_PROCESS_TEXT`.

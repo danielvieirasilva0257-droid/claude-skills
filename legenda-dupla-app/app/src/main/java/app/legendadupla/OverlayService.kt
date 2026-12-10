@@ -1,6 +1,16 @@
 package app.legendadupla
 
-import android.accessibilityservice.AccessibilityService
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.pm.ServiceInfo
+import android.hardware.display.DisplayManager
+import android.hardware.display.VirtualDisplay
+import android.media.ImageReader
+import android.media.projection.MediaProjection
+import android.media.projection.MediaProjectionManager
+import android.os.IBinder
 import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -15,19 +25,14 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
-import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.view.Display
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
-import android.view.accessibility.AccessibilityEvent
-import android.view.accessibility.AccessibilityNodeInfo
-import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -37,18 +42,26 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 
 /**
- * Floating translator over other apps (accessibility service, so it needs no extra overlay permission):
- *  - tap the floating icon, then a text (a WhatsApp message, an Instagram caption): see the translation;
- *  - tap your own text field: the Portuguese you typed is translated to English and pasted back;
- *  - live subtitles: the text inside a chosen screen area (read from the screen, or by OCR when it is
- *    drawn into the video) is translated in a strip below it, continuously.
+ * Floating translator over other apps, WITHOUT the accessibility service (Play Protect blocks sideloaded
+ * apps that ask for accessibility). Uses only:
+ *  - "Display over other apps" for the floating icon, the card and the subtitle strip;
+ *  - screen capture (MediaProjection, the screen-recorder permission) + on-phone OCR to read the text
+ *    the user taps and the subtitles inside the chosen area.
+ * Replacing what the user typed is done by ProcessTextActivity (select text -> "Traduzir (Legenda Dupla)").
  * Everything runs on the phone.
  */
-class ScreenTranslateService : AccessibilityService() {
+class OverlayService : Service() {
     companion object {
-        @Volatile var instance: ScreenTranslateService? = null
+        @Volatile var instance: OverlayService? = null
             private set
+        const val EXTRA_CODE = "capture_code"
+        const val EXTRA_DATA = "capture_data"
+        private const val CHANNEL = "overlay"
     }
+
+    private var projection: MediaProjection? = null
+    private var reader: ImageReader? = null
+    private var display: VirtualDisplay? = null
 
     private lateinit var wm: WindowManager
     private val ui = Handler(Looper.getMainLooper())
@@ -72,18 +85,55 @@ class ScreenTranslateService : AccessibilityService() {
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
-    override fun onServiceConnected() {
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
         instance = this
         wm = getSystemService(WINDOW_SERVICE) as WindowManager
         tr = PhoneTranslator()
-        if (prefs.getBoolean("bubble_on", true)) showBubble()
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) {} // we read the screen on demand
-    override fun onInterrupt() {}
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val nm = getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(CHANNEL, "Tradutor flutuante", NotificationManager.IMPORTANCE_LOW))
+        val stop = android.app.PendingIntent.getService(this, 1, Intent(this, OverlayService::class.java).setAction("stop"), android.app.PendingIntent.FLAG_IMMUTABLE)
+        val n = Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle("Tradutor flutuante ligado")
+            .setContentText("Toque no ícone e num texto para traduzir. Toque aqui para desligar.")
+            .setContentIntent(stop)
+            .setOngoing(true)
+            .build()
+        if (Build.VERSION.SDK_INT >= 29) startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION) else startForeground(7, n)
+        if (intent?.action == "stop") { stopSelf(); return START_NOT_STICKY }
+        val code = intent?.getIntExtra(EXTRA_CODE, 0) ?: 0
+        val data: Intent? = if (Build.VERSION.SDK_INT >= 33) intent?.getParcelableExtra(EXTRA_DATA, Intent::class.java) else @Suppress("DEPRECATION") intent?.getParcelableExtra(EXTRA_DATA)
+        if (projection == null && data != null) startCapture(code, data)
+        if (projection == null) { Toast.makeText(this, "Sem permissão de captura da tela.", Toast.LENGTH_LONG).show(); stopSelf(); return START_NOT_STICKY }
+        showBubble()
+        return START_NOT_STICKY
+    }
+
+    /** Screen capture into an ImageReader: we grab the latest frame only when we need to read text. */
+    private fun startCapture(code: Int, data: Intent) {
+        val mpm = getSystemService(MediaProjectionManager::class.java)
+        val p = try { mpm.getMediaProjection(code, data) } catch (e: Exception) { null } ?: return
+        p.registerCallback(object : MediaProjection.Callback() { override fun onStop() { ui.post { stopSelf() } } }, ui)
+        val dm = android.util.DisplayMetrics()
+        @Suppress("DEPRECATION") (getSystemService(DisplayManager::class.java).getDisplay(android.view.Display.DEFAULT_DISPLAY)).getRealMetrics(dm)
+        val r = ImageReader.newInstance(dm.widthPixels, dm.heightPixels, PixelFormat.RGBA_8888, 2)
+        display = p.createVirtualDisplay("legenda-dupla-ocr", dm.widthPixels, dm.heightPixels, dm.densityDpi,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, r.surface, null, null)
+        projection = p; reader = r
+    }
 
     override fun onDestroy() {
         stopLive(); removeAll(); bubble?.let { safeRemove(it) }; bubble = null
+        try { display?.release() } catch (e: Exception) {}
+        try { reader?.close() } catch (e: Exception) {}
+        try { projection?.stop() } catch (e: Exception) {}
+        display = null; reader = null; projection = null
         instance = null
         if (::tr.isInitialized) tr.close()
         super.onDestroy()
@@ -92,7 +142,7 @@ class ScreenTranslateService : AccessibilityService() {
     // ---------------- windows helpers ----------------
 
     private fun lp(w: Int, h: Int, touchable: Boolean = true) = WindowManager.LayoutParams(
-        w, h, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+        w, h, if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_PHONE,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             (if (touchable) 0 else WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE) or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
         PixelFormat.TRANSLUCENT
@@ -187,7 +237,7 @@ class ScreenTranslateService : AccessibilityService() {
         row(if (live) "Legenda ao vivo: desligar" else "Legenda ao vivo: ligar") { closeMenu(); if (live) stopLive() else startLive() }
         row("Escolher a área da legenda") { closeMenu(); chooseArea() }
         row("Abrir o Legenda Dupla") { closeMenu(); startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        row("Esconder o ícone") { closeMenu(); hideBubble(); Toast.makeText(this, "Para mostrar de novo: Legenda Dupla → Configurações.", Toast.LENGTH_LONG).show() }
+        row("Desligar o tradutor flutuante") { closeMenu(); stopSelf() }
         val b = bubbleLp ?: return
         val p = lp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT).apply {
             x = if (b.x < screenW / 2) b.x + dp(60) else maxOf(dp(8), b.x - dp(276))
@@ -208,7 +258,7 @@ class ScreenTranslateService : AccessibilityService() {
         val v = FrameLayout(this).apply {
             setBackgroundColor(0x26000000)
             addView(TextView(context).apply {
-                text = "Toque no texto que você quer traduzir\n(ou no seu campo de texto para traduzir o que escreveu)"
+                text = "Toque no texto que você quer traduzir"
                 textSize = 14f
                 gravity = Gravity.CENTER
                 setTextColor(Color.WHITE)
@@ -220,7 +270,7 @@ class ScreenTranslateService : AccessibilityService() {
             if (e.actionMasked == MotionEvent.ACTION_UP) {
                 val x = e.rawX.toInt(); val y = e.rawY.toInt()
                 cancelPick()
-                ui.postDelayed({ pickAt(x, y) }, 80) // let our dim layer disappear first (screenshot fallback)
+                ui.postDelayed({ ocrAt(x, y) }, 250) // let our dim layer disappear from the captured screen first
             }
             true
         }
@@ -230,62 +280,36 @@ class ScreenTranslateService : AccessibilityService() {
 
     private fun cancelPick() { pickView?.let(::safeRemove); pickView = null }
 
-    private fun roots(): List<TextNode> {
-        val out = ArrayList<TextNode>()
-        try {
-            for (w in windows) {
-                if (w.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) continue
-                ScreenText.snapshot(w.root)?.let(out::add)
-            }
-        } catch (e: Exception) {}
-        if (out.isEmpty()) ScreenText.snapshot(rootInActiveWindow)?.let(out::add)
-        return out
-    }
-
-    private fun pickAt(x: Int, y: Int) {
-        val n = ScreenText.pick(roots(), x, y)
-        if (n != null) {
-            val showingHint = n.editable && Build.VERSION.SDK_INT >= 26 && (n.ref?.isShowingHintText == true)
-            val text = if (showingHint) "" else n.text
-            if (n.editable && text.isBlank()) { Toast.makeText(this, "Escreva algo no campo primeiro.", Toast.LENGTH_SHORT).show(); return }
-            if (text.isNotBlank()) { showPopup(text, if (n.editable) n.ref else null, y); return }
-        }
-        // no text in the screen tree here (drawn into an image or video): read it from a screenshot
-        ocrAt(x, y)
-    }
-
     private fun ocrAt(x: Int, y: Int) {
-        if (Build.VERSION.SDK_INT < 30) { Toast.makeText(this, "Não achei texto aqui.", Toast.LENGTH_SHORT).show(); return }
         screenshot { bmp ->
             if (bmp == null) { Toast.makeText(this, "Não consegui ler a tela.", Toast.LENGTH_SHORT).show(); return@screenshot }
             ocr.process(InputImage.fromBitmap(bmp, 0)).addOnSuccessListener { res ->
                 val block = res.textBlocks.firstOrNull { it.boundingBox?.contains(x, y) == true }
                     ?: res.textBlocks.minByOrNull { b -> b.boundingBox?.let { kotlin.math.abs(it.centerY() - y) + kotlin.math.abs(it.centerX() - x) } ?: Int.MAX_VALUE }
                 val text = block?.text?.replace('\n', ' ')?.trim().orEmpty()
-                if (text.isBlank()) Toast.makeText(this, "Não achei texto aqui.", Toast.LENGTH_SHORT).show() else showPopup(text, null, y)
+                if (text.isBlank()) Toast.makeText(this, "Não achei texto aqui.", Toast.LENGTH_SHORT).show() else showPopup(text, y)
             }.addOnFailureListener { Toast.makeText(this, "Não consegui ler a tela.", Toast.LENGTH_SHORT).show() }
         }
     }
 
+    /** Latest captured frame as a bitmap (our own windows may be in it; we keep them out of the way). */
     private fun screenshot(cb: (Bitmap?) -> Unit) {
-        if (Build.VERSION.SDK_INT < 30) { cb(null); return }
+        val r = reader ?: run { cb(null); return }
+        val img = try { r.acquireLatestImage() } catch (e: Exception) { null } ?: run { cb(null); return }
         try {
-            takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : TakeScreenshotCallback {
-                override fun onSuccess(r: ScreenshotResult) {
-                    val hw = Bitmap.wrapHardwareBuffer(r.hardwareBuffer, r.colorSpace)
-                    val sw = hw?.copy(Bitmap.Config.ARGB_8888, false)
-                    hw?.recycle(); r.hardwareBuffer.close()
-                    cb(sw)
-                }
-                override fun onFailure(errorCode: Int) { cb(null) }
-            })
-        } catch (e: Exception) { cb(null) }
+            val plane = img.planes[0]
+            val rowPad = (plane.rowStride - plane.pixelStride * img.width) / plane.pixelStride
+            val tmp = Bitmap.createBitmap(img.width + rowPad, img.height, Bitmap.Config.ARGB_8888)
+            tmp.copyPixelsFromBuffer(plane.buffer)
+            val bmp = if (rowPad > 0) Bitmap.createBitmap(tmp, 0, 0, img.width, img.height) else tmp
+            cb(bmp)
+        } catch (e: Exception) { cb(null) } finally { img.close() }
     }
 
     // ---------------- translation card ----------------
 
     @SuppressLint("ClickableViewAccessibility")
-    private fun showPopup(text: String, field: AccessibilityNodeInfo?, nearY: Int) {
+    private fun showPopup(text: String, nearY: Int) {
         removeAll()
         val c = card()
         val head = TextView(this).apply { textSize = 12f; setTextColor(0xFF9A9EA8.toInt()); this.text = "Detectando a língua…" }
@@ -293,19 +317,16 @@ class ScreenTranslateService : AccessibilityService() {
         val out = TextView(this).apply { this.text = "Traduzindo…"; textSize = 18f; setTextColor(Color.WHITE); setLineSpacing(dp(2).toFloat(), 1f); setTextIsSelectable(false) }
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(12), 0, 0) }
         c.addView(head); c.addView(orig); c.addView(out); c.addView(row)
+        c.addView(TextView(this).apply {
+            this.text = "Para trocar o que você escreveu pelo inglês: selecione o texto → ⋮ → \"Traduzir (Legenda Dupla)\"."
+            textSize = 11.5f; setTextColor(0xFF8A8F99.toInt()); setPadding(0, dp(8), 0, 0)
+        })
         var result: String? = null
         var from = "en"; var to = "pt"
         fun langName(l: String) = when (l) { "pt" -> "Português"; "en" -> "Inglês"; "es" -> "Espanhol"; else -> l.uppercase() }
         fun rebuildButtons() {
             row.removeAllViews()
             fun add(v: View) = row.addView(v, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(40)).apply { marginEnd = dp(6) })
-            if (field != null && result != null) add(button(if (to == "en") "Colar em inglês no campo" else "Colar no campo", primary = true) {
-                field.refresh()
-                val ok = field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, result) })
-                Toast.makeText(this, if (ok) "Colado no campo." else "Este app não deixou colar. Copiei: é só colar.", Toast.LENGTH_SHORT).show()
-                if (!ok) copy(result!!)
-                removeAll()
-            })
             add(button("Copiar") { result?.let { copy(it); Toast.makeText(this, "Copiado.", Toast.LENGTH_SHORT).show() } })
             add(button(if (to == "en") "Para português" else "Para inglês") {
                 val nt = if (to == "en") "pt" else "en"
@@ -432,11 +453,9 @@ class ScreenTranslateService : AccessibilityService() {
         }
     }
 
-    /** Text inside the subtitle area: from the screen tree first, else by OCR of a screenshot (Android 11+). */
+    /** Text inside the subtitle area, read by OCR from the captured screen. */
     private fun readArea(cb: (String) -> Unit) {
         val a = area()
-        val fromTree = ScreenText.textIn(roots(), a)
-        if (fromTree.isNotBlank() || Build.VERSION.SDK_INT < 30) { cb(fromTree); return }
         liveBusy = true
         screenshot { bmp ->
             if (bmp == null) { liveBusy = false; cb(""); return@screenshot }

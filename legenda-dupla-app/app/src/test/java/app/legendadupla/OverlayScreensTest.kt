@@ -25,7 +25,7 @@ class OverlayScreensTest {
         m.isAccessible = true; m.invoke(o, *args)
     }
 
-    private fun shot(svc: ScreenTranslateService, name: String) {
+    private fun shot(svc: OverlayService, name: String) {
         val wm = svc.getSystemService(android.content.Context.WINDOW_SERVICE) as WindowManager
         val views: List<View> = (org.robolectric.shadow.api.Shadow.extract<Any>(wm) as org.robolectric.shadows.ShadowWindowManagerImpl).views
         val dm = svc.resources.displayMetrics
@@ -56,13 +56,13 @@ class OverlayScreensTest {
 
     @Test fun floatingTranslatorWindows() {
         com.google.mlkit.common.sdkinternal.MlKitContext.initializeIfNeeded(androidx.test.core.app.ApplicationProvider.getApplicationContext())
-        val svc = Robolectric.buildService(ScreenTranslateService::class.java).create().get()
-        call(svc, "onServiceConnected")
+        val svc = Robolectric.buildService(OverlayService::class.java).create().get()
+        svc.showBubble()
         ShadowLooper.idleMainLooper()
         shot(svc, "flutuante-1-icone")
         call(svc, "startPick"); ShadowLooper.idleMainLooper()
         shot(svc, "flutuante-2-tocar")
-        call(svc, "showPopup", "eu não sei se vou conseguir ir hoje", null, 2400); ShadowLooper.idleMainLooper()
+        call(svc, "showPopup", "Hey! Are you coming to the party tonight?", 420); ShadowLooper.idleMainLooper()
         shot(svc, "flutuante-3-cartao")
         call(svc, "removeAll"); call(svc, "toggleMenu"); ShadowLooper.idleMainLooper()
         shot(svc, "flutuante-4-menu")

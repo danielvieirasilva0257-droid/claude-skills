@@ -2,6 +2,7 @@
     <string name="app_name">Legenda Dupla</string>
     <string name="share_label">Ver com legenda dupla</string>
     <string name="ad_banner">Anúncio passando. A legenda volta quando ele terminar.</string>
+    <string name="process_text_label">Traduzir (Legenda Dupla)</string>
     <string name="overlay_service_label">Legenda Dupla: tradutor flutuante</string>
     <string name="overlay_service_desc">Mostra um ícone por cima dos outros apps. Toque nele e depois num texto (uma mensagem do WhatsApp, um post do Instagram) para ver a tradução; toque no seu campo de texto para traduzir o que você escreveu e colar em inglês; ligue a legenda ao vivo para traduzir as legendas que aparecem na tela. Tudo acontece no celular: o texto não sai do aparelho.</string>
 </resources>

@@ -122,8 +122,9 @@ class StyleDialog(
         val ovBtn = chip("")
         refreshers.add {
             val st = overlayStatus()
-            ovInfo.text = st + "\nToque no ícone e depois numa mensagem para traduzir. Toque no seu campo de texto para traduzir o que escreveu e colar em inglês. Segure o ícone para ligar a legenda ao vivo, que traduz as legendas que aparecem na tela de outros apps."
-            ovBtn.text = when { st.startsWith("Desligado") -> "Ativar o tradutor flutuante"; st.contains("escondido") -> "Mostrar o ícone"; else -> "Esconder o ícone" }
+            ovInfo.text = st + "\nToque no ícone e depois numa mensagem para traduzir. Segure o ícone para a legenda ao vivo, que traduz as legendas que aparecem na tela de outros apps.\n" +
+                "Para trocar o que você escreveu pelo inglês (WhatsApp, Instagram, qualquer app): selecione o texto → ⋮ → \"Traduzir (Legenda Dupla)\" → \"Trocar pelo inglês\". Isso funciona mesmo sem o ícone."
+            ovBtn.text = if (st.startsWith("Ligado")) "Desligar o tradutor flutuante" else "Ligar o tradutor flutuante"
         }
         ovBtn.setOnClickListener { overlayAction(); refreshAll() }
         root.addView(ovBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)))

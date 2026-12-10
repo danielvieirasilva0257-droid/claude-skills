@@ -472,33 +472,56 @@ class MainActivity : Activity() {
 
     // ---------------- floating translator over other apps ----------------
 
-    private fun overlayEnabled(): Boolean {
-        val list = android.provider.Settings.Secure.getString(contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
-        return list.split(':').any { it.endsWith("/" + ScreenTranslateService::class.java.name) || it.endsWith("/.ScreenTranslateService") }
-    }
+    private val reqCapture = 41
+    private var wantOverlay = false
 
     private fun overlayStatusText(): String = when {
-        !overlayEnabled() -> "Desligado. Precisa ser ativado uma vez nas configurações de acessibilidade do Android."
-        ScreenTranslateService.instance == null -> "Ativado (o ícone aparece em instantes)."
-        prefs.getBoolean("bubble_on", true) -> "Ligado: o ícone está na tela."
-        else -> "Ligado, mas o ícone está escondido."
+        OverlayService.instance != null -> "Ligado: o ícone está na tela."
+        !android.provider.Settings.canDrawOverlays(this) -> "Desligado. Precisa da permissão \"Sobrepor a outros apps\" (uma vez)."
+        else -> "Desligado."
     }
 
+    /** Turn on: "display over other apps" (once) -> screen capture consent -> floating icon. Turn off when on. */
     private fun overlayAction() {
-        val svc = ScreenTranslateService.instance
-        if (!overlayEnabled() || svc == null) {
+        if (OverlayService.instance != null) { stopService(Intent(this, OverlayService::class.java)); return }
+        if (!android.provider.Settings.canDrawOverlays(this)) {
             AlertDialog.Builder(this)
-                .setTitle("Ativar o tradutor flutuante")
-                .setMessage("1. Na próxima tela, toque em \"Apps instalados\" (ou \"Serviços baixados\").\n" +
-                    "2. Toque em \"Legenda Dupla: tradutor flutuante\" e ligue.\n" +
-                    "3. Confirme. O ícone aparece por cima dos outros apps.\n\n" +
-                    "O Android avisa que o app vai poder ler a tela: é para achar o texto que você tocar e a legenda a traduzir. Tudo fica no celular, nada é enviado.")
-                .setPositiveButton("Abrir configurações") { _, _ -> startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                .setTitle("Ligar o tradutor flutuante")
+                .setMessage("1. Na próxima tela, ligue \"Permitir sobreposição a outros apps\" para o Legenda Dupla e volte.\n" +
+                    "2. O Android vai perguntar se pode capturar a tela: toque em \"Iniciar\". É para ler o texto que você tocar e as legendas, tudo no celular.\n" +
+                    "3. O ícone aparece por cima dos outros apps.")
+                .setPositiveButton("Continuar") { _, _ ->
+                    wantOverlay = true
+                    startActivity(Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+                }
                 .setNegativeButton("Agora não", null)
                 .show()
             return
         }
-        if (prefs.getBoolean("bubble_on", true)) svc.hideBubble() else svc.showBubble()
+        requestCapture()
+    }
+
+    private fun requestCapture() {
+        val mpm = getSystemService(android.media.projection.MediaProjectionManager::class.java)
+        @Suppress("DEPRECATION") startActivityForResult(mpm.createScreenCaptureIntent(), reqCapture)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == reqCapture) {
+            if (resultCode == RESULT_OK && data != null) {
+                val i = Intent(this, OverlayService::class.java).putExtra(OverlayService.EXTRA_CODE, resultCode).putExtra(OverlayService.EXTRA_DATA, data)
+                if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
+                Toast.makeText(this, "Tradutor flutuante ligado.", Toast.LENGTH_SHORT).show()
+            } else Toast.makeText(this, "Sem a captura da tela o tradutor flutuante não consegue ler o texto.", Toast.LENGTH_LONG).show()
+            return
+        }
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (wantOverlay && android.provider.Settings.canDrawOverlays(this)) { wantOverlay = false; requestCapture() }
     }
 
     private fun setFollow(f: Boolean) {

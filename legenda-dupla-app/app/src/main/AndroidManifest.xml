@@ -2,6 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- floating translator: icon over other apps + screen capture to read text (OCR), all on the phone -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
 
     <application
         android:allowBackup="false"
@@ -44,19 +48,25 @@
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="ocr,langid" />
 
-        <!-- Floating translator over other apps (WhatsApp, Instagram…): reads the text the user taps,
-             writes the translation into a text field, shows live translated subtitles. All on the phone. -->
-        <service
-            android:name=".ScreenTranslateService"
+        <!-- "Traduzir (Legenda Dupla)" in the text-selection menu of any app: translate, or replace what you typed -->
+        <activity
+            android:name=".ProcessTextActivity"
             android:exported="true"
-            android:label="@string/overlay_service_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            android:excludeFromRecents="true"
+            android:label="@string/process_text_label"
+            android:theme="@style/Theme.LegendaDupla.Floating">
             <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/screen_translate_service" />
-        </service>
+        </activity>
+
+        <!-- Floating translator over other apps: overlay + screen capture (no accessibility service:
+             Play Protect blocks sideloaded apps that ask for accessibility) -->
+        <service
+            android:name=".OverlayService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
     </application>
 </manifest>
