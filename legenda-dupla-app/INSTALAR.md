@@ -1,8 +1,8 @@
-# Legenda Dupla 0.7.2 (protótipo): como instalar e testar
+# Legenda Dupla 0.7.3 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.7.2.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.7.3.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -97,6 +97,11 @@ Teste uns 3 vídeos diferentes: um com legenda só automática, um com legenda f
 1. **Segure** o ícone → **"Escolher a área da legenda"** → arraste o dedo por cima de onde a legenda aparece.
 2. A tradução aparece numa faixa logo abaixo e vai mudando sozinha.
 - Para desligar: segure o ícone → "Legenda ao vivo: desligar".
+
+**Se aparecer "Acesso negado ao app" (configuração restrita):** o Android bloqueia essa permissão para apps que não vieram da Play Store. Para liberar, uma vez só:
+1. Configurações do Android → Apps → **Legenda Dupla** (ou, no app, quando aparecer o aviso, toque em "Abrir informações do app").
+2. Toque nos **3 pontinhos ⋮** no canto de cima → **"Permitir configurações restritas"** → confirme com senha ou digital.
+3. Volte ao app e ligue a bolinha de novo: agora "Sobrepor a outros apps" deixa ligar.
 
 **Desligar tudo:** segure o ícone → "Desligar o tradutor flutuante" (ou toque na notificação "Tradutor flutuante ligado").
 

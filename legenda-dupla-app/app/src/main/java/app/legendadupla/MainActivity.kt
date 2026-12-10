@@ -532,6 +532,26 @@ class MainActivity : Activity() {
         requestCapture()
     }
 
+    /**
+     * Android 13+ "restricted settings": apps installed outside the Play Store can't get "display over other
+     * apps" until the user allows restricted settings for the app (Settings > Apps > the app > ⋮).
+     */
+    private fun showRestrictedHelp() {
+        AlertDialog.Builder(this)
+            .setTitle("O Android bloqueou a permissão?")
+            .setMessage("Se apareceu \"Acesso negado ao app\" (configuração restrita), libere assim:\n\n" +
+                "1. Toque em \"Abrir informações do app\" aqui embaixo.\n" +
+                "2. Na tela do Legenda Dupla, toque nos 3 pontinhos ⋮ no canto de cima.\n" +
+                "3. Toque em \"Permitir configurações restritas\" e confirme com sua senha ou digital.\n" +
+                "4. Volte aqui e ligue de novo a bolinha flutuante: agora \"Sobrepor a outros apps\" vai deixar ligar.\n\n" +
+                "Isso acontece porque o app não veio da Play Store. Você só precisa fazer uma vez.")
+            .setPositiveButton("Abrir informações do app") { _, _ ->
+                startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+            .setNegativeButton("Fechar", null)
+            .show()
+    }
+
     private fun requestCapture() {
         val mpm = getSystemService(android.media.projection.MediaProjectionManager::class.java)
         @Suppress("DEPRECATION") startActivityForResult(mpm.createScreenCaptureIntent(), reqCapture)
@@ -557,6 +577,7 @@ class MainActivity : Activity() {
         OverlayService.instance?.setBubbleHidden(true)
         if (::appBall.isInitialized) appBall.refresh()
         if (wantOverlay && android.provider.Settings.canDrawOverlays(this)) { wantOverlay = false; requestCapture() }
+        else if (wantOverlay) { wantOverlay = false; showRestrictedHelp() } // came back without the permission
     }
 
     private fun setFollow(f: Boolean) {

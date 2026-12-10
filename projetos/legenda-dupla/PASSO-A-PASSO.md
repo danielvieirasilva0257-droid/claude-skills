@@ -510,3 +510,11 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
   - Enquanto o menu está aberto a bolinha se esconde (ela cobria o último texto). A bolinha também some na tela cheia do vídeo.
   - **Dentro do app a bolinha de fora fica escondida** (`OverlayService.setBubbleHidden`: `onResume` esconde, `onPause` mostra), para não aparecerem duas.
 - **Teste:** o `AppFlowTest` toca na bolinha e fotografa o menu (`telas/0.7.2-bolinha-menu.png`). Todos os testes passando.
+
+## 10/12/2026: versão 0.7.3 ("Acesso negado ao app" ao ligar "Sobrepor a outros apps")
+
+- **O que aconteceu:** ao ligar a bolinha, o Android mostrou "Acesso negado ao app: o acesso a essa permissão pode colocar suas informações pessoais e financeiras em risco", com o link https://support.google.com/android/answer/12623953 (página não abriu daqui).
+- **O que é:** as **configurações restritas** do Android 13+. Apps instalados fora da Play Store não recebem certas permissões até o usuário liberar no próprio app; no celular do Daniel isso inclui "Sobrepor a outros apps".
+- **Como liberar** (uma vez): Configurações → Apps → Legenda Dupla → ⋮ → **"Permitir configurações restritas"** → confirmar com senha/digital → voltar e ligar "Sobrepor a outros apps". A opção do ⋮ só aparece depois que o usuário tentou ligar a permissão uma vez.
+- **No app:** se o usuário volta da tela de permissão sem ela, aparece o diálogo `showRestrictedHelp()` com esses passos e o botão "Abrir informações do app" (`ACTION_APPLICATION_DETAILS_SETTINGS`). O guia de instalação também ganhou esses passos.
+- **Lembrete:** o "Traduzir (Legenda Dupla)" do menu de seleção de texto funciona sem nenhuma dessas permissões.
