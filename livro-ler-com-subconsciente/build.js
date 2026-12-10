@@ -100,7 +100,7 @@ import sys
 w = PdfWriter()
 for f in sys.argv[1:-1]:
     for pg in PdfReader(f).pages: w.add_page(pg)
-w.add_metadata({'/Title': '${TITLE}: como ler mais rápido e lembrar do que leu', '/Author': 'Pesquisa organizada pelo Claude para o Daniel', '/Subject': 'Metaleitura, neuroaprendizagem e o subconsciente na leitura'})
+w.add_metadata({'/Title': '${TITLE}: como ler mais rápido e lembrar do que leu', '/Author': 'Daniel', '/Subject': 'Metaleitura, neuroaprendizagem e o subconsciente na leitura'})
 w.write(sys.argv[-1])
 print(len(w.pages), 'pages')
 `, path.join(dir, 'cover.pdf'), path.join(dir, 'body.pdf'), out], { stdio: 'inherit' });
