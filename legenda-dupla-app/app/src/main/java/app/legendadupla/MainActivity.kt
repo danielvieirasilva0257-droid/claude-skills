@@ -470,6 +470,37 @@ class MainActivity : Activity() {
         } else web.reload()
     }
 
+    // ---------------- floating translator over other apps ----------------
+
+    private fun overlayEnabled(): Boolean {
+        val list = android.provider.Settings.Secure.getString(contentResolver, android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
+        return list.split(':').any { it.endsWith("/" + ScreenTranslateService::class.java.name) || it.endsWith("/.ScreenTranslateService") }
+    }
+
+    private fun overlayStatusText(): String = when {
+        !overlayEnabled() -> "Desligado. Precisa ser ativado uma vez nas configurações de acessibilidade do Android."
+        ScreenTranslateService.instance == null -> "Ativado (o ícone aparece em instantes)."
+        prefs.getBoolean("bubble_on", true) -> "Ligado: o ícone está na tela."
+        else -> "Ligado, mas o ícone está escondido."
+    }
+
+    private fun overlayAction() {
+        val svc = ScreenTranslateService.instance
+        if (!overlayEnabled() || svc == null) {
+            AlertDialog.Builder(this)
+                .setTitle("Ativar o tradutor flutuante")
+                .setMessage("1. Na próxima tela, toque em \"Apps instalados\" (ou \"Serviços baixados\").\n" +
+                    "2. Toque em \"Legenda Dupla: tradutor flutuante\" e ligue.\n" +
+                    "3. Confirme. O ícone aparece por cima dos outros apps.\n\n" +
+                    "O Android avisa que o app vai poder ler a tela: é para achar o texto que você tocar e a legenda a traduzir. Tudo fica no celular, nada é enviado.")
+                .setPositiveButton("Abrir configurações") { _, _ -> startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                .setNegativeButton("Agora não", null)
+                .show()
+            return
+        }
+        if (prefs.getBoolean("bubble_on", true)) svc.hideBubble() else svc.showBubble()
+    }
+
     private fun setFollow(f: Boolean) {
         adapter.follow = f; fs.setFollow(f); prefs.edit().putBoolean("follow", f).apply()
         if (::pOpts.isInitialized) pOpts.refresh()
@@ -615,6 +646,8 @@ class MainActivity : Activity() {
             getTiming = { timingMode() },
             setTiming = { m -> setTimingMode(m) },
             aiStatus = { aiStatusText() },
+            overlayStatus = { overlayStatusText() },
+            overlayAction = { overlayAction() },
             getAdblock = { prefs.getBoolean("adblock", false) },
             setAdblock = { on -> prefs.edit().putBoolean("adblock", on).apply(); log("Bloqueio de anúncios: " + (if (on) "ligado" else "desligado")); web.reload() },
             getTrMode = { translationMode() }, setTrMode = { m -> prefs.edit().putString("tr_mode", m).apply(); applyTranslationMode() },

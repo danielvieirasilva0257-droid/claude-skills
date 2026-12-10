@@ -441,3 +441,42 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
   - O teste achou e corrigiu: (a) um travamento (índice −1) quando a voz começa no início do áudio analisado; (b) a linha que começa em 0 s nunca era encaixada.
 - `AiFlowTest` com Whisper: 0–110 ms, como antes.
 - 20 testes Android + 3 de página passando.
+
+## 10/12/2026: versão 0.7.0 (tradutor flutuante sobre outros apps)
+
+### Pedido do Daniel
+- Um ícone flutuante por cima de outros apps.
+- Tocar no ícone e numa mensagem (WhatsApp, Instagram) para traduzir.
+- Escrever em português, tocar no ícone e no campo, e o inglês ser colado no campo.
+- Legendas: traduzir embaixo o que aparece na tela, lendo a legenda da tela ou transcrevendo o áudio, os dois automáticos.
+
+### Escolhas
+- **Tudo num `AccessibilityService` (`ScreenTranslateService`)**, sem precisar da permissão "sobrepor outros apps" nem de serviço em primeiro plano. Ele já desenha janelas `TYPE_ACCESSIBILITY_OVERLAY`, lê o texto das outras telas, escreve em campos (`ACTION_SET_TEXT`) e tira "foto" da tela no Android 11+ (`takeScreenshot`, sem o aviso de gravação de tela).
+- **Tradução no celular:** `PhoneTranslator`, com o ML Kit Translate (o mesmo do app) + a identificação de língua do ML Kit. Português → inglês; qualquer outra língua → português. Textos curtos usam uma regra de reserva (ã/õ/ç, "não", "você"…).
+- **OCR** (ler texto da "foto"): ML Kit Text Recognition.
+  - OCR e identificação de língua usam as **versões do Google Play services** (`play-services-mlkit-*`). As versões com modelo embutido deixavam o APK com 25 MB; assim ele fica com 14,8 MB.
+  - O manifesto pede os modelos com `com.google.mlkit.vision.DEPENDENCIES = ocr,langid`.
+- **Limite da Google Play:** ela restringe o uso de acessibilidade. Para uso pessoal não muda nada; para vender, precisa de uma justificativa aceita.
+
+### Como funciona
+- **Ícone:**
+  - `LogoView` num círculo, arrastável, gruda na lateral e a posição fica salva.
+  - Toque: modo "tocar no texto". Segurar: menu (legenda ao vivo, escolher a área, abrir o app, esconder).
+- **Tocar no texto:**
+  - Uma camada transparente pega o toque. O app copia a árvore de acessibilidade de todas as janelas (menos as nossas) em `TextNode` e chama `ScreenText.pick`: um campo editável debaixo do dedo vence; senão, o menor nó com letras.
+  - Sem texto na árvore: OCR da "foto" e o bloco de texto que contém o ponto.
+  - O cartão mostra a língua detectada, o original, a tradução, Copiar, Para inglês/português, ✕ e, se for campo, **"Colar em inglês no campo"**. Se o app recusar o colar, o texto vai para a área de transferência.
+- **Legenda ao vivo:**
+  - Área escolhida arrastando o dedo; o padrão é de 58% a 86% da altura.
+  - A cada 0,9 s: texto dos nós com centro dentro da área (`ScreenText.textIn`, só os nós mais internos e sem repetição). Se vier vazio, OCR do recorte da "foto" (Android 11+).
+  - Traduz só quando o texto muda (`sameText` ignora maiúsculas, pontuação e espaços).
+  - A faixa traduzida fica logo abaixo da área (ou acima, se não couber), sem pegar toques e nunca por cima da legenda.
+
+### Testes
+- **`ScreenTextTest`** (6), numa tela de chat simulada: tocar na mensagem pega a mensagem; tocar no campo pega o campo editável; espaço vazio não pega nada; a área da legenda lê só o que está dentro; pequenas diferenças de OCR contam como o mesmo texto; direção pt→en e o resto→pt.
+- **`OverlayScreensTest`:** liga o serviço de verdade no Robolectric e fotografa as janelas (ícone, modo tocar, cartão, menu, escolher a área). Imagem em `telas/0.7.0-tradutor-flutuante.png`.
+- 28 testes passando.
+
+### Não testado / próximo passo
+- **Não testado no celular:** acessibilidade de verdade em WhatsApp e Instagram, colar no campo, OCR e qualidade da legenda ao vivo.
+- **Parte 3 (próxima): transcrever o áudio de outros apps.** Captura de áudio de reprodução (`AudioPlaybackCapture` + `MediaProjection`, Android 10+; alguns apps bloqueiam), depois o "Pelo som"/Whisper e a tradução, para vídeos sem nenhuma legenda.

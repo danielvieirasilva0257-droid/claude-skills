@@ -12,8 +12,8 @@ android {
         applicationId = "app.legendadupla.prototipo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13
-        versionName = "0.6.0"
+        versionCode = 14
+        versionName = "0.7.0"
         // Phones are ARM; dropping x86 halves the size of the on-device translator library.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // Whisper ("Tempo pela IA") only on 64-bit phones; on 32-bit the option says it is unavailable
@@ -71,6 +71,10 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     // Free, unlimited, on-device EN->PT translation used when YouTube gives no Portuguese track.
     implementation("com.google.mlkit:translate:17.0.3")
+    // floating translator over other apps: which language a text is in, and reading text from a screenshot (OCR)
+    // (Play services versions: the models come with Google Play services, ~9 MB less in the APK)
+    implementation("com.google.android.gms:play-services-mlkit-language-id:17.0.0")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

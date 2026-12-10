@@ -1,8 +1,8 @@
-# Legenda Dupla 0.6.0 (protótipo): como instalar e testar
+# Legenda Dupla 0.7.0 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.6.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.7.0.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -77,3 +77,24 @@ Teste uns 3 vídeos diferentes: um com legenda só automática, um com legenda f
 - Sem salvar palavras, flashcards ou exportar para o Anki.
 - Vídeos sem nenhuma legenda em inglês não funcionam. O plano C para eles é transcrever com o Whisper.
 - Se o YouTube não mandar o português, o app traduz no próprio celular com o tradutor gratuito do Google (ML Kit). Na primeira vez ele baixa uns 60 MB (dois tradutores: inglês → português e português → inglês).
+
+## Tradutor flutuante (WhatsApp, Instagram e outros apps)
+
+**Ativar (uma vez):**
+1. No app: "A ‹" → "Mais…" (Configurações) → **"Ativar o tradutor flutuante"** → **"Abrir configurações"**.
+2. Na tela de Acessibilidade do Android, toque em "Apps instalados" (ou "Serviços baixados") → **"Legenda Dupla: tradutor flutuante"** → ligue e confirme.
+   - O Android avisa que o app vai poder ler a tela. É para achar o texto que você tocar e a legenda a traduzir. Tudo fica no celular.
+3. Aparece um ícone redondo por cima dos outros apps. Arraste para onde quiser; ele gruda na lateral.
+
+**Traduzir uma mensagem:** toque no ícone → toque na mensagem (WhatsApp, Instagram, qualquer app). Aparece um cartão com a tradução e os botões **Copiar**, **Para inglês / Para português** e **✕**.
+- Se o texto estiver desenhado numa imagem ou num vídeo, o app lê pela "foto" da tela (Android 11 ou mais novo).
+
+**Responder em inglês:** escreva em português no seu campo de texto → toque no ícone → toque no campo → **"Colar em inglês no campo"**. O inglês entra no lugar do que você escreveu. Se o app não deixar colar, o texto fica copiado para você colar.
+
+**Legenda ao vivo:**
+1. **Segure** o ícone → **"Escolher a área da legenda"** → arraste o dedo por cima de onde a legenda aparece (por exemplo, a legenda do Reels).
+2. A tradução aparece numa faixa logo abaixo dessa área e vai mudando sozinha.
+- Para desligar: segure o ícone → "Legenda ao vivo: desligar".
+- O app lê a legenda pelo texto da tela e, se não der, pela "foto" da tela (Android 11 ou mais novo).
+
+**Esconder o ícone:** segure o ícone → "Esconder o ícone". Para mostrar de novo: Configurações do app → "Mostrar o ícone".

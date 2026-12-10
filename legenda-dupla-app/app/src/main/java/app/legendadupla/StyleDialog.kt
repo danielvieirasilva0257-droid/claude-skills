@@ -29,6 +29,8 @@ class StyleDialog(
     private val getTiming: () -> String,
     private val setTiming: (String) -> Unit,
     private val aiStatus: () -> String,
+    private val overlayStatus: () -> String,
+    private val overlayAction: () -> Unit,
     private val getAdblock: () -> Boolean,
     private val setAdblock: (Boolean) -> Unit,
     private val getTrMode: () -> String,
@@ -114,6 +116,18 @@ class StyleDialog(
                 "Som + IA: além disso, a IA Whisper ouve o áudio e refina. " + aiStatus() + "\nA página recarrega ao mudar."
         }
         root.addView(aiInfo)
+
+        section(root, "Tradutor flutuante (WhatsApp, Instagram e outros apps)")
+        val ovInfo = small("")
+        val ovBtn = chip("")
+        refreshers.add {
+            val st = overlayStatus()
+            ovInfo.text = st + "\nToque no ícone e depois numa mensagem para traduzir. Toque no seu campo de texto para traduzir o que escreveu e colar em inglês. Segure o ícone para ligar a legenda ao vivo, que traduz as legendas que aparecem na tela de outros apps."
+            ovBtn.text = when { st.startsWith("Desligado") -> "Ativar o tradutor flutuante"; st.contains("escondido") -> "Mostrar o ícone"; else -> "Esconder o ícone" }
+        }
+        ovBtn.setOnClickListener { overlayAction(); refreshAll() }
+        root.addView(ovBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)))
+        root.addView(ovInfo)
 
         section(root, "Bloquear anúncios do YouTube")
         root.addView(chips(listOf("Desligado" to 0, "Ligado" to 1), { if (getAdblock()) 1 else 0 }) { setAdblock(it == 1) })
