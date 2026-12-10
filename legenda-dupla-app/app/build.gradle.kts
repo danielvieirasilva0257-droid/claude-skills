@@ -12,8 +12,8 @@ android {
         applicationId = "app.legendadupla.prototipo"
         minSdk = 26
         targetSdk = 35
-        versionCode = 15
-        versionName = "0.7.1"
+        versionCode = 16
+        versionName = "0.7.2"
         // Phones are ARM; dropping x86 halves the size of the on-device translator library.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // Whisper ("Tempo pela IA") only on 64-bit phones; on 32-bit the option says it is unavailable

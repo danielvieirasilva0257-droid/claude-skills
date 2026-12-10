@@ -60,5 +60,17 @@ class AppFlowTest {
         root.draw(Canvas(bmp))
         File("build/screens").mkdirs()
         File("build/screens/app-painel.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+
+        // the in-app floating ball: tap it and photograph its menu
+        val abField = MainActivity::class.java.getDeclaredField("appBall").apply { isAccessible = true }
+        val ab = abField.get(a)
+        val ball = ab.javaClass.getDeclaredField("ball").apply { isAccessible = true }.get(ab) as View
+        val t0 = android.os.SystemClock.uptimeMillis()
+        ball.dispatchTouchEvent(android.view.MotionEvent.obtain(t0, t0, android.view.MotionEvent.ACTION_DOWN, 10f, 10f, 0))
+        ball.dispatchTouchEvent(android.view.MotionEvent.obtain(t0, t0 + 50, android.view.MotionEvent.ACTION_UP, 10f, 10f, 0))
+        ShadowLooper.idleMainLooper(300, TimeUnit.MILLISECONDS)
+        val bmp2 = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        root.draw(Canvas(bmp2))
+        File("build/screens/app-bolinha-menu.png").outputStream().use { bmp2.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

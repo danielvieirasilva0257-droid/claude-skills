@@ -1,8 +1,8 @@
-# Legenda Dupla 0.7.1 (protótipo): como instalar e testar
+# Legenda Dupla 0.7.2 (protótipo): como instalar e testar
 
 ## Instalar (uns 3 minutos)
 
-1. **Baixe o APK no celular:** `legenda-dupla-0.7.1.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
+1. **Baixe o APK no celular:** `legenda-dupla-0.7.2.apk` (13,8 MB). Ele está na conversa com o Claude e também no GitHub, na branch `claude/great-cerf-wl206v`, pasta `legenda-dupla-app/apk/`.
 2. **Abra o arquivo** pela notificação do download ou pelo app "Arquivos" → "Downloads".
 3. O Android vai avisar que o app vem de "fonte desconhecida". Toque em **Configurações** e ative **"Permitir desta fonte"** para o navegador ou o app de arquivos que você usou. Depois volte.
 4. Toque em **Instalar**. Se o Play Protect perguntar, toque em **"Mais detalhes" → "Instalar mesmo assim"**. Isso acontece porque o app não veio da Play Store. O código é nosso.
@@ -83,11 +83,13 @@ Teste uns 3 vídeos diferentes: um com legenda só automática, um com legenda f
 **Trocar o que você escreveu pelo inglês (funciona sempre, sem ligar nada):** no WhatsApp, no Instagram ou em qualquer app, selecione o texto que você escreveu → no menu que aparece, toque em ⋮ (ou "Mais") → **"Traduzir (Legenda Dupla)"** → **"Trocar pelo inglês"**. O inglês entra no lugar do texto selecionado.
 - Também serve para ler: selecione uma mensagem recebida → "Traduzir (Legenda Dupla)" → aparece a tradução, com Copiar.
 
-**Ligar o ícone flutuante:**
-1. No app: "A ‹" → "Mais…" (Configurações) → **"Ligar o tradutor flutuante"** → "Continuar".
+**Bolinha do app (menu de tudo):** dentro do app há uma bolinha flutuante (arraste para onde quiser). Toque nela para abrir o menu: Configurações, Tempo das palavras, Letra maior/menor, Bloquear anúncios, Diagnóstico, Tutorial e Início do YouTube. No fim fica a chave **"Bolinha flutuante fora do app"**. A borda da bolinha fica amarela quando a de fora está ligada e cinza quando está desligada.
+
+**Ligar a bolinha fora do app:**
+1. Toque na bolinha do app → ligue **"Bolinha flutuante fora do app"** → "Continuar". (Também dá por "A ‹" → "Mais…" → "Ligar o tradutor flutuante".)
 2. Ligue **"Permitir sobreposição a outros apps"** para o Legenda Dupla e volte.
 3. O Android pergunta se o app pode capturar a tela: toque em **"Iniciar"**. É para ler o texto que você tocar e as legendas; tudo fica no celular. O Android pergunta isso toda vez que você liga o tradutor flutuante.
-4. O ícone redondo aparece por cima dos outros apps. Arraste para onde quiser.
+4. Saia do app: a bolinha aparece por cima dos outros apps. Arraste para onde quiser. Dentro do Legenda Dupla ela se esconde, porque lá vale a bolinha do app.
 
 **Traduzir uma mensagem:** toque no ícone → toque na mensagem. Aparece um cartão com a tradução: **Copiar**, **Para inglês / Para português** e **✕**.
 

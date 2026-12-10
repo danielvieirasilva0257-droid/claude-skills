@@ -220,6 +220,12 @@ class OverlayService : Service() {
         wm.addView(v, p)
     }
 
+    /** Hidden while the Legenda Dupla app itself is open (it has its own in-app ball). */
+    fun setBubbleHidden(hidden: Boolean) {
+        bubble?.visibility = if (hidden) View.GONE else View.VISIBLE
+        if (hidden) { removeAll() }
+    }
+
     fun hideBubble() {
         bubble?.let(::safeRemove); bubble = null
         removeAll()

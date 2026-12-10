@@ -498,3 +498,15 @@ yes | /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "
 - **O que saiu:** ler o texto pela árvore de acessibilidade (agora tudo é por OCR) e colar direto no campo (agora é pelo menu de seleção). O `ScreenText` fica no código para uma versão futura (por exemplo, via Play Store).
 - **Testes:** 28 passando (o fluxo do Whisper fica pulado sem as variáveis). O `OverlayScreensTest` fotografa o novo serviço.
 - **Aprendizado:** app instalado fora da loja no Brasil **não pode pedir acessibilidade, SMS nem leitura de notificações**: o Play Protect bloqueia. Para ler a tela, use captura de tela + OCR; para trocar texto em outros apps, use `ACTION_PROCESS_TEXT`.
+
+## 10/12/2026: versão 0.7.2 (bolinha flutuante dentro do app, com o menu de tudo)
+
+- **Pedido do Daniel:** o recurso existia, mas ele não achava onde ligar. Ele quer uma bolinha flutuante dentro do app que abre um menu com as configurações e, no fim, um liga/desliga da bolinha fora do app.
+- **O que foi feito (`AppBubble.kt`):**
+  - Bolinha dentro do app (`LogoView` num círculo), arrastável, gruda na lateral e a posição fica salva.
+  - A borda fica amarela quando a bolinha de fora está ligada e cinza quando desligada.
+  - Ao tocar, abre um menu: Configurações, Tempo das palavras (escolha entre 3), Letra maior/menor, Bloquear anúncios (liga/desliga), Diagnóstico, Tutorial e Início do YouTube.
+  - No fim do menu, a chave **"Bolinha flutuante fora do app"**: liga pelo fluxo "sobrepor" → captura de tela → `OverlayService`; desliga parando o serviço.
+  - Enquanto o menu está aberto a bolinha se esconde (ela cobria o último texto). A bolinha também some na tela cheia do vídeo.
+  - **Dentro do app a bolinha de fora fica escondida** (`OverlayService.setBubbleHidden`: `onResume` esconde, `onPause` mostra), para não aparecerem duas.
+- **Teste:** o `AppFlowTest` toca na bolinha e fotografa o menu (`telas/0.7.2-bolinha-menu.png`). Todos os testes passando.

@@ -57,6 +57,7 @@ class MainActivity : Activity() {
     private lateinit var style: SubStyle
     private lateinit var coach: CoachLayer
     private lateinit var pOpts: PortraitOptions
+    private lateinit var appBall: AppBubble
     private lateinit var ai: AiTiming
     private var aiLines = 0
     private var lastAiTick = 0L
@@ -162,6 +163,12 @@ class MainActivity : Activity() {
         web.loadUrl(shared ?: "https://m.youtube.com/")
         applyLayout()
         ui.post(clock)
+        appBall = AppBubble(this, root, prefs, items = { appMenuItems() },
+            outsideOn = { OverlayService.instance != null },
+            setOutside = { on ->
+                if (on && OverlayService.instance == null) overlayAction()
+                else if (!on && OverlayService.instance != null) { stopService(Intent(this, OverlayService::class.java)); ui.postDelayed({ appBall.refresh() }, 300) }
+            })
         if (!prefs.getBoolean("onboarding_v1_done", false)) showOnboarding()
     }
 
@@ -472,6 +479,30 @@ class MainActivity : Activity() {
 
     // ---------------- floating translator over other apps ----------------
 
+    /** Everything the in-app floating ball menu offers (the outside-ball switch is added at the end by AppBubble). */
+    private fun appMenuItems(): List<Pair<String, () -> Unit>> {
+        val modeName = when (timingMode()) { "off" -> "desligado"; "som" -> "pelo som"; else -> "som + IA" }
+        val ads = prefs.getBoolean("adblock", false)
+        return listOf(
+            "⚙  Configurações (cores, estilo, tradução…)" to { showSettings() },
+            "♪  Tempo das palavras: $modeName" to {
+                val modes = arrayOf("off", "som", "ia")
+                AlertDialog.Builder(this).setTitle("Tempo das palavras")
+                    .setSingleChoiceItems(arrayOf("Desligado", "Pelo som (instantâneo, sem IA)", "Som + IA (Whisper)"), modes.indexOf(timingMode())) { dlg, i -> dlg.dismiss(); setTimingMode(modes[i]) }
+                    .show()
+            },
+            "A+  Letra maior" to { scaleText(0.1f) },
+            "A−  Letra menor" to { scaleText(-0.1f) },
+            (if (ads) "🚫  Bloquear anúncios: ligado" else "🚫  Bloquear anúncios: desligado") to {
+                prefs.edit().putBoolean("adblock", !ads).apply(); web.reload()
+                Toast.makeText(this, if (!ads) "Bloqueio de anúncios ligado." else "Bloqueio de anúncios desligado.", Toast.LENGTH_SHORT).show()
+            },
+            "ⓘ  Diagnóstico" to { showDiagnostics() },
+            "?  Ver o tutorial" to { showOnboarding() },
+            "⌂  Início do YouTube" to { web.loadUrl("https://m.youtube.com/") },
+        )
+    }
+
     private val reqCapture = 41
     private var wantOverlay = false
 
@@ -512,7 +543,9 @@ class MainActivity : Activity() {
             if (resultCode == RESULT_OK && data != null) {
                 val i = Intent(this, OverlayService::class.java).putExtra(OverlayService.EXTRA_CODE, resultCode).putExtra(OverlayService.EXTRA_DATA, data)
                 if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
-                Toast.makeText(this, "Tradutor flutuante ligado.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Bolinha flutuante ligada. Saia do app para usar.", Toast.LENGTH_LONG).show()
+                // inside the app the in-app ball is used; the outside one shows when you leave
+                ui.postDelayed({ OverlayService.instance?.setBubbleHidden(true); appBall.refresh() }, 600)
             } else Toast.makeText(this, "Sem a captura da tela o tradutor flutuante não consegue ler o texto.", Toast.LENGTH_LONG).show()
             return
         }
@@ -521,6 +554,8 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        OverlayService.instance?.setBubbleHidden(true)
+        if (::appBall.isInitialized) appBall.refresh()
         if (wantOverlay && android.provider.Settings.canDrawOverlays(this)) { wantOverlay = false; requestCapture() }
     }
 
@@ -709,6 +744,7 @@ class MainActivity : Activity() {
         customView = view; customCallback = cb
         full.addView(view, 0, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         fs.enter()
+        appBall.setVisible(false)
         full.visibility = View.VISIBLE
         main.visibility = View.GONE
         root.setPadding(0, 0, 0, 0)
@@ -722,6 +758,7 @@ class MainActivity : Activity() {
     private fun exitFullscreen() {
         val v = customView ?: return
         fs.exit()
+        appBall.setVisible(true)
         full.removeView(v)
         adapter.setPosition(-1, -1)
         full.visibility = View.GONE
@@ -838,7 +875,11 @@ class MainActivity : Activity() {
         }
     }
 
-    override fun onPause() { super.onPause(); CookieManager.getInstance().flush() }
+    override fun onPause() {
+        super.onPause()
+        CookieManager.getInstance().flush()
+        OverlayService.instance?.setBubbleHidden(false) // leaving the app: the outside ball appears
+    }
 
     override fun onDestroy() {
         ui.removeCallbacksAndMessages(null)
