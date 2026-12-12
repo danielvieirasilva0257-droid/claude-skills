@@ -424,5 +424,232 @@ const D = {
     + lbl(56, 130, 'de memória', { size: 15, fill: C.red })
     + Ci(150, 62, 70, { strokeWidth: 1.6, ...HG }) + lbl(150, 68, 'R$ 1', { size: 17, fill: C.ink }) + lbl(150, 130, 'a de verdade', { size: 15, fill: C.ink }),
     'Você vê a moeda todo dia e não consegue desenhá-la'),
+
+  // ---------- chapter 4 ----------
+  // a chess board, pieces as dots; groups circled
+  xadrezReal: () => {
+    const board = (x, y, s, pcs, o = {}) => R(x, y, s, s, { strokeWidth: 1.5, ...WHITE }) + [1, 2, 3, 4].map(i => L(x + i * s / 5, y, x + i * s / 5, y + s, { stroke: LG, strokeWidth: 0.8 }) + L(x, y + i * s / 5, x + s, y + i * s / 5, { stroke: LG, strokeWidth: 0.8 })).join('')
+      + pcs.map(([i, j, c]) => Ci(x + (i + 0.5) * s / 5, y + (j + 0.5) * s / 5, s / 7, SOLID(c || C.ink))).join('');
+    const P = [[0, 4], [1, 4], [1, 3], [3, 1, C.pen], [4, 1, C.pen], [4, 0, C.pen], [2, 2], [3, 3]];
+    return svg(board(8, 20, 70, P) + lbl(43, 108, '5 segundos', { size: 14, fill: GR }) + arr([[86, 55], [110, 55]])
+      + board(118, 20, 70, P.slice(0, 7)) + lbl(124, 120, 'mestre: 93%', { size: 15, fill: C.pen }) + lbl(124, 140, 'forte: 72%', { size: 15, fill: C.ink }),
+      'Ver a posição por 5 segundos e montar de novo');
+  },
+  // random positions: the master's advantage disappears
+  xadrezAcaso: () => {
+    const board = (x, y, s, pcs) => R(x, y, s, s, { strokeWidth: 1.5, ...WHITE }) + [1, 2, 3, 4].map(i => L(x + i * s / 5, y, x + i * s / 5, y + s, { stroke: LG, strokeWidth: 0.8 }) + L(x, y + i * s / 5, x + s, y + i * s / 5, { stroke: LG, strokeWidth: 0.8 })).join('')
+      + pcs.map(([i, j]) => Ci(x + (i + 0.5) * s / 5, y + (j + 0.5) * s / 5, s / 7, SOLID(C.ink))).join('');
+    return svg(board(14, 16, 66, [[0, 4], [1, 4], [1, 3], [2, 2], [3, 3]]) + dash(E(30, 60, 40, 34, { ...PEN, strokeWidth: 1.4 }), '3 3') + lbl(47, 104, 'jogo real', { size: 15, fill: C.ink }) + lbl(47, 122, 'mestre vê blocos', { size: 14, fill: C.pen })
+      + board(118, 16, 66, [[0, 1], [4, 4], [2, 0], [3, 2], [1, 3]]) + lbl(151, 104, 'ao acaso', { size: 15, fill: C.ink }) + lbl(151, 122, 'todos: 3 ou 4', { size: 14, fill: C.red }),
+      'Num jogo real o mestre vê blocos; ao acaso, todos lembram 3 ou 4 peças');
+  },
+  // 3492 becomes a race time
+  digitosCorrida: () => svg(
+    T(10, 40, '3 4 9 2', { size: 24, fill: C.ink }) + lbl(46, 62, 'dígitos soltos', { size: 13, fill: GR }) + arr([[88, 34], [112, 34]])
+    + T(118, 42, '3:49,2', { size: 26, fill: C.pen }) + lbl(156, 62, 'tempo da milha!', { size: 14, fill: C.pen })
+    + fig(60, 140, 0.95, 'walk') + L(90, 140, 190, 140, { strokeWidth: 1.2, stroke: GR }) + flag(176, 138, 0.9) + lbl(140, 118, 'quase recorde', { size: 14, fill: C.red }),
+    'Quatro dígitos viram um tempo de corrida'),
+  // the beginner sees hair; the barber sees blocks
+  corteBlocos: () => svg(
+    Ci(46, 66, 64, { strokeWidth: 1.8, ...HG }) + lbl(46, 122, 'cabelo', { size: 16, fill: C.ink }) + lbl(46, 140, 'o iniciante', { size: 13, fill: GR })
+    + Ci(150, 66, 64, { strokeWidth: 1.8, ...WHITE }) + Pa('M120 54 Q150 46 180 54', { ...PEN, strokeWidth: 1.4 }) + Pa('M122 76 Q150 84 178 76', { ...PEN, strokeWidth: 1.4 })
+    + lbl(150, 46, 'topo', { size: 14, fill: C.pen }) + lbl(150, 70, 'lateral', { size: 14, fill: C.pen }) + lbl(150, 92, 'nuca', { size: 14, fill: C.pen })
+    + lbl(150, 122, 'blocos', { size: 16, fill: C.pen }) + lbl(150, 140, 'o barbeiro', { size: 13, fill: GR }),
+    'O iniciante vê cabelo; o barbeiro vê o corte em blocos'),
+  // Stroop: say the ink colour, not the word
+  stroop: () => svg(
+    sertext(100, 40, [['AZUL', C.red]], 24, 'middle') + sertext(100, 74, [['VERMELHO', C.pen]], 22, 'middle') + sertext(100, 108, [['PRETO', C.red]], 22, 'middle')
+    + lbl(100, 138, 'diga a cor da tinta, rápido', { size: 15, fill: C.ink }) + qm(176, 108, 0.9),
+    'Efeito Stroop: a palavra atrapalha dizer a cor'),
+  // prediction is graded: several likely words warm up at once
+  preAtivacao: () => svg(
+    sertext(8, 28, [['o gato subiu no ', C.ink], ['___', C.red]], 17) + [['telhado', 64], ['muro', 38], ['carro', 16]].map(([t, h], i) => R(30 + i * 56, 120 - h, 30, h, { strokeWidth: 1.4, ...[HB, HB, HG][i] }) + lbl(45 + i * 56, 138, t, { size: 14, fill: C.ink })).join('')
+    + L(20, 120, 190, 120, { strokeWidth: 1.4 }) + lbl(150, 52, 'aquece várias', { size: 14, fill: C.pen }),
+    'A previsão aquece várias palavras prováveis de uma vez'),
+  // short links run by themselves; long links need a goal
+  ligacoesCurtas: () => svg(
+    sertext(8, 36, [['Ana chegou. ', C.ink], ['Ela', C.pen], [' sorriu.', C.ink]], 17) + Pa('M110 42 Q70 66 26 42', { ...PEN, strokeWidth: 1.4 }) + head(26, 42, -2.5, PEN) + lbl(70, 76, 'sozinho', { size: 14, fill: C.pen }) + check(118, 70, 0.8)
+    + bookC(12, 92, 26, 36, { t: '2' }) + bookC(160, 92, 26, 36, { t: '5' }) + dash(Pa('M156 100 Q100 74 44 100', { ...RED, strokeWidth: 1.4 }), '4 4') + head(44, 100, 2.6, RED) + lbl(100, 136, 'precisa de objetivo', { size: 14, fill: C.red }),
+    'Ligações curtas são automáticas; as longas precisam de objetivo'),
+  // load the context before reading
+  carregarContexto: () => svg(
+    box(6, 12, 54, 24, 'tema', { c: C.pen, size: 14 }) + box(6, 46, 54, 24, 'termos', { c: C.pen, size: 14 }) + box(6, 80, 54, 24, 'perguntas', { c: C.pen, size: 13 })
+    + arr([[62, 24], [92, 52]]) + arr([[62, 58], [92, 60]]) + arr([[62, 92], [92, 68]]) + headP(104, 120, 0.8) + arr([[160, 70], [176, 70]]) + bookO(186, 58, 26)
+    + lbl(100, 144, 'antes de abrir o livro', { size: 14, fill: C.ink }),
+    'Carregar tema, termos e perguntas antes de ler'),
+  // Recht & Leslie: knowing baseball mattered more than reading well
+  quatroGrupos: () => svg(
+    L(30, 112, 194, 112, { strokeWidth: 1.4 }) + [['lê bem', 'sabe', 78, HB], ['lê mal', 'sabe', 70, HB], ['lê bem', 'não sabe', 38, HG], ['lê mal', 'não sabe', 30, HG]].map(([a, b, h, H], i) => R(38 + i * 40, 112 - h, 26, h, { strokeWidth: 1.4, ...H }) + lbl(51 + i * 40, 128, a, { size: 12, fill: C.ink }) + lbl(51 + i * 40, 142, b, { size: 12, fill: i < 2 ? C.pen : GR })).join('')
+    + lbl(110, 18, 'o que entenderam', { size: 14, fill: C.ink }) + Ci(91, 38, 26, { ...RED, strokeWidth: 1.4 }) + Pa('M106 30 Q130 26 140 40', { ...RED, strokeWidth: 1.2 }) + lbl(160, 54, 'sabe de beisebol,', { size: 12, fill: C.red }) + lbl(160, 66, 'mesmo lendo mal', { size: 12, fill: C.red }),
+    'Quem sabia do jogo entendeu mais, mesmo lendo mal'),
+  // with knowledge the text flows; without it every step costs
+  fluiTexto: () => svg(
+    lbl(40, 30, 'com', { size: 15, fill: C.pen }) + Cv([[64, 30], [100, 22], [140, 34], [190, 26]], { ...PEN, strokeWidth: 2 }) + head(190, 26, -0.15, PEN)
+    + lbl(40, 92, 'sem', { size: 15, fill: C.red }) + Pl([[64, 92], [76, 80], [88, 96], [100, 78], [112, 98], [124, 82], [136, 96], [150, 80], [162, 98]], { ...RED, strokeWidth: 1.6 }) + [76, 100, 124, 150].map(x => Ci(x, 74, 5, SOLID(C.red))).join('')
+    + lbl(100, 132, 'saber do assunto', { size: 15, fill: C.ink }),
+    'Com conhecimento o texto flui; sem ele, cada passo trava'),
+  // you learn an unknown word in about 1 of 7 encounters
+  quinzePorCento: () => svg(
+    Array.from({ length: 7 }, (_, i) => bookC(8 + i * 27, 40, 20, 28)).join('') + check(8 + 6 * 27 + 10, 86, 1) + Array.from({ length: 6 }, (_, i) => Ci(18 + i * 27, 86, 5, SOLID(LG))).join('')
+    + lbl(100, 26, '"efêmero"', { size: 16, fill: C.pen }) + lbl(100, 120, '1 em cada 7 encontros', { size: 15, fill: C.ink }) + lbl(100, 140, '≈ 15%', { size: 16, fill: C.red }),
+    'Uma palavra nova é aprendida em uns 15% dos encontros'),
+  // 98%: one unknown word in fifty
+  noventaOito: () => svg(
+    Array.from({ length: 50 }, (_, i) => { const x = 20 + (i % 10) * 18, y = 20 + Math.floor(i / 10) * 18; return i === 27 ? Ci(x, y, 9, SOLID(C.red)) : Ci(x, y, 7, SOLID(C.pen)); }).join('')
+    + lbl(100, 128, '1 desconhecida em 50', { size: 15, fill: C.ink }),
+    '98%: uma palavra desconhecida a cada cinquenta'),
+  // read more, read better
+  espiral: () => svg(
+    Pa('M54 66 Q60 22 100 22 Q140 22 146 60', { ...PEN, strokeWidth: 1.8 }) + head(146, 60, 1.45, PEN) + Pa('M146 86 Q140 128 100 128 Q60 128 54 92', { ...PEN, strokeWidth: 1.8 }) + head(54, 92, -1.7, PEN)
+    + lbl(42, 82, 'lê mais', { size: 16, fill: C.ink }) + lbl(160, 78, 'lê melhor', { size: 16, fill: C.pen }) + lbl(100, 80, 'e de novo', { size: 13, fill: GR }),
+    'Quem lê mais lê melhor, e quem lê melhor lê mais'),
+  // habit automaticity: about 66 days, not 21
+  curva66: () => svg(
+    chart(20, 116, 170, 90, [[0, 0.02], [0.15, 0.4], [0.3, 0.68], [0.45, 0.85], [0.7, 0.94], [1, 0.97]], { stroke: C.pen })
+    + dash(L(48, 116, 48, 30, { ...RED, strokeWidth: 1.3 }), '3 3') + cross(48, 40, 0.7) + lbl(48, 134, '21', { size: 15, fill: C.red })
+    + dash(L(97, 116, 97, 28, { stroke: C.pen, strokeWidth: 1.3 }), '3 3') + lbl(97, 134, '66 dias', { size: 15, fill: C.pen }) + lbl(150, 134, '18 a 254', { size: 13, fill: GR })
+    + lbl(150, 54, 'automático', { size: 14, fill: C.ink }),
+    'O hábito chega perto do automático em uns 66 dias'),
+
+  // ---------- chapter 5 ----------
+  // the same list learned in the morning or just before bed
+  manhaNoite: () => svg(
+    sun(30, 30, 10) + card(14, 52, 34, 40) + speech(60, 40, 34, 18) + speech(70, 70, 30, 16) + lbl(48, 122, 'decorar de manhã', { size: 14, fill: C.ink }) + lbl(48, 138, 'e viver o dia', { size: 14, fill: C.ink })
+    + L(108, 16, 108, 140, { stroke: LG, strokeWidth: 1 }) + moon(130, 28, 10) + card(124, 50, 34, 40) + bed(118, 120, 76, { zzz: false }) + lbl(156, 138, 'antes de deitar', { size: 14, fill: C.ink }),
+    'A lista decorada de manhã ou logo antes de dormir'),
+  // forgetting: awake keeps falling, asleep nearly stops after 2 hours
+  curvaSonoAcordado: () => svg(
+    Pl([[24, 18], [24, 118], [190, 118]], { strokeWidth: 1.5 })
+    + Cv([[26, 24], [50, 62], [80, 74], [130, 78], [186, 80]], { ...PEN, strokeWidth: 2 }) + Cv([[26, 24], [50, 66], [80, 86], [130, 100], [186, 110]], { ...RED, strokeWidth: 2 })
+    + lbl(160, 70, 'dormindo', { size: 15, fill: C.pen }) + lbl(150, 100, 'acordado', { size: 15, fill: C.red })
+    + [['1', 38], ['2', 56], ['4', 92], ['8 h', 180]].map(([t, x]) => lbl(x, 136, t, { size: 13, fill: GR })).join('') + lbl(58, 18, 'o que sobra', { size: 13, fill: GR }),
+    'Dormindo, o esquecimento quase para; acordado, segue caindo'),
+  // the day's new experiences pile on top of the old memory; the night brings nothing new
+  interferencia: () => svg(
+    sun(20, 22, 8) + orb(50, 112, 20) + [[34, 88, 26], [58, 80, 24], [40, 64, 30], [62, 50, 22], [44, 36, 28]].map(([x, y, w], i) => R(x - w / 2, y - 8, w, 14, { strokeWidth: 1.3, ...[HG, HR, HG, HB, HG][i] })).join('')
+    + lbl(50, 142, 'o dia passa por cima', { size: 13, fill: C.ink })
+    + L(104, 16, 104, 140, { stroke: LG, strokeWidth: 1 }) + moon(130, 26, 9) + orb(152, 112, 20) + lbl(152, 76, 'nada novo', { size: 14, fill: C.pen }) + lbl(152, 142, 'a noite protege', { size: 13, fill: C.ink }),
+    'De dia o novo passa por cima do velho; à noite não chega nada novo'),
+  // Rotina needs a sleep tab
+  abaSono: () => svg(
+    R(56, 8, 88, 132, { strokeWidth: 1.8, ...WHITE }) + R(62, 20, 76, 100, { strokeWidth: 1, ...WHITE })
+    + [['hábitos', 34], ['treino', 54], ['dinheiro', 74]].map(([t, y]) => box(68, y - 10, 64, 16, t, { c: GR, size: 12 })).join('')
+    + box(68, 86, 64, 22, '+ sono', { c: C.pen, size: 15 }) + moon(124, 97, 5) + lbl(172, 100, 'faltava', { size: 14, fill: C.red }) + arr([[160, 104], [138, 98]], { stroke: C.red }),
+    'O app ganha uma aba para o sono'),
+  // three instruments in sync: slow waves, spindles, ripples
+  tresInstrumentos: () => {
+    const slow = Cv(Array.from({ length: 21 }, (_, i) => [20 + i * 8.5, 34 - 16 * Math.sin(i * Math.PI / 10 * 2)]), { ...PEN, strokeWidth: 1.8 });
+    const spin = x => Cv(Array.from({ length: 11 }, (_, i) => [x + i * 3, 78 + (i % 2 ? 1 : -1) * 7 * Math.sin(i * Math.PI / 10)]), { stroke: C.ink, strokeWidth: 1.4 });
+    const rip = x => Cv(Array.from({ length: 9 }, (_, i) => [x + i * 2, 118 + (i % 2 ? 1 : -1) * 4]), { ...RED, strokeWidth: 1.3 });
+    return svg(slow + L(20, 78, 192, 78, { stroke: LG, strokeWidth: 0.8 }) + spin(26) + spin(110) + L(20, 118, 192, 118, { stroke: LG, strokeWidth: 0.8 }) + rip(36) + rip(120)
+      + dash(L(41, 12, 41, 128, { stroke: GR, strokeWidth: 1 }) + L(125, 12, 125, 128, { stroke: GR, strokeWidth: 1 }), '2 4')
+      + lbl(196, 60, 'córtex', { size: 13, fill: C.pen, anchor: 'end' }) + lbl(196, 98, 'tálamo', { size: 13, fill: C.ink, anchor: 'end' }) + lbl(196, 138, 'hipocampo', { size: 13, fill: C.red, anchor: 'end' }),
+      'Ondas lentas, fusos e reprises encaixados no mesmo compasso');
+  },
+  // the night replays only what passed the gate
+  reprisaOQueEntrou: () => svg(
+    L(66, 30, 66, 110, { strokeWidth: 3 }) + L(66, 30, 82, 30, { strokeWidth: 3 }) + L(66, 110, 82, 110, { strokeWidth: 3 })
+    + orb(30, 70, 16) + orb(18, 40, 14, { h: HG }) + cross(18, 40, 0.7) + orb(22, 106, 14, { h: HG }) + cross(22, 106, 0.7) + arr([[40, 70], [86, 70]])
+    + moon(120, 26, 9) + strip(100, 52, 3, 30, 24) + [119, 149, 179].map(x => orb(x, 70, 12)).join('')
+    + lbl(150, 116, 'reprisa só', { size: 14, fill: C.ink }) + lbl(150, 132, 'o que entrou', { size: 14, fill: C.pen }) + lbl(36, 134, 'atenção', { size: 14, fill: C.ink }),
+    'À noite o cérebro reprisa só o que passou pelo portão'),
+  // the sleep advantage is real, and smaller once corrected
+  vantagemSono: () => svg(
+    L(16, 116, 194, 116, { strokeWidth: 1.4 }) + R(26, 30, 24, 86, { strokeWidth: 1.4, ...HB }) + R(54, 64, 24, 52, { strokeWidth: 1.4, ...HR })
+    + R(122, 50, 24, 66, { strokeWidth: 1.4, ...HB }) + R(150, 64, 24, 52, { strokeWidth: 1.4, ...HR })
+    + lbl(52, 134, 'antes', { size: 14, fill: C.ink }) + lbl(148, 134, 'corrigido', { size: 14, fill: C.ink })
+    + lbl(60, 18, 'dormiu', { size: 13, fill: C.pen }) + lbl(104, 18, 'acordado', { size: 13, fill: C.red }) + lbl(148, 34, 'menor, mas real', { size: 13, fill: C.pen }),
+    'A vantagem do sono encolhe quando corrigida, mas continua lá'),
+  // an all-nighter blocks tomorrow's learning
+  virarNoite: () => svg(
+    moon(20, 20, 9) + clock(52, 30, 30, -90, 90) + fig(40, 128, 0.9, 'read') + R(64, 98, 50, 6, { strokeWidth: 1.3 }) + lbl(56, 146, 'a noite toda', { size: 13, fill: C.ink })
+    + arr([[110, 64], [128, 64]]) + headP(140, 128, 0.7) + box(132, 30, 56, 22, 'cheio', { c: C.red, size: 14 }) + cross(176, 92, 0.8) + lbl(162, 146, 'não grava o novo', { size: 13, fill: C.red }),
+    'Virar a noite atrapalha aprender no dia seguinte'),
+  // irregular bedtimes
+  horariosIrregulares: () => svg(
+    lbl(24, 20, 'hora de dormir', { size: 13, fill: GR, anchor: 'start' }) + L(16, 60, 190, 60, { stroke: LG, strokeWidth: 0.8 }) + [44, 70, 30, 84, 52, 22, 76].map((y, i) => Ci(28 + i * 26, y, 8, SOLID(C.red))).join('') + lbl(100, 100, 'irregular', { size: 14, fill: C.red })
+    + L(16, 124, 190, 124, { stroke: LG, strokeWidth: 0.8 }) + [0, 1, 2, 3, 4, 5, 6].map(i => Ci(28 + i * 26, 124, 8, SOLID(C.pen))).join('') + lbl(100, 146, 'no mesmo horário', { size: 14, fill: C.pen }),
+    'Horários irregulares de sono contra o mesmo horário'),
+  // deep sleep closes the door to new material
+  portaFechada: () => svg(
+    bed(6, 136, 120, { zzz: false }) + lbl(30, 82, 'N3', { size: 14, fill: C.pen })
+    + R(92, 26, 24, 50, { strokeWidth: 1.7, ...HG }) + Ci(110, 52, 4, SOLID(C.ink)) + R(164, 34, 28, 30, { strokeWidth: 1.4, ...WHITE }) + lbl(178, 80, 'aula', { size: 13, fill: GR })
+    + [0, 1, 2].map(i => Pa(`M${156 - i * 11} ${38 - i * 3} Q${148 - i * 11} 50 ${156 - i * 11} ${62 + i * 3}`, { ...PEN, strokeWidth: 1.3 })).join('') + cross(126, 50, 0.9)
+    + lbl(46, 30, 'a porta fecha', { size: 15, fill: C.red }) + lbl(46, 48, 'para o novo', { size: 15, fill: C.red }),
+    'No sono profundo o cérebro fecha a porta para o que é novo'),
+  // the same scent while studying and during deep sleep
+  pistaCheiro: () => {
+    const rose = (x, y) => Ci(x, y, 16, { ...RED, ...HR, strokeWidth: 1.3 }) + Cv([[x - 4, y], [x, y - 4], [x + 4, y]], { ...RED, strokeWidth: 1 }) + L(x, y + 8, x, y + 24, { strokeWidth: 1.3 });
+    return svg(fig(30, 110, 0.85, 'read') + rose(66, 70) + Cv([[66, 58], [62, 48], [68, 40]], { stroke: GR, strokeWidth: 1 }) + lbl(44, 134, 'estudando', { size: 14, fill: C.ink })
+      + L(100, 16, 100, 140, { stroke: LG, strokeWidth: 1 }) + moon(118, 24, 8) + bed(112, 114, 84, { zzz: false }) + rose(178, 70) + orb(150, 60, 16) + rays(150, 60, 11, 16, 5, -150, -30, { stroke: C.pen })
+      + lbl(156, 134, 'o mesmo cheiro', { size: 14, fill: C.ink }), 'Uma pista do estudo reapresentada no sono profundo');
+  },
+
+  // ---------- chapter 6 ----------
+  // ideas rising in crowds and colliding until two hook together
+  ideiasMultidao: () => svg(
+    headP(60, 140, 1) + [[44, 74], [60, 62], [72, 82], [40, 96], [62, 100]].map(([x, y], i) => orb(x, y, 12, { h: i % 2 ? HG : HB })).join('')
+    + [[54, 70], [66, 74]].map(([x, y]) => L(x, y, x + 3, y + 3, { ...RED, strokeWidth: 1.3 })).join('')
+    + arr([[110, 80], [132, 80]]) + orb(150, 80, 16) + orb(168, 80, 16) + L(158, 80, 160, 80, { ...PEN, strokeWidth: 3 }) + lbl(160, 112, 'duas se encaixam', { size: 14, fill: C.pen })
+    + lbl(64, 26, 'ideias em multidão', { size: 14, fill: C.ink }) + moon(170, 26, 9),
+    'Ideias se chocam até duas se encaixarem'),
+  // the idea arrives far from the desk, on the bus step
+  degrauOnibus: () => svg(
+    R(96, 30, 96, 74, { strokeWidth: 1.6, ...WHITE }) + R(106, 42, 22, 18, { strokeWidth: 1.1 }) + R(136, 42, 22, 18, { strokeWidth: 1.1 }) + R(166, 42, 18, 18, { strokeWidth: 1.1 }) + Ci(116, 112, 18, { strokeWidth: 1.5 }) + Ci(174, 112, 18, { strokeWidth: 1.5 })
+    + L(84, 100, 98, 100, { strokeWidth: 2.2 }) + fig(74, 140, 1, 'walk') + bulb(74, 46, 0.8)
+    + lbl(30, 40, 'longe', { size: 15, fill: C.pen }) + lbl(30, 58, 'da mesa', { size: 15, fill: C.pen }),
+    'A ideia chega no degrau do ônibus, longe da mesa'),
+  // notes scribbled at night, unreadable in the morning
+  bilheteIlegivel: () => svg(
+    moon(22, 22, 9) + R(40, 34, 74, 84, { strokeWidth: 1.5, ...WHITE, ...{} }) + [52, 66, 80, 94].map((y, i) => Pl([[48, y], [58, y - 5], [66, y + 3], [76, y - 4], [86, y + 2], [96, y - 3], [106, y + 1]].slice(0, 7 - i), { strokeWidth: 1.2 })).join('')
+    + arr([[122, 76], [140, 76]]) + sun(166, 30, 8) + qm(166, 84, 1.3) + lbl(84, 138, 'de noite', { size: 14, fill: C.ink }) + lbl(166, 138, 'de manhã', { size: 14, fill: C.ink }),
+    'O bilhete da noite ilegível de manhã'),
+  // Loewi: the liquid from the first heart slows the second
+  doisCoracoes: () => svg(
+    jar(16, 40, 50, 66, 0.7) + heart(41, 84, 1.3) + jar(130, 40, 50, 66, 0.7) + heart(155, 84, 1.3)
+    + Pa('M20 30 Q30 10 46 22', { ...RED, strokeWidth: 1.4 }) + lbl(30, 20, '', {}) + lbl(18, 16, 'nervo', { size: 13, fill: C.red })
+    + arr([[70, 50], [100, 34], [128, 50]]) + lbl(99, 26, 'o líquido', { size: 14, fill: C.pen })
+    + lbl(41, 126, 'desacelera', { size: 14, fill: C.ink }) + lbl(155, 126, 'também!', { size: 14, fill: C.red }) + lbl(100, 146, 'algo químico saiu do nervo', { size: 14, fill: C.pen }),
+    'Dois corações de rã: o líquido do primeiro desacelera o segundo'),
+  // finished at night, watch again in the morning
+  dormirAssistir: () => svg(
+    moon(18, 20, 8) + strip(8, 34, 4, 22, 18) + check(98, 50, 0.9) + lbl(50, 82, 'pronto?', { size: 14, fill: C.ink })
+    + arr([[100, 60], [116, 76]]) + sun(182, 74, 7) + strip(100, 92, 4, 22, 18) + dash(Ci(146, 110, 22, { ...RED, strokeWidth: 1.5 }), '3 3')
+    + lbl(146, 146, 'o tropeço aparece', { size: 14, fill: C.red }),
+    'De manhã o tropeço que ninguém via aparece'),
+  // a light activity in the break helps; a demanding one shrinks the effect
+  pausaLeve: () => svg(
+    fig(40, 110, 1, 'walk') + bulb(70, 40, 0.7) + lbl(40, 134, 'atividade leve', { size: 14, fill: C.pen })
+    + L(100, 16, 100, 140, { stroke: LG, strokeWidth: 1 }) + fig(150, 110, 1, 'think') + box(160, 30, 36, 22, '7×8', { c: C.ink, size: 14 }) + bulb(126, 40, 0.6, { off: true }) + lbl(150, 134, 'tarefa pesada', { size: 14, fill: C.red }),
+    'Pausa leve ajuda; pausa exigente encolhe o efeito'),
+  // sleep helps find the hidden shortcut, if you trained before
+  sonoAtalho: () => svg(
+    L(30, 112, 190, 112, { strokeWidth: 1.4 }) + R(52, 112 - 70, 34, 70, { strokeWidth: 1.4, ...HB }) + R(124, 112 - 27, 34, 27, { strokeWidth: 1.4, ...HR })
+    + lbl(69, 32, '59%', { size: 16, fill: C.pen }) + lbl(141, 78, '23%', { size: 16, fill: C.red }) + lbl(69, 130, 'dormiu', { size: 14, fill: C.pen }) + lbl(141, 130, 'acordado', { size: 14, fill: C.red })
+    + lbl(100, 16, 'acharam o atalho', { size: 14, fill: C.ink }),
+    'Dormindo depois de treinar, 59% acharam o atalho; acordados, 23%'),
+  // the edge of sleep (N1) beat both staying awake and sleeping deeper
+  beiraSono: () => svg(
+    L(20, 112, 190, 112, { strokeWidth: 1.4 }) + [['acordado', 31, HG], ['beira (N1)', 83, HB], ['dormiu fundo', 14, HG]].map(([t, v, H], i) => R(32 + i * 56, 112 - v * 0.9, 34, v * 0.9, { strokeWidth: 1.4, ...H }) + lbl(49 + i * 56, 106 - v * 0.9, v + '%', { size: 15, fill: i === 1 ? C.pen : C.ink }) + lbl(49 + i * 56, 130, t, { size: 13, fill: C.ink })).join('')
+    + lbl(100, 148, 'acharam o atalho depois', { size: 13, fill: GR }),
+    'Na beira do sono, 83% acharam o atalho'),
+  // two popular claims that failed replication
+  naoSobreviveu: () => svg(
+    box(10, 18, 86, 60, '', { c: C.ink }) + lbl(53, 40, 'distrair-se', { size: 14, fill: C.ink }) + lbl(53, 58, 'decide melhor', { size: 14, fill: C.ink }) + cross(92, 20, 1.2)
+    + box(104, 18, 86, 60, '', { c: C.ink }) + lbl(147, 40, 'mente vagando', { size: 14, fill: C.ink }) + lbl(147, 58, '= criatividade', { size: 14, fill: C.ink }) + cross(186, 20, 1.2)
+    + lbl(53, 100, '399 pessoas', { size: 13, fill: GR }) + lbl(147, 100, '443 pessoas', { size: 13, fill: GR }) + lbl(100, 132, 'não se repetiram', { size: 15, fill: C.red }),
+    'Duas ideias populares que não se repetiram'),
+  // the pause lifts you out of a wrong groove
+  fixacaoErrada: () => svg(
+    Pa('M20 100 Q40 40 70 70 Q90 92 70 106 Q50 118 52 90 Q56 66 80 80', { stroke: C.red, strokeWidth: 1.8 }) + lbl(48, 134, 'preso na ideia errada', { size: 13, fill: C.red })
+    + arr([[94, 70], [112, 56]], { stroke: C.graf }) + lbl(104, 40, 'pausa', { size: 14, fill: C.ink })
+    + Cv([[120, 104], [146, 64], [180, 40]], { ...PEN, strokeWidth: 1.8 }) + flag(182, 46, 0.8) + lbl(160, 134, 'outro caminho', { size: 13, fill: C.pen }),
+    'A pausa solta a fixação numa ideia errada'),
+  // one reading, many recalls
+  umaLeituraVarias: () => svg(
+    bookO(34, 56, 52) + lbl(34, 104, '1 leitura', { size: 15, fill: C.ink })
+    + [['dia 1', 86], ['dia 2', 116], ['7 dias', 146], ['30 dias', 176]].map(([t, x]) => thought(x, 46, 26, 20) + lbl(x, 51, '✓', { size: 13, fill: C.pen }) + lbl(x, 82, t, { size: 12, fill: GR })).join('')
+    + lbl(132, 112, 'várias lembranças', { size: 15, fill: C.pen }),
+    'Uma leitura, várias lembranças'),
 };
 module.exports = D;

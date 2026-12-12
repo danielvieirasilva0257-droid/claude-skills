@@ -56,4 +56,37 @@
 13-cap03.html:que 38 repetições espalhadas|espacado|r|38 repetições
 13-cap03.html:se prende ao que você já sabe|sentidoSegura|l|se prende ao que você já sabe
 13-cap03.html:<strong>profundidade</strong> com que você processa|profundidade|l|profundidade
-13-cap03.html:não conseguem desenhar uma de memória|moeda|r|não conseguem desenhar uma de memória
+13-cap03.html:não conseguem desenhar uma de memória|moeda|r|desenhar
+# chapter 4
+21-cap04.html:montar tudo de novo|xadrezReal|r|montar tudo de novo
+21-cap04.html:espalhadas ao acaso|xadrezAcaso|l|espalhadas ao acaso
+21-cap04.html:ver o corte em blocos|corteBlocos|r|ver o corte em blocos
+21-cap04.html:É o efeito Stroop|stroop|l|o efeito Stroop
+21-cap04.html:uma pré-ativação do que é provável|preAtivacao|r|uma pré-ativação
+21-cap04.html:a quem um pronome se refere|ligacoesCurtas|l|a quem um pronome se refere
+21-cap04.html:carregar o contexto</strong> antes de ler|carregarContexto|rs|antes de ler
+21-cap04.html:você sente que o texto flui|fluiTexto|r|você sente que o texto flui
+21-cap04.html:<strong>15% dos encontros</strong>|quinzePorCento|l|15% dos encontros
+21-cap04.html:numa espiral|espiral|r|numa espiral
+21-cap04.html:o plano "quando-então"|quandoEntao|l|o plano "quando-então"
+# chapter 5
+22-cap05.html:logo antes de deitar|manhaNoite|l|logo antes de deitar
+22-cap05.html:o esquecimento quase parava|curvaSonoAcordado|r|o esquecimento quase parava
+22-cap05.html:passam por cima das velhas|interferencia|l|passam por cima das velhas
+22-cap05.html:faltava uma aba|abaSono|r|faltava uma aba
+22-cap05.html:três instrumentos sincronizados|tresInstrumentos|l|três instrumentos sincronizados
+22-cap05.html:o cérebro reprisa o que entrou|reprisaOQueEntrou|r|o cérebro reprisa o que entrou
+22-cap05.html:Virar a noite antes da prova|virarNoite|r|Virar a noite antes da prova
+22-cap05.html:horários irregulares|horariosIrregulares|l|horários irregulares
+22-cap05.html:uma pista que estava presente|pistaCheiro|l|uma pista que estava presente
+# chapter 6
+23-cap06.html:"surgiam em multidão"|ideiasMultidao|r|"surgiam em multidão"
+23-cap06.html:pôs o pé no degrau|degrauOnibus|l|pôs o pé no degrau
+23-cap06.html:não conseguiu ler a própria letra|bilheteIlegivel|r|não conseguiu ler a própria letra
+23-cap06.html:Durma e assista de novo de manhã|dormirAssistir|r|Durma e assista de novo de manhã
+23-cap06.html:uma atividade leve|pausaLeve|rs|uma atividade leve
+23-cap06.html:descobriram o atalho escondido|sonoAtalho|l|descobriram o atalho escondido
+23-cap06.html:<strong>83%</strong> dos casos|beiraSono|r|83%
+23-cap06.html:não passaram nos testes|naoSobreviveu|l|não passaram nos testes
+23-cap06.html:solta a fixação numa ideia errada|fixacaoErrada|r|solta a fixação numa ideia errada
+23-cap06.html:uma leitura, várias lembranças|umaLeituraVarias|l|uma leitura, várias lembranças
