@@ -318,7 +318,7 @@ table.full, table.wide { width: calc(100% + var(--out)); margin-right: calc(-1 *
 
 /* doodles beside the text (doodles.js), each tied to a word by a pen arrow (arrows.js) */
 p[data-cg] { position: relative; display: flow-root; break-inside: avoid; }
-li[data-cg], td[data-cg], .ttl[data-cg] { position: relative; break-inside: avoid; }
+li[data-cg], td[data-cg], dd[data-cg], .ttl[data-cg] { position: relative; break-inside: avoid; }
 li[data-cg]::after { content: ""; display: table; clear: both; }
 .toc li[data-cg]::after { display: none; }
 .dd { float: right; width: 33mm; margin: 0.8mm calc(-0.6 * var(--out)) 1mm 6mm; line-height: 0; }
@@ -328,7 +328,13 @@ li[data-cg]::after { content: ""; display: table; clear: both; }
 .dd.dd-m { float: none; position: absolute; left: calc(100% + 2.5mm); top: -1mm; width: 19mm; margin: 0; } /* in the outer margin, beside a table or a print sheet */
 .dd.dd-k { float: none; position: absolute; right: 2mm; top: -15mm; width: 22mm; margin: 0; } /* top corner of a print sheet, beside its title */
 .dd.dd-k.dd-s { width: 17mm; top: -20mm; right: 4mm; }     /* smaller, beside a short heading, clear of the text below */
+.dd.dd-w { width: 44mm; }                                         /* concept sketch (200 x 150): wide enough to read its labels */
+.dd.dd-w.dd-s { width: 37mm; }
+.dd.dd-w.dd-i { width: 38mm; }
+.dd.dd-w.dd-m { width: 31mm; left: calc(100% + 1.5mm); }
+.dd.dd-w.dd-n { width: 25mm; margin-left: 3mm; }                   /* narrow sketch inside a card */
 .epi-page .dd { width: 46mm; margin-top: -6mm; }
 .dd svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cw { white-space: nowrap; }
 svg.cg-ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.draw.w110 { width: 110mm; margin: 3mm auto 4mm; }                   /* concept figure sized to fill a gap before a full-page plate */

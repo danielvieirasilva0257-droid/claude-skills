@@ -22,7 +22,7 @@ for line in open(sys.argv[2], encoding='utf-8'):
     if len(hits) != 1: print('!!', phr, len(hits)); continue
     f, pos = hits[0]; t = src[f]
     cpos = pos + phr.find(cw)           # the enclosing block is the one around the marked word
-    opens = [(t.rfind(o, 0, cpos), o[1:-1].strip()) for o in ('<p>', '<p ', '<li>', '<li ', '<td>', '<td ')]
+    opens = [(t.rfind(o, 0, cpos), o[1:-1].strip()) for o in ('<p>', '<p ', '<li>', '<li ', '<td>', '<td ', '<dd>', '<dd ')]
     ps, tag = max(opens)
     pe = t.find(f'</{tag}>', cpos)
     body_start = t.find('>', ps) + 1

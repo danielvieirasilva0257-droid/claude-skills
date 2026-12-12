@@ -17,6 +17,8 @@ const TITLE = 'Ler com o subconsciente';
 const S = require('./sketch.js');
 const D = require('./drawings.js');
 const DD = require('./doodles.js');   // small doodles tied to a word (<span class="dda"> + <span class="cw">)
+const CC = require('./concepts.js');  // concept sketches: a small worked example of the idea, drawn wider
+for (const k of Object.keys(CC)) if (!k.startsWith('_')) DD[k] = CC[k];
 const drawArrows = require('./arrows.js');
 
 // Chromium prints the flow as one long strip cut into pages, so anything drawn above a box
@@ -68,7 +70,7 @@ const read = f => curly(fs.readFileSync(path.join(dir, 'parts', f), 'utf8'))
   .replace(/<!--BRAINMAP-->/g, () => bm.full())
   .replace(/<!--MINI:([\d,\s]+)-->/g, (m, l) => miniWithKey(l))
   .replace(/<!--HYPNOGRAM-->/g, () => '<div class="draw">' + D.hypnogram() + '</div>')
-  .replace(/<!--DRAW:(\w+)(?::(\w+))?-->/g, (m, n, cls) => { if (!D[n]) throw new Error('missing drawing ' + n); return `<div class="draw${cls ? ' ' + cls : ''}">${D[n]()}</div>`; })
+  .replace(/<!--DRAW:(\w+)(?::(\w+))?-->/g, (m, n, cls) => { const fn = D[n] || CC[n]; if (!fn) throw new Error('missing drawing ' + n); return `<div class="draw${cls ? ' ' + cls : ''}">${fn()}</div>`; })
   .replace(/<!--CYCLE-->/g, () => D.cycle())
   .replace(/<!--COVERMAP-->/g, () => bm.cover())
   .replace(/<!--PLATE-->/g, () => bm.plate())
@@ -77,11 +79,11 @@ const read = f => curly(fs.readFileSync(path.join(dir, 'parts', f), 'utf8'))
   .replace(/<p class="lesson">([\s\S]*?)<\/p>/g, (m, t) => `<p class="lesson"><span class="hl">${t}</span></p>`)
   .replace(/class="ref( on)?"/g, () => `class="ref r${1 + (refN++ % 3)}"`)
   // doodles: the paragraph that holds one becomes unbreakable, and the anchor becomes the floating drawing
-  .replace(/<(p|li|td)(\s[^>]*)?>(?=(?:(?!<\/\1>)[\s\S])*?<span class="dda")/g, (m, t, a) => `<${t}${a || ''} data-cg>`)
+  .replace(/<(p|li|td|dd)(\s[^>]*)?>(?=(?:(?!<\/\1>)[\s\S])*?<span class="dda")/g, (m, t, a) => `<${t}${a || ''} data-cg>`)
   .replace(/<div class="ttl">(?=<span class="dda")/g, '<div class="ttl" data-cg>')
   .replace(/<span class="dda" data-d="(\w+)" data-s="(\w+)"><\/span>/g, (m, d, s) => {
     if (!DD[d]) throw new Error('missing doodle ' + d);
-    return `<span class="dd dd-${s[0]}${s.includes('s') ? ' dd-s' : ''}${s.includes('i') ? ' dd-i' : ''}">${DD[d]()}</span>`;
+    return `<span class="dd dd-${s[0]}${s.includes('s') ? ' dd-s' : ''}${s.includes('i') ? ' dd-i' : ''}${s.includes('n') ? ' dd-n' : ''}${CC[d] ? ' dd-w' : ''}">${DD[d]()}</span>`;
   });
 let refN = 0;
 fs.writeFileSync(path.join(dir, 'cover.html'), wrap(cover.map(read).join('\n'), '<style>@page{size:A4;margin:0}</style>'));

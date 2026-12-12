@@ -1,0 +1,59 @@
+# fourth round: concept sketches (an example of the idea, not the object named)
+# opening letter
+01-sumario.html:e uma semana depois sobrava uma frase solta|esquece|l|uma semana depois
+01-sumario.html:reler e grifar e reler de novo|relerGrifar|r|reler e grifar
+01-sumario.html:o cérebro trabalha muito mais do que a gente vê|quatroTrabalhos|l|trabalha muito mais do que a gente vê
+01-sumario.html:chute uma resposta para o título|chuteLembra|r|chute uma resposta
+# the book on one page (outer margin)
+01-sumario.html:prevê a próxima|mJunto|m|prevê a próxima
+01-sumario.html:fechado guardava 61%|mGrava|m|61%
+01-sumario.html:passa a memória para o córtex|mNoite|m|passa a memória para o córtex
+01-sumario.html:Um plano "quando-então"|mHabito|m|"quando-então"
+# how to read
+01-sumario.html:quando algo é lenda, ficção ou relato do próprio personagem, o texto avisa|historiaRessalva|rs|o texto avisa
+01-sumario.html:são assuntos para um profissional de saúde|estetoscopio|rs|profissional de saúde
+# chapter 1
+11-cap01.html:usou um aparelho de escuta|javalEscuta|r|aparelho de escuta
+11-cap01.html:Ewald Hering|doisOuvidos|l|Ewald Hering
+11-cap01.html:entrega a você um plano-sequência|fotosPlano|ls|um plano-sequência
+11-cap01.html:o cérebro faz a edição|olhoCerebroEdita|r|o cérebro faz a edição
+11-cap01.html:quando leio em inglês|pausasIdiomas|r|quando leio em inglês
+11-cap01.html:7 a 8 letras</strong> fica nítida|fovea|l|7 a 8 letras
+11-cap01.html:como camadas de uma composição|camadas|rs|camadas de uma composição
+11-cap01.html:rodou o mundo por e-mail|boato|r|rodou o mundo por e-mail
+11-cap01.html:reconhece várias letras em paralelo|reconhecePreve|l|reconhece várias letras em paralelo
+# the book on one page, second try: only even ideas, so the margin sketches do not collide
+01-sumario.html:ajuda a destravá-lo|mPausa|m|ajuda a destravá-lo
+01-sumario.html:não passaram nos testes|mVendem|m|não passaram nos testes
+# chapter 2
+12-cap02.html:ele continuava escrevendo|leSoEscreve|rs|ele continuava escrevendo
+12-cap02.html:não chegava mais ao lugar|desconexao|l|não chegava mais ao lugar
+12-cap02.html:que reconhece palavras escritas|caixaLetras|r|reconhece palavras escritas
+12-cap02.html:duas rotas que conversam o tempo todo|duasRotas|r|duas rotas
+12-cap02.html:ouve baixinho o que lê|vozInterna|l|ouve baixinho o que lê
+12-cap02.html:você monta um <strong>modelo de situação|filmeMental|r|modelo de situação
+12-cap02.html:aprenderam a ler já adultas|alfabetizacao|l|aprenderam a ler já adultas
+12-cap02.html:os traços das letras|nTracos|rin|os traços das letras
+12-cap02.html:num conceito só|nHub|rin|num conceito só
+12-cap02.html:Cabem uns 4 blocos|nMesa4|rin|Cabem uns 4 blocos
+12-cap02.html:manda os olhos voltarem|nAlarme|rin|manda os olhos voltarem
+12-cap02.html:guarda um índice|nIndice|rin|guarda um índice
+12-cap02.html:reforça sua gravação|nMarca|rin|reforça sua gravação
+12-cap02.html:o tamanho e o momento de cada salto|nMira|rin|o tamanho e o momento de cada salto
+12-cap02.html:os ossos o levaram à medicina|oficioLeva|r|os ossos o levaram à medicina
+12-cap02.html:em qualquer fonte, tamanho ou caixa|nCaixa|rin|em qualquer fonte
+12-cap02.html:Converte letras em sons|nSilabas|rin|Converte letras em sons
+12-cap02.html:liga som a significado|nSomSentido|rin|liga som a significado
+12-cap02.html:o momento de cada salto|nMira|rin|cada salto
+# chapter 3
+13-cap03.html:transformar o que vivia em lembrança|naoGrava|l|transformar o que vivia em lembrança
+13-cap03.html:contornar o desenho de uma estrela|estrelaEspelho|r|contornar o desenho de uma estrela
+13-cap03.html:os dedos sabem, eu nem sempre|dedosSabem|r|os dedos sabem, eu nem sempre
+13-cap03.html:Este livro usa as duas|duasMemorias|r|Este livro usa as duas
+13-cap03.html:um conjunto de ponteiros|hipIndice|l|um conjunto de ponteiros
+13-cap03.html:ligar as peças sozinho|consolidar|r|ligar as peças sozinho
+13-cap03.html:sílabas sem significado|silabasDax|l|sílabas sem significado
+13-cap03.html:que 38 repetições espalhadas|espacado|r|38 repetições
+13-cap03.html:se prende ao que você já sabe|sentidoSegura|l|se prende ao que você já sabe
+13-cap03.html:<strong>profundidade</strong> com que você processa|profundidade|l|profundidade
+13-cap03.html:não conseguem desenhar uma de memória|moeda|r|não conseguem desenhar uma de memória
