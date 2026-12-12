@@ -50,7 +50,9 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
 8. **Capas dos capítulos (10/12/2026):** 14 prompts para o Daniel gerar no Gemini, um por capítulo, com o título, no estilo lápis e caneta, e as imagens de referência (capa, abertura de cada capítulo, página interna e cérebro a lápis). Ficam na branch do projeto, em `livro-ler-com-subconsciente/capas/` (`PROMPTS-capas-dos-capitulos.md` e `referencias/`). Próximo passo: quando ele mandar as imagens, entram como página inteira antes de cada capítulo.
 9. **Ideias do Daniel para as capas (10/12/2026):** ele trocou três prompts por ideias próprias. Cap. 3: um menino de costas olhando um cérebro gigante feito de bolinhas de memória, com a área da memória acesa. Cap. 4: dois cérebros, "várias informações soltas" e "informações correlacionadas formando uma rede neural própria". Cap. 5: uma pessoa dormindo com uma gaveta na cabeça, recebendo as bolinhas. Os prompts novos estão no fim do `PROMPTS-capas-dos-capitulos.md`.
 10. **Capas no livro (10/12/2026):** as imagens prontas ficam em `livro-ler-com-subconsciente/capas/prontas/` (nome `gemini_lapis-e-caneta_capNN-titulo.jpg`). O `build.js` corta cada uma para A4, deixa o papel no branco do livro e põe a imagem como página inteira, sem número, antes do capítulo. O sumário e os números de página não mudam. Entraram as capas 1, 3, 4 e 5.
-11. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+11. **Título só na capa (12/12/2026, pedido do Daniel):** nos capítulos que têm capa ilustrada, o número e o nome do capítulo aparecem só na capa. A página de abertura começa direto na epígrafe.
+12. **Desenhos ligados ao texto (12/12/2026, pedido do Daniel):** "ilustração em todas as páginas, relacionada com o texto, com setas ligando palavras às ilustrações". Foram 67 desenhos pequenos a lápis (`doodles.js`), feitos com as regras da skill `svg-creation` (caixa de 160 × 160, um traço só, pontas redondas). Cada um está ligado a uma palavra: a palavra ganha um sublinhado de caneta azul e uma linha pontilhada que vai, pelo vão entre as linhas, até uma seta que entra no desenho. Exemplos: "Eu sou barbeiro" → tesoura; "o subconsciente" → iceberg; "as regressões" → olho voltando; "corações de rã" → a rã do Loewi; "a máquina ligada" → a maquininha da barbearia; "61%" → barras reler × lembrar; nas tabelas, "mito" → placa de proibido retornar e câmera (memória fotográfica); nas folhas de imprimir, gráfico, prancheta, impressora e balão de pergunta. Como montar e marcar: `LEIA.md` da branch do projeto.
+13. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
 
 ## Comandos usados
 
@@ -65,6 +67,12 @@ node build.js "Ler com o subconsciente.pdf"
 
 # revisar páginas em zoom (gera PNGs lado a lado)
 python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
+
+# desenhos ligados ao texto: prévia, marcação e conferência
+node tools/preview-doodles.js "$PWD" prev/desenhos.png tesoura,iceberg   # grade dos desenhos (sem lista = todos)
+python3 tools/mark.py . tools/callouts3.txt                             # marca as palavras (copie parts/ antes)
+python3 tools/bare-pages.py "Ler com o subconsciente.pdf" 80            # páginas com poucos traços
+python3 tools/crop-words.py "Ler com o subconsciente.pdf" prev/setas "Eu sou barbeiro" "61%"   # recorte em volta da palavra
 
 # depois copiar o PDF para reports/ na branch de conhecimento
 ```
@@ -83,6 +91,12 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
 - **Capa do Gemini:** ele copia o que vê na referência. Na capa 1, repetiu o desenho das sacadas da página de abertura, e uma imagem saiu sem título, misturando palavras do sono com os ganchos das perguntas. Em outra, esqueceu o elemento principal (a gaveta do cap. 5). Confira cada imagem contra o prompt antes de pôr no livro.
 - **Não cite filme no prompt** (ex.: Divertidamente): o Gemini puxa o visual do filme. Descreva o objeto (bolinhas de vidro com uma lembrança dentro).
 - **Imagem 3:4 em página A4:** cortar uns 3% de cada lado e levar o papel ao branco do livro (percentil 20 das bordas). Sem isso, a página da capa fica acinzentada ao lado das outras.
+- **Seta que liga palavra a desenho:** meça a palavra e a **tinta** do desenho (`getBBox` + `getScreenCTM`), não a caixa do SVG; o desenho quase nunca enche a caixa, e a seta acaba apontando para o vazio. A linha anda no vão entre as linhas e entra no desenho pelo lado ou por baixo.
+- **Medir na tela igual à impressão:** fixe a largura do `body` na largura da coluna do PDF (aqui 182 mm). Sem isso, as quebras de linha da tela e do PDF diferem e as setas saem tortas.
+- **Parágrafo com desenho não pode quebrar entre páginas** (`break-inside: avoid`), senão a seta fica numa página e o desenho na outra.
+- **O Chromium imprime o livro como uma faixa contínua cortada em páginas:** o que fica acima de uma caixa que começa a página (a fita do post-it, a 3,5 mm acima) aparece no pé da página anterior. Solução: uma caixa por fora com espaço para a fita.
+- **Esconder o título sem perder o sumário:** fonte de 1 pt em branco. Com `display: none` ou tamanho 0, o marcador do sumário some junto.
+- **"Todas as páginas" precisa de conferência automática:** contar traços por página acha as vazias, mas tabela engana (as linhas da tabela contam como traço). Olhe a folha de contato também. Cada desenho novo empurra o texto e pode deixar outra página vazia: confira de novo depois de cada rodada.
 - **Não use `rm` com `*`** no container: o filtro de segurança bloqueia. Gere as prévias em pastas novas.
 
 ## Habilidades usadas
@@ -91,6 +105,7 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 51 52 53
 - `skills/design/ui-ux-pro-max/SKILL.md`: tipografia, cor, contraste e revisão.
 - `skills/design/theme-factory/SKILL.md`: tema próprio ("lápis e caneta").
 - `skills/texto/humanizer/SKILL.md`: texto sem cara de IA.
+- `skills/design/svg-creation/SKILL.md`: regras dos 67 desenhos pequenos (caixa justa, um traço só, formas simples antes de caminhos livres).
 - Plataforma: `anthropic-skills:pdf` (montagem do PDF) e `anthropic-skills:deep-research` (as pesquisas).
 
 ## Próximo passo (se o Daniel quiser)
