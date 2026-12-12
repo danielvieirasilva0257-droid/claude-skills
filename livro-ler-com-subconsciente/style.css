@@ -210,7 +210,7 @@ table.full, table.wide { width: calc(100% + var(--out)); margin-right: calc(-1 *
 .habit-group { font-family: var(--hand); font-weight: 700; font-size: 22pt; color: var(--pen); line-height: 1.1; margin: 9mm 0 4mm; break-after: avoid; transform: rotate(-1deg); transform-origin: left; }
 
 /* ---------- reading cycle (circle drawing with HTML labels) ---------- */
-.cyclewrap { position: relative; width: 178mm; height: 150mm; margin: 6mm 0 4mm calc(-1 * var(--out)); break-inside: avoid; }
+.cyclewrap { position: relative; width: 178mm; height: 150mm; margin: 4mm 0 2mm calc(-1 * var(--out)); break-inside: avoid; }
 .cyclewrap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cyclewrap .st { position: absolute; font-size: 9.6pt; line-height: 1.42; color: var(--ink-2); }
 .cyclewrap .st b { display: block; font-family: var(--hand); font-size: 18pt; font-weight: 700; color: var(--pen); line-height: 1.05; margin-bottom: 0.6mm; }
@@ -320,6 +320,7 @@ table.full, table.wide { width: calc(100% + var(--out)); margin-right: calc(-1 *
 p[data-cg] { position: relative; display: flow-root; break-inside: avoid; }
 li[data-cg], td[data-cg], dd[data-cg], .ttl[data-cg] { position: relative; break-inside: avoid; }
 li[data-cg]::after { content: ""; display: table; clear: both; }
+.ex li[data-cg] { display: flow-root list-item; }   /* own float context: the clearfix must not jump below the sticky note */
 .toc li[data-cg]::after { display: none; }
 .dd { float: right; width: 33mm; margin: 0.8mm calc(-0.6 * var(--out)) 1mm 6mm; line-height: 0; }
 .dd.dd-l { float: left; margin: 0.8mm 6mm 1mm calc(-0.6 * var(--out)); }
@@ -333,6 +334,8 @@ li[data-cg]::after { content: ""; display: table; clear: both; }
 .dd.dd-w.dd-i { width: 38mm; }
 .dd.dd-w.dd-m { width: 31mm; left: calc(100% + 1.5mm); }
 .dd.dd-w.dd-n { width: 25mm; margin-left: 3mm; }                   /* narrow sketch inside a card */
+.ex .dd.dd-n { margin-right: 2.5mm; }                             /* beside the sticky note: keep clear of it */
+.ex .ex-main h4:has(+ p[data-cg]), .ex .ex-main h4 + p[data-cg] { clear: right; }  /* a "why it works" with a sketch starts below the sticky note, never squeezed beside it */
 .epi-page .dd { width: 46mm; margin-top: -6mm; }
 .dd svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cw { white-space: nowrap; }

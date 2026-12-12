@@ -2,7 +2,7 @@
 // not just the object named in it. Built from kit.js pieces. Keys are referenced from parts/*.html.
 const K = require('./kit.js');
 const { C, T, L, Cv, Ci, E, R, Pl, Pg, Pa, HB, HR, HG, SOLID, WHITE, PEN, RED, svg, head, arr, lbl, box, check, cross, qm, zzz, rays,
-  fig, headP, brain, bookC, bookO, orb, eye, bulb, clock, moon, sun, bed, phone, card, thought, speech, drawer, wave, gear, heart, flag, cup, shelf, dots, chart, strip, envelope, jar, ear, textLine, sertext, dash } = K;
+  fig, headP, brain, bookC, bookO, orb, eye, bulb, clock, moon, sun, bed, phone, card, thought, speech, drawer, wave, gear, heart, flag, cup, shelf, dots, chart, strip, envelope, jar, ear, textLine, sertext, dash, hatch, fillOnly } = K;
 const GR = '#9C9893', LG = '#B5B0AA';
 
 const D = {
@@ -651,5 +651,133 @@ const D = {
     + [['dia 1', 86], ['dia 2', 116], ['7 dias', 146], ['30 dias', 176]].map(([t, x]) => thought(x, 46, 26, 20) + lbl(x, 51, '✓', { size: 13, fill: C.pen }) + lbl(x, 82, t, { size: 12, fill: GR })).join('')
     + lbl(132, 112, 'várias lembranças', { size: 15, fill: C.pen }),
     'Uma leitura, várias lembranças'),
+  // ---------- chapter 7 ----------
+  // Bransford & Johnson: only the title BEFORE doubled the ideas recalled
+  tresGrupos: () => svg(
+    [['sem', 'título', 3, HG], ['título', 'depois', 3, HG], ['título', 'antes', 6, HB]].map(([a, b, n, H], i) => {
+      const x = 22 + i * 60, c = i === 2 ? C.pen : C.ink;
+      return Array.from({ length: n }, (_, j) => R(x, 112 - (j + 1) * 13, 40, 10, { strokeWidth: 1.2, ...H })).join('')
+        + lbl(x + 20, 112 - n * 13 - 8, String(n), { size: 18, fill: c }) + lbl(x + 20, 130, a, { size: 13, fill: c }) + lbl(x + 20, 144, b, { size: 13, fill: c });
+    }).join('') + L(12, 114, 192, 114, { strokeWidth: 1.4 }) + lbl(64, 30, 'ideias lembradas', { size: 14, fill: GR }),
+    'Só quem soube o título antes lembrou o dobro de ideias'),
+  // the meta-analysis split: guessing first vs only reading the question
+  palpiteBarras: () => svg(
+    L(20, 112, 190, 112, { strokeWidth: 1.4 })
+    + R(46, 22, 40, 90, { strokeWidth: 1.4, ...HB }) + lbl(66, 16, '0,65', { size: 16, fill: C.pen })
+    + R(120, 82, 40, 30, { strokeWidth: 1.4, ...HG }) + lbl(140, 76, '0,22', { size: 16, fill: C.ink })
+    + lbl(66, 130, 'chutou', { size: 14, fill: C.pen }) + lbl(66, 145, 'um palpite', { size: 14, fill: C.pen })
+    + lbl(140, 130, 'só leu', { size: 14, fill: C.ink }) + lbl(140, 145, 'a pergunta', { size: 14, fill: C.ink }),
+    'Quem chutou um palpite antes de ler teve efeito 0,65; quem só leu a pergunta, 0,22'),
+  // questions are spotlights: only the asked parts of the page light up
+  holofotes: () => {
+    let s = R(62, 30, 112, 98, { strokeWidth: 1.5, ...WHITE });
+    [42, 54, 66, 78, 90, 102, 114].forEach((y, i) => {
+      const hot = i === 1 || i === 4;
+      if (hot) s += Pg([[30, y - 2], [62, y - 9], [62, y + 9]], { stroke: C.pen, strokeWidth: 0.9, ...hatch(C.azul, 3.2) })
+        + R(64, y - 8, 108, 16, fillOnly(hatch(C.azul, 3.2))) + qm(20, y + 6, 1);
+      s += L(72, y, 164, y, { stroke: hot ? C.pen : LG, strokeWidth: hot ? 4.2 : 3, roughness: 0.5 });
+    });
+    return svg(s + lbl(110, 146, 'só o perguntado acende', { size: 14, fill: C.pen }), 'As perguntas são holofotes: só o trecho perguntado acende');
+  },
+  // knowing what to look for: the relevant lines get learned, same reading time
+  objetivoLeitura: () => svg(
+    box(6, 30, 64, 46, '', { c: C.pen }) + lbl(38, 48, 'procuro:', { size: 14, fill: C.pen }) + lbl(38, 67, 'o preço', { size: 14, fill: C.ink })
+    + arr([[72, 53], [94, 53]])
+    + R(98, 14, 86, 102, { strokeWidth: 1.5, ...WHITE })
+    + [26, 38, 50, 62, 74, 86, 98].map((y, i) => { const hot = i === 2 || i === 5; return L(106, y, 176, y, { stroke: hot ? C.pen : LG, strokeWidth: hot ? 4.2 : 3, roughness: 0.5 }) + (hot ? check(190, y - 2, 0.6) : ''); }).join('')
+    + clock(38, 104, 26, -60, 60) + lbl(38, 136, 'mesmo tempo', { size: 13, fill: C.ink }) + lbl(141, 136, 'guarda o trecho', { size: 13, fill: C.pen }),
+    'Sabendo o que procurar, guarda os trechos certos no mesmo tempo de leitura'),
+  // the guess commits; when the text contradicts it, the surprise records
+  palpiteSurpresa: () => svg(
+    thought(44, 34, 70, 36) + lbl(44, 40, 'chuto A', { size: 14, fill: C.ink }) + lbl(36, 80, 'palpite', { size: 13, fill: GR })
+    + R(134, 12, 58, 44, { strokeWidth: 1.5, ...WHITE }) + lbl(163, 40, 'é B', { size: 17, fill: C.pen }) + lbl(163, 74, 'o texto', { size: 13, fill: GR })
+    + lbl(102, 52, '!', { size: 44, fill: C.red })
+    + arr([[102, 62], [102, 94]], { stroke: C.red }) + drawer(72, 100, 60, 26) + lbl(102, 146, 'a surpresa grava', { size: 14, fill: C.red }),
+    'O palpite errado vira surpresa, e a surpresa grava'),
+  // inspection builds the hanger each paragraph will hang on
+  cabide: () => svg(
+    L(16, 12, 184, 12, { strokeWidth: 2 })
+    + Pa('M100 34 L100 24 Q100 6 110 8 Q117 10 114 17', { strokeWidth: 1.7 })
+    + Pg([[100, 34], [24, 64], [176, 64]], { strokeWidth: 1.8 }) + lbl(100, 58, 'o mapa', { size: 13, fill: C.pen })
+    + [48, 100, 152].map((x, i) => L(x, 64, x, 76, { strokeWidth: 1.2 }) + box(x - 20, 76, 40, 44, '') + [86, 94, 102, 110].map(y => L(x - 14, y, x + 14, y, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 })).join('')
+      + lbl(x, 136, '§' + (i + 1), { size: 13, fill: C.ink })).join('')
+    + lbl(100, 150, 'cada parágrafo no seu gancho', { size: 13, fill: C.ink }),
+    'A inspeção monta o cabide onde cada parágrafo é pendurado', 200, 156),
+  // with knowledge the links arrive alone; without it each step is a problem
+  conhecimentoFlui: () => {
+    let s = lbl(8, 20, 'com conhecimento', { size: 13, fill: C.pen, anchor: 'start' }) + lbl(8, 86, 'sem conhecimento', { size: 13, fill: C.red, anchor: 'start' });
+    [0, 1, 2, 3].forEach(i => {
+      const x = 8 + i * 44;
+      s += box(x, 30, 30, 20, '') + L(x + 5, 40, x + 25, 40, { stroke: LG, strokeWidth: 3, roughness: 0.4 })
+        + box(x, 96, 30, 20, '') + L(x + 5, 106, x + 25, 106, { stroke: LG, strokeWidth: 3, roughness: 0.4 });
+      if (i < 3) s += Cv([[x + 30, 40], [x + 37, 33], [x + 44, 40]], { ...PEN, strokeWidth: 1.7 }) + qm(x + 37, 112, 0.6);
+    });
+    return svg(s + lbl(186, 46, 'flui', { size: 14, fill: C.pen }) + lbl(100, 142, 'cada passo vira um problema', { size: 13, fill: C.red }),
+      'Com conhecimento as frases se ligam sozinhas; sem ele, cada passo vira um problema');
+  },
+  // narrow (inside exercise cards)
+  tituloPergunta: () => svg(
+    lbl(65, 14, 'subtítulo', { size: 13, fill: GR }) + box(8, 20, 114, 28, 'Memória', { c: C.ink, size: 15 })
+    + arr([[65, 52], [65, 68]]) + box(8, 72, 114, 28, 'quanto cabe?', { c: C.red, size: 15, fill: C.red }),
+    'O subtítulo vira pergunta', 130, 106),
+  linhaObjetivo: () => svg(
+    bookC(34, 44, 66, 60) + R(14, 10, 102, 50, { strokeWidth: 1.5, ...WHITE, stroke: C.pen }) + Ci(65, 14, 7, { ...SOLID(C.red) })
+    + lbl(65, 32, 'por que leio?', { size: 14, fill: C.pen }) + lbl(65, 50, 'onde vou usar?', { size: 14, fill: C.pen }),
+    'Uma linha de objetivo presa no livro', 130, 108),
+  triagemSumario: () => svg(
+    box(6, 4, 118, 116, '', { c: C.ink }) + lbl(65, 22, 'sumário', { size: 14, fill: C.ink })
+    + [['pular', C.red], ['olhos', GR], ['ler', C.ink], ['estudar', C.pen]].map(([w, c], i) => lbl(14, 44 + i * 20, 'cap. ' + (i + 1), { size: 12, fill: GR, anchor: 'start' })
+      + lbl(116, 44 + i * 20, w, { size: 14, fill: c, anchor: 'end' })).join(''),
+    'Cada capítulo do sumário marcado: pular, passar os olhos, ler ou estudar', 130, 124),
+  // the staircase to a hard book on a new subject (figure)
+  escadaAssunto: () => {
+    const st = [['visão geral', '30 a 60 min'], ['20 a 30', 'termos'], ['livro', 'fácil'], ['2 a 4 textos', 'do tema'], ['livro', 'difícil']];
+    let pts = [[20, 204]], s = '';
+    st.forEach((_, i) => { const x = 20 + i * 76, y = 172 - i * 32; pts.push([x, y], [x + 76, y]); });
+    pts.push([400, 204]);
+    s += Pg(pts, { strokeWidth: 1.8, ...hatch('#C9C4BE', 7) }) + L(10, 204, 410, 204, { strokeWidth: 1.6 });
+    st.forEach(([a, b], i) => {
+      const x = 20 + i * 76, y = 172 - i * 32, cx = x + 52;
+      s += box(x + 6, y + 4, 64, 28, '', { c: '#fff' });
+      s += lbl(x + 38, y + 16, a, { size: 13, fill: i === 4 ? C.red : C.ink }) + lbl(x + 38, y + 29, b, { size: 13, fill: i === 4 ? C.red : GR });
+      if (i === 0) s += strip(cx - 18, y - 28, 2, 16, 14);
+      if (i === 1) s += card(cx - 12, y - 26, 30, 20) + card(cx - 6, y - 22, 30, 20);
+      if (i === 2) s += bookC(cx - 10, y - 32, 22, 30, { h: hatch(C.azul, 6) });
+      if (i === 3) s += [0, 1, 2].map(j => R(cx - 20, y - 9 - j * 9, 36, 8, { strokeWidth: 1.2, ...(j === 1 ? HB : HG) })).join('');
+      if (i === 4) s += bookC(cx - 16, y - 38, 32, 38, { h: HR });
+    });
+    s += fig(112, 140, 0.62, 'walk');
+    s += arr([[354, 26], [316, 14], [266, 66]], { stroke: C.red });
+    s += lbl(160, 28, 'mais de 1 palavra em 20 opaca?', { size: 14, fill: C.red }) + lbl(160, 46, 'desça um degrau', { size: 14, fill: C.red });
+    return svg(s, 'A escada do assunto novo: visão geral, termos, livro fácil, textos do tema e só então o livro difícil', 420, 210);
+  },
+  // abstract text: a summary before opens it; after, it is too late
+  resumoAntes: () => {
+    const page = (x, y, col) => R(x, y, 40, 40, { strokeWidth: 1.4, ...WHITE }) + [10, 18, 26, 34].map(d => L(x + 6, y + d, x + 34, y + d, { stroke: col, strokeWidth: 2.6, roughness: 0.4 })).join('');
+    return svg(
+      box(8, 16, 58, 28, 'resumo', { c: C.pen, size: 14, fill: C.pen }) + arr([[70, 30], [90, 30]]) + page(94, 10, C.pen) + check(158, 28, 1)
+      + lbl(8, 70, 'antes: o texto abre', { size: 13, fill: C.pen, anchor: 'start' })
+      + page(8, 84, LG) + arr([[52, 104], [72, 104]], { stroke: GR }) + box(76, 90, 58, 28, 'resumo', { c: GR, size: 14 }) + cross(158, 104, 1)
+      + lbl(8, 142, 'depois: não adianta', { size: 13, fill: C.red, anchor: 'start' }),
+      'Resumo antes abre o texto abstrato; depois não adianta');
+  },
+  // chapter-end recap: the 3 to 7 minutes before opening the book, as four panels
+  rotinaAntes: () => {
+    let s = lbl(210, 16, 'antes de abrir o livro: de 3 a 7 minutos', { size: 15, fill: C.pen });
+    const cap = [['olhe o capítulo', '1 a 2 min'], ['escreva', 'o objetivo'], ['subtítulo vira', 'pergunta + palpite'], ['leia com os', 'holofotes ligados']];
+    cap.forEach(([a, b], i) => {
+      const x = 10 + i * 104;
+      s += R(x, 28, 92, 100, { stroke: LG, strokeWidth: 1.2 }) + lbl(x + 46, 146, a, { size: 13, fill: C.ink }) + lbl(x + 46, 161, b, { size: 13, fill: i === 3 ? C.pen : GR });
+      if (i < 3) s += arr([[x + 94, 78], [x + 102, 78]], { stroke: C.graf });
+      if (i === 0) s += eye(x + 46, 44, 26) + [0, 1, 2].map(j => { const px = x + 8 + j * 26; return R(px, 60, 22, 32, { strokeWidth: 1.2, ...WHITE }) + L(px + 4, 66, px + 16, 66, { stroke: C.ink, strokeWidth: 2.6, roughness: 0.4 }) + R(px + 4, 72, 12, 9, { strokeWidth: 0.9, ...HB }) + L(px + 4, 86, px + 18, 86, { stroke: LG, strokeWidth: 2, roughness: 0.4 }); }).join('')
+        + dash(Pl([[x + 16, 66], [x + 42, 76], [x + 68, 66]], { ...RED, strokeWidth: 1.2 }), '3 3');
+      if (i === 1) s += R(x + 12, 46, 68, 54, { strokeWidth: 1.4, ...WHITE, stroke: C.pen }) + Ci(x + 46, 49, 6, SOLID(C.red))
+        + lbl(x + 46, 70, 'por quê?', { size: 13, fill: C.pen }) + lbl(x + 46, 88, 'onde uso?', { size: 13, fill: C.pen });
+      if (i === 2) s += box(x + 6, 40, 80, 22, 'quanto cabe?', { c: C.ink, size: 13 }) + arr([[x + 46, 64], [x + 46, 74]]) + thought(x + 50, 96, 70, 30) + lbl(x + 50, 101, 'chuto: 7', { size: 13, fill: C.red });
+      if (i === 3) s += bookO(x + 50, 62, 70, { lines: false }) + L(x + 20, 80, x + 44, 79, { stroke: C.pen, strokeWidth: 3.2, roughness: 0.4 }) + L(x + 56, 88, x + 80, 87, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 }) + L(x + 20, 92, x + 44, 91, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 })
+        + qm(x + 16, 60, 0.75) + dash(Pl([[x + 20, 62], [x + 30, 76]], { ...PEN, strokeWidth: 1.2 }), '3 3');
+    });
+    return svg(s, 'Antes de abrir o livro: olhe o capítulo, escreva o objetivo, transforme subtítulos em perguntas com palpite e leia com os holofotes ligados', 420, 170);
+  },
 };
 module.exports = D;

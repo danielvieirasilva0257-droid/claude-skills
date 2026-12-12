@@ -89,4 +89,15 @@
 23-cap06.html:<strong>83%</strong> dos casos|beiraSono|r|83%
 23-cap06.html:não passaram nos testes|naoSobreviveu|l|não passaram nos testes
 23-cap06.html:solta a fixação numa ideia errada|fixacaoErrada|r|solta a fixação numa ideia errada
-23-cap06.html:uma leitura, várias lembranças|umaLeituraVarias|l|uma leitura, várias lembranças
+# chapter 7
+31-cap07-a.html:lembrou cerca do dobro de ideias|tresGrupos|l|cerca do dobro
+31-cap07-b.html:o efeito subia para 0,65|palpiteBarras|l|0,65
+31-cap07-b.html:As perguntas funcionam como holofotes|holofotes|r|holofotes
+31-cap07-b.html:Dizer ao leitor o que procurar|objetivoLeitura|l|o que procurar
+31-cap07-b.html:e a surpresa grava|palpiteSurpresa|r|a surpresa grava
+31-cap07-b.html:Transforme cada um numa pergunta|tituloPergunta|rn|numa pergunta
+31-cap07-b.html:Escreva uma linha:|linhaObjetivo|rn|Escreva uma linha
+31-cap07-b.html:Marque cada capítulo como|triagemSumario|rn|Marque cada capítulo
+31-cap07-b.html:montar o cabide|cabide|l|o cabide
+31-cap07-b.html:chegam sozinhos|conhecimentoFlui|r|chegam sozinhos
+31-cap07-b.html:Leia um resumo antes|resumoAntes|rs|um resumo antes
