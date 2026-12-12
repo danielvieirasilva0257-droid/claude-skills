@@ -101,3 +101,22 @@
 31-cap07-b.html:montar o cabide|cabide|l|o cabide
 31-cap07-b.html:chegam sozinhos|conhecimentoFlui|r|chegam sozinhos
 31-cap07-b.html:Leia um resumo antes|resumoAntes|rs|um resumo antes
+# chapter 8
+32-cap08-a.html:lia 1.200 palavras|kennedyLenda|l|1.200 palavras
+32-cap08-a.html:faziam: folheavam|folheavam|r|folheavam
+32-cap08-a.html:das quatro que ficaram|folhearMergulhar|r|quatro que ficaram
+32-cap08-a.html:existe uma troca|trocaVelocidade|l|existe uma troca
+32-cap08-b.html:leva mais ou menos metade do tempo|tempoMarchas|l|metade do tempo
+32-cap08-b.html:quase um chute|achouEntendeu|rs|quase um chute
+32-cap08-b.html:leia o começo|comecoParagrafo|rn|o começo
+32-cap08-b.html:Percebeu que leu um parágrafo|semEstarLa|rn|Percebeu
+32-cap08-b.html:Faça um tique pequeno|tiqueFugas|rn|um tique pequeno
+32-cap08-b.html:de 20 a 40%|divagacaoPizza|l|de 20 a 40%
+32-cap08-b.html:um plano de filme|planoFilme|rn|um plano de filme
+32-cap08-b.html:mais que dobrou|desenharDobra|r|mais que dobrou
+32-cap08-b.html:Pare em 3 frases|tresFrases|rn|3 frases
+32-cap08-b.html:Ler você mesmo em voz alta grava melhor|vozPodio|l|grava melhor
+32-cap08-b.html:isso seria verdade|porqueVerdade|rn|seria verdade
+32-cap08-b.html:ganchos novos|ganchosPergunta|r|ganchos novos
+32-cap08-b.html:Hi-po-cam-po|soletrar|rn|Hi-po-cam-po
+32-cap08-b.html:deixa um traço borrado|tracoBorrado|l|um traço borrado

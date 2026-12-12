@@ -779,5 +779,245 @@ const D = {
     });
     return svg(s, 'Antes de abrir o livro: olhe o capítulo, escreva o objetivo, transforme subtítulos em perguntas com palpite e leia com os holofotes ligados', 420, 170);
   },
+  // ---------- chapter 8 ----------
+  // speed readers on camera: the eyes stop on few lines; gist yes, details no
+  folheavam: () => {
+    let s = R(8, 14, 112, 112, { strokeWidth: 1.5, ...WHITE });
+    for (let i = 0; i < 8; i++) s += L(18, 28 + i * 12, 110, 28 + i * 12, { stroke: LG, strokeWidth: 3, roughness: 0.5 });
+    const fx = [[40, 28], [86, 28], [58, 64], [98, 64], [36, 100], [80, 100]];
+    s += dash(Pl(fx, { ...RED, strokeWidth: 1.2 }), '3 3') + fx.map(([x, y]) => Ci(x, y, 7, SOLID(C.pen))).join('');
+    s += lbl(162, 30, 'ideia', { size: 13, fill: C.pen }) + lbl(162, 44, 'geral', { size: 13, fill: C.pen }) + check(162, 60, 0.8)
+      + lbl(162, 92, 'detalhes', { size: 13, fill: C.red }) + cross(162, 110, 0.8) + lbl(64, 144, 'os olhos param pouco', { size: 13, fill: GR });
+    return svg(s, 'Folheando, os olhos param em poucas linhas: a ideia geral fica, os detalhes não');
+  },
+  // the Kennedy legend against the estimate and the average adult
+  kennedyLenda: () => svg(
+    L(10, 120, 190, 120, { strokeWidth: 1.4 })
+    + dash(R(24, 24, 38, 96, { ...RED, strokeWidth: 1.5 }), '5 4') + lbl(43, 18, '1.200', { size: 15, fill: C.red })
+    + R(82, 76, 38, 44, { strokeWidth: 1.4, ...HB }) + lbl(101, 70, '~550', { size: 15, fill: C.pen })
+    + R(140, 101, 38, 19, { strokeWidth: 1.4, ...HG }) + lbl(159, 95, '238', { size: 15, fill: C.ink })
+    + lbl(43, 138, 'a lenda', { size: 13, fill: C.red }) + lbl(101, 138, 'o real', { size: 13, fill: C.pen }) + lbl(159, 138, 'média', { size: 13, fill: C.ink }),
+    'A lenda de 1.200 palavras por minuto contra a estimativa real e a média do adulto'),
+  // skim many references, dive into the four that matter
+  folhearMergulhar: () => {
+    let s = '';
+    for (let i = 0; i < 12; i++) { const c = i % 3, r = Math.floor(i / 3), x = 8 + c * 31, y = 12 + r * 27, pick = [1, 5, 6, 10].includes(i);
+      s += R(x, y, 26, 20, { strokeWidth: pick ? 1.6 : 1.1, ...(pick ? HB : WHITE), stroke: pick ? C.pen : GR }); }
+    s += arr([[102, 64], [128, 64]]) + Ci(160, 60, 44, { strokeWidth: 2, ...WHITE }) + R(148, 50, 24, 18, { strokeWidth: 1.3, ...HB }) + L(176, 77, 192, 96, { strokeWidth: 3.4 });
+    s += lbl(52, 140, 'folheia muitas', { size: 13, fill: GR }) + lbl(196, 140, 'mergulha em 4', { size: 13, fill: C.pen, anchor: 'end' });
+    return svg(s, 'Folhear muitas referências e mergulhar nas quatro que importam');
+  },
+  // the speed/comprehension trade-off that no eye training removes
+  trocaVelocidade: () => svg(
+    chart(26, 118, 160, 96, [[0.02, 0.92], [0.3, 0.84], [0.55, 0.6], [0.8, 0.3], [1, 0.14]])
+    + Ci(26 + 0.3 * 160, 118 - 0.84 * 96, 7, SOLID(C.pen)) + lbl(64, 58, 'ler', { size: 13, fill: C.pen })
+    + Ci(26 + 0.8 * 160, 118 - 0.3 * 96, 7, SOLID(C.red)) + lbl(154, 74, 'folhear', { size: 13, fill: C.red })
+    + lbl(30, 12, 'compreensão', { size: 13, fill: C.ink, anchor: 'start' }) + lbl(188, 138, 'velocidade', { size: 13, fill: C.ink, anchor: 'end' }),
+    'Quanto mais rápido, menos se entende: a troca entre velocidade e compreensão'),
+  // choosing where to spend comprehension halves the time
+  tempoMarchas: () => svg(
+    lbl(10, 24, 'tudo no mesmo ritmo', { size: 13, fill: C.ink, anchor: 'start' }) + R(10, 30, 180, 20, { strokeWidth: 1.4, ...HG })
+    + lbl(10, 76, 'escolhendo a marcha', { size: 13, fill: C.pen, anchor: 'start' })
+    + R(10, 82, 54, 20, { strokeWidth: 1.4, ...HB }) + R(64, 82, 36, 20, { strokeWidth: 1.2, ...hatch('#C9C4BE', 5) }) + dash(R(100, 82, 90, 20, { stroke: LG, strokeWidth: 1.2 }), '4 4')
+    + lbl(37, 120, '30%', { size: 13, fill: C.pen }) + lbl(37, 134, 'cuidado', { size: 13, fill: C.pen })
+    + lbl(82, 120, '40%', { size: 13, fill: GR }) + lbl(82, 134, 'olhos', { size: 13, fill: GR })
+    + lbl(145, 120, 'metade', { size: 14, fill: C.red }) + lbl(145, 134, 'do tempo', { size: 14, fill: C.red }),
+    'Ler com cuidado 30%, passar os olhos em 40% e pular o resto leva metade do tempo'),
+  // feeling you understood vs having understood: r around 0.2
+  achouEntendeu: () => {
+    const pts = [[30, 70], [38, 98], [44, 54], [50, 84], [56, 104], [62, 40], [66, 72], [72, 92], [78, 58], [84, 100], [90, 46], [96, 80], [102, 62], [108, 96], [114, 38], [120, 70], [126, 52], [132, 88], [140, 44], [146, 66], [152, 30], [160, 78], [168, 50], [176, 62]];
+    return svg(Pl([[22, 14], [22, 118], [190, 118]], { strokeWidth: 1.5 }) + dots(pts, 5, C.pen)
+      + lbl(26, 12, 'entendi', { size: 13, fill: C.ink, anchor: 'start' }) + lbl(190, 136, 'achei que entendi', { size: 13, fill: C.ink, anchor: 'end' })
+      + lbl(150, 16, 'r ≈ 0,2', { size: 15, fill: C.red }), 'Achar que entendeu e ter entendido quase não andam juntos');
+  },
+  // 4th gear: read each paragraph's start, dive only when it brings something new (narrow)
+  comecoParagrafo: () => {
+    let s = '';
+    [0, 1, 2].forEach(i => {
+      const y = 12 + i * 36, nov = i === 1;
+      s += L(8, y, 92, y, { stroke: C.pen, strokeWidth: 3.4, roughness: 0.4 });
+      [8, 16, 24].forEach(d => { s += L(8, y + d, d === 24 ? 70 : 92, y + d, { stroke: nov ? C.ink : LG, strokeWidth: nov ? 2.4 : 1.8, roughness: 0.4 }); });
+      s += lbl(98, y + 14, nov ? 'novo!' : 'pula', { size: 13, fill: nov ? C.red : GR, anchor: 'start' });
+    });
+    return svg(s, 'Na quarta marcha: o começo de cada parágrafo, e mergulho só no que é novo', 130, 114);
+  },
+  // the eyes keep going, the head already left: go back (narrow)
+  semEstarLa: () => {
+    let s = '';
+    [50, 62, 74, 86].forEach(y => { s += L(10, y, 120, y, { stroke: LG, strokeWidth: 2.6, roughness: 0.4 }); });
+    s += eye(22, 32, 24) + dash(Pl([[38, 32], [110, 36]], { ...PEN, strokeWidth: 1.2 }), '3 3') + thought(98, 16, 46, 22) + lbl(98, 21, '. . .', { size: 14, fill: GR })
+      + arr([[118, 96], [60, 110], [10, 58]], { stroke: C.red }) + lbl(72, 124, 'volte', { size: 14, fill: C.red });
+    return svg(s, 'Os olhos seguem, a cabeça saiu: volte ao começo do parágrafo', 130, 130);
+  },
+  // a tick in the margin for each slip; the count is your thermometer (narrow)
+  tiqueFugas: () => {
+    let s = '';
+    for (let i = 0; i < 8; i++) s += L(8, 16 + i * 11, 66, 16 + i * 11, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 });
+    s += L(76, 8, 76, 100, { stroke: C.red, strokeWidth: 0.9 }) + [27, 60, 82].map(y => L(84, y - 6, 86, y + 6, { stroke: C.red, strokeWidth: 2.2 })).join('');
+    s += R(106, 14, 12, 74, { strokeWidth: 1.4, ...WHITE }) + R(108, 56, 8, 34, fillOnly(SOLID(C.red))) + Ci(112, 96, 18, SOLID(C.red))
+      + lbl(65, 122, '3 fugas no bloco', { size: 13, fill: C.red });
+    return svg(s, 'Um tique na margem a cada fuga; a soma é o termômetro', 130, 128);
+  },
+  // the mind leaves the page 20 to 40% of the reading time
+  divagacaoPizza: () => {
+    const cx = 64, cy = 72, r = 54, a = 18 * Math.PI / 180;
+    return svg(Ci(cx, cy, r * 2, { strokeWidth: 1.6, ...hatch(C.azul, 6) })
+      + Pa(`M${cx} ${cy} L${cx} ${cy - r} A${r} ${r} 0 0 1 ${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)} Z`, { ...RED, strokeWidth: 1.6, ...HR })
+      + lbl(150, 46, '20 a 40%', { size: 17, fill: C.red }) + lbl(150, 64, 'a mente sai', { size: 13, fill: C.red })
+      + lbl(150, 98, 'os olhos', { size: 13, fill: GR }) + lbl(150, 112, 'seguem sozinhos', { size: 13, fill: GR }),
+      'De 20 a 40% do tempo de leitura a mente sai da página');
+  },
+  // imagine the scene as a film shot (narrow)
+  planoFilme: () => {
+    let s = R(6, 12, 118, 80, { strokeWidth: 1.6, ...WHITE });
+    for (let i = 0; i < 7; i++) s += R(12 + i * 16, 15, 7, 5, SOLID(C.ink)) + R(12 + i * 16, 84, 7, 5, SOLID(C.ink));
+    s += fig(36, 78, 0.85, 'walk') + arr([[50, 60], [70, 60]], { stroke: C.red }) + Pg([[82, 52], [98, 38], [114, 52]], { strokeWidth: 1.4, ...HR }) + R(86, 52, 24, 24, { strokeWidth: 1.4, ...WHITE }) + R(94, 62, 8, 14, { strokeWidth: 1.1, ...HB });
+    return svg(s + lbl(65, 112, 'quem, onde, o que se move', { size: 12, fill: C.ink }), 'A cena como um plano de filme', 130, 118);
+  },
+  // drawing a word, instead of copying it, more than doubles what is remembered
+  desenharDobra: () => svg(
+    box(14, 8, 74, 36, '') + lbl(51, 24, 'casa', { size: 13, fill: C.ink }) + lbl(51, 38, 'casa', { size: 13, fill: C.ink })
+    + box(112, 8, 74, 36, '') + Pg([[132, 26], [149, 13], [166, 26]], { strokeWidth: 1.4, ...HR }) + R(136, 26, 26, 14, { strokeWidth: 1.4, ...WHITE }) + R(146, 31, 6, 9, { strokeWidth: 1 })
+    + L(10, 122, 190, 122, { strokeWidth: 1.4 }) + R(36, 96, 30, 26, { strokeWidth: 1.4, ...HG }) + R(134, 62, 30, 60, { strokeWidth: 1.4, ...HB })
+    + lbl(51, 90, '1×', { size: 15, fill: C.ink }) + lbl(149, 56, '2×', { size: 15, fill: C.pen })
+    + lbl(51, 140, 'copiar', { size: 13, fill: C.ink }) + lbl(149, 140, 'desenhar', { size: 13, fill: C.pen }),
+    'Desenhar a palavra, em vez de copiá-la, mais que dobra a lembrança'),
+  // saying it yourself beats hearing your recording, which beats hearing someone else
+  vozPodio: () => svg(
+    L(6, 112, 194, 112, { strokeWidth: 1.4 })
+    + [[80, HB, ['eu falo', 'em voz alta'], C.pen], [54, HG, ['ouço minha', 'gravação'], C.ink], [32, HG, ['ouço', 'outra pessoa'], C.ink]].map(([h, H, [a, b], c], i) => {
+      const x = 14 + i * 66;
+      return R(x, 112 - h, 40, h, { strokeWidth: 1.4, ...H }) + lbl(x + 20, 106 - h, (i + 1) + 'º', { size: 14, fill: c }) + lbl(x + 20, 128, a, { size: 12, fill: c }) + lbl(x + 20, 142, b, { size: 12, fill: c });
+    }).join(''),
+    'O que grava mais: falar você mesmo, depois ouvir a própria gravação, depois ouvir outra pessoa'),
+  // at most three sentences per page, said aloud (narrow)
+  tresFrases: () => {
+    let s = R(8, 6, 84, 104, { strokeWidth: 1.4, ...WHITE });
+    for (let i = 0; i < 9; i++) { const y = 16 + i * 10.5, hot = [1, 4, 7].includes(i);
+      s += L(16, y, 84, y, { stroke: hot ? C.pen : LG, strokeWidth: hot ? 3.4 : 2.2, roughness: 0.4 });
+      if (hot) s += Pa(`M${100} ${y - 4} Q${104} ${y} ${100} ${y + 4}`, { ...RED, strokeWidth: 1.3 }) + Pa(`M${106} ${y - 7} Q${112} ${y} ${106} ${y + 7}`, { ...RED, strokeWidth: 1.3 }); }
+    return svg(s + lbl(65, 126, 'no máximo 3', { size: 13, fill: C.red }), 'No máximo três frases por página em voz alta', 130, 132);
+  },
+  // "why would this be true?" hooks the sentence onto what you know (narrow)
+  porqueVerdade: () => svg(
+    box(6, 8, 118, 26, 'o texto diz', { c: C.ink, size: 13 }) + arr([[65, 38], [65, 50]])
+    + speech(18, 54, 94, 26) + lbl(65, 72, 'por quê?', { size: 15, fill: C.red }) + arr([[65, 94], [65, 104]])
+    + box(6, 108, 118, 26, 'liga ao que sei', { c: C.pen, size: 13, fill: C.pen }),
+    'A pergunta por quê liga a frase ao que você já sabe', 130, 140),
+  // each question adds a new hook to the idea
+  ganchosPergunta: () => {
+    let s = box(70, 54, 60, 30, 'ideia', { c: C.ink, size: 15 });
+    const ends = [[34, 26, 'por quê?'], [166, 26, 'veio antes'], [34, 116, 'onde uso'], [166, 116, 'o detalhe']];
+    ends.forEach(([x, y, t]) => {
+      const sx = x < 100 ? 70 : 130, sy = y < 70 ? 58 : 80;
+      s += L(sx, sy, x, y + (y < 70 ? 8 : -8), { ...PEN, strokeWidth: 1.4 }) + Pa(`M${x} ${y + (y < 70 ? 8 : -8)} q0 ${y < 70 ? -8 : 8} 6 ${y < 70 ? -8 : 8}`, { ...PEN, strokeWidth: 1.4 })
+        + lbl(x, y + (y < 70 ? -2 : 12), t, { size: 13, fill: C.pen });
+    });
+    return svg(s + lbl(100, 146, 'mais ganchos, mais caminhos de volta', { size: 12, fill: GR }), 'Cada pergunta cria um gancho novo na ideia');
+  },
+  // spell the new term once, through the sound route (narrow)
+  soletrar: () => {
+    let s = '';
+    ['hi', 'po', 'cam', 'po'].forEach((t, i) => { const x = 6 + i * 30;
+      s += box(x, 40, 28, 28, t, { c: C.pen, size: 14, fill: C.pen }) + Pa(`M${x + 8} ${32} Q${x + 14} ${24} ${x + 20} ${32}`, { ...RED, strokeWidth: 1.2 }) + Pa(`M${x + 5} ${24} Q${x + 14} ${12} ${x + 23} ${24}`, { ...RED, strokeWidth: 1.2 }); });
+    return svg(s + lbl(65, 92, 'uma vez, devagar', { size: 13, fill: C.ink }), 'Soletrar o termo novo uma vez: hi-po-cam-po', 130, 100);
+  },
+  // the second-encounter rule: read, mark on return, card at the end
+  segundoEncontro: () => {
+    let s = '';
+    [34, 100, 166].forEach((x, i) => {
+      if (i < 2) { s += R(x - 24, 12, 48, 58, { strokeWidth: 1.4, ...WHITE }); [22, 32, 52, 62].forEach(y => { s += L(x - 18, y, x + 18, y, { stroke: LG, strokeWidth: 2.2, roughness: 0.4 }); });
+        s += L(x - 12, 42, x + 12, 42, { stroke: C.pen, strokeWidth: 3.4, roughness: 0.4 }) + (i === 1 ? E(x, 42, 34, 14, { ...RED, strokeWidth: 1.4 }) : ''); }
+      else s += R(x - 28, 20, 56, 40, { strokeWidth: 1.4, ...WHITE }) + L(x - 28, 28, x + 28, 28, { ...RED, strokeWidth: 1 }) + L(x - 20, 40, x + 20, 40, { stroke: C.pen, strokeWidth: 3, roughness: 0.4 }) + L(x - 20, 50, x + 14, 50, { stroke: LG, strokeWidth: 2.2, roughness: 0.4 });
+      if (i < 2) s += arr([[x + 28, 42], [x + 38, 42]], { stroke: C.graf });
+    });
+    s += lbl(34, 88, 'lê normal', { size: 13, fill: C.ink }) + lbl(100, 88, 'marca', { size: 13, fill: C.red }) + lbl(166, 88, 'vira cartão', { size: 13, fill: C.pen })
+      + lbl(34, 104, '1ª vez', { size: 12, fill: GR }) + lbl(100, 104, '2ª vez', { size: 12, fill: GR }) + lbl(166, 104, 'fim da sessão', { size: 12, fill: GR })
+      + lbl(100, 136, '5 a 10 cartões por dia', { size: 13, fill: C.pen });
+    return svg(s, 'Regra do segundo encontro: lê normal, marca na volta, vira cartão no fim');
+  },
+  // a word read in a hurry leaves a blurred trace; spelled once, a sharp one
+  tracoBorrado: () => {
+    let s = '';
+    [[-2, -1], [2, 1], [0, 2], [1, -2]].forEach(([dx, dy]) => { s += lbl(84 + dx, 44 + dy, 'hipocampo', { size: 22, fill: '#B5B0AA' }); });
+    s += lbl(84, 44, 'hipocampo', { size: 22, fill: '#8E8984' }) + lbl(84, 66, 'às pressas: borrão', { size: 13, fill: C.red }) + cross(178, 38, 0.9);
+    s += lbl(84, 108, 'hi·po·cam·po', { size: 22, fill: C.pen }) + lbl(84, 130, 'soletrada uma vez', { size: 13, fill: C.pen }) + check(178, 104, 0.9);
+    return svg(s, 'A palavra lida às pressas fica borrada; soletrada uma vez, fica nítida');
+  },
+  // ---------- chapter 8: worked examples placed between "Como fazer" and "Por que funciona" ----------
+  // E4: one gear per kind of text
+  marchasExemplo: () => {
+    const it = [['fórmula', '1ª memorizar'], ['cap. da prova', '2ª aprender'], ['romance', '3ª entender'], ['notícia', '4ª inspecionar'], ['um telefone', '5ª varrer']];
+    let s = '';
+    it.forEach(([a, b], i) => {
+      const x = 42 + i * 84;
+      if (i === 0) s += box(x - 30, 22, 60, 40, 'a² + b²', { c: C.ink, size: 15 });
+      if (i === 1) s += bookC(x - 18, 18, 36, 48, { t: 'P', size: 18 });
+      if (i === 2) s += bookO(x, 26, 66);
+      if (i === 3) s += R(x - 28, 18, 56, 48, { strokeWidth: 1.4, ...WHITE }) + L(x - 22, 27, x + 22, 27, { stroke: C.ink, strokeWidth: 3.4, roughness: 0.4 }) + R(x - 22, 34, 20, 16, { strokeWidth: 1, ...HG }) + [36, 44, 52, 58].map(y => L(x + 2, y, x + 22, y, { stroke: LG, strokeWidth: 2, roughness: 0.4 })).join('');
+      if (i === 4) s += [22, 32, 42, 52, 62].map(y => L(x - 26, y, x + 10, y, { stroke: y === 42 ? C.pen : LG, strokeWidth: y === 42 ? 3.2 : 2, roughness: 0.4 })).join('') + Ci(x + 16, 40, 22, { strokeWidth: 1.6 }) + L(x + 24, 48, x + 32, 58, { strokeWidth: 2.6 });
+      s += Ci(x, 84, 24, { ...PEN, strokeWidth: 1.5, ...WHITE }) + lbl(x, 89, b.slice(0, 2), { size: 13, fill: C.pen })
+        + lbl(x, 114, a, { size: 13, fill: C.ink }) + lbl(x, 129, b.slice(3), { size: 12, fill: GR });
+    });
+    return svg(s, 'Uma marcha para cada texto: fórmula na 1ª, capítulo da prova na 2ª, romance na 3ª, notícia na 4ª, procurar um telefone na 5ª', 420, 136);
+  },
+  // E5: slips per block as a thermometer
+  blocosFugas: () => {
+    const row = (y, w, ticks, c) => R(70, y, w, 20, { strokeWidth: 1.3, ...hatch('#C9C4BE', 6) }) + ticks.map(t => L(70 + t, y - 5, 70 + t, y + 25, { stroke: C.red, strokeWidth: 2.2 })).join('');
+    return svg(lbl(210, 12, 'fugas por bloco: o seu termômetro', { size: 13, fill: GR })
+      + lbl(60, 40, '40 min', { size: 13, fill: C.ink, anchor: 'end' }) + row(26, 220, [26, 70, 104, 140, 168, 200])
+      + lbl(302, 34, '6 fugas:', { size: 13, fill: C.red, anchor: 'start' }) + lbl(302, 49, 'encurte o bloco', { size: 13, fill: C.red, anchor: 'start' })
+      + lbl(60, 90, '25 min', { size: 13, fill: C.ink, anchor: 'end' }) + row(76, 138, [52, 118])
+      + lbl(302, 91, '2 fugas', { size: 13, fill: C.pen, anchor: 'start' }) + check(366, 86, 0.8),
+      'Seis fugas num bloco de 40 minutos: encurte o bloco; duas num bloco de 25, tudo bem', 420, 110);
+  },
+  // E6: read the idea, see the scene, doodle it in ten seconds
+  cenaRabisco: () => {
+    let s = R(10, 14, 120, 80, { strokeWidth: 1.4, ...WHITE }) + [26, 36, 74, 84].map(y => L(20, y, 120, y, { stroke: LG, strokeWidth: 2.2, roughness: 0.4 })).join('')
+      + lbl(70, 52, 'o coração bombeia', { size: 12, fill: C.pen }) + lbl(70, 65, 'o sangue', { size: 12, fill: C.pen });
+    s += arr([[134, 54], [148, 54]], { stroke: C.graf }) + thought(210, 50, 112, 74) + heart(210, 50, 1.5)
+      + arr([[188, 38], [194, 52]], { stroke: C.red }) + arr([[226, 52], [236, 36]], { stroke: C.red }) + arr([[218, 66], [240, 70]], { stroke: C.pen });
+    s += arr([[272, 54], [286, 54]], { stroke: C.graf }) + R(294, 14, 114, 80, { strokeWidth: 1.4, ...WHITE }) + [306, 322, 338, 354, 370, 386, 402].map(x => Ci(x, 14, 6, { strokeWidth: 1 })).join('')
+      + Pa('M340 62 Q326 52 330 42 Q334 34 342 40 Q350 34 354 42 Q358 52 340 62 Z', { ...RED, strokeWidth: 1.6 }) + arr([[358, 48], [386, 38]], { stroke: C.ink }) + arr([[318, 74], [332, 60]], { stroke: C.ink }) + clock(390, 76, 18, -90, 0);
+    s += lbl(70, 116, 'lê a ideia', { size: 13, fill: C.ink }) + lbl(210, 116, 'vê a cena', { size: 13, fill: C.ink }) + lbl(351, 116, 'rabisca em 10 s', { size: 13, fill: C.pen });
+    return svg(s, 'Lê a ideia, vê a cena na cabeça e rabisca em dez segundos', 420, 124);
+  },
+  // E7: silent first, understand, then say it slowly; in public only the mouth
+  vozPassos: () => {
+    let s = '';
+    const caps = [['lê em silêncio', C.ink], ['entende', C.ink], ['diz devagar', C.pen], ['em público:', C.ink]];
+    caps.forEach(([t, c], i) => { const x = 52 + i * 105; s += lbl(x, 108, t, { size: 13, fill: c }); if (i < 3) s += arr([[x + 40, 46], [x + 62, 46]], { stroke: C.graf }); });
+    s += lbl(367, 122, 'só a boca', { size: 13, fill: C.ink });
+    s += eye(36, 40, 30) + L(20, 66, 84, 66, { stroke: C.pen, strokeWidth: 3.2, roughness: 0.4 });
+    s += bulb(157, 52, 1.3);
+    s += speech(226, 22, 70, 38) + L(236, 40, 286, 40, { stroke: C.pen, strokeWidth: 3.2, roughness: 0.4 }) + headP(238, 98, 0.32);
+    s += headP(352, 98, 0.6) + Pa('M384 70 Q389 73 384 76', { ...RED, strokeWidth: 1.6 }) + dash(Pa('M394 64 Q402 73 394 82', { stroke: LG, strokeWidth: 1.4 }), '2 3') + cross(404, 56, 0.6);
+    return svg(s, 'Lê em silêncio, entende, diz devagar; em público, só articula com a boca', 420, 128);
+  },
+  // E8: one sentence, three short questions answered in the margin
+  porqueExemplo: () => svg(
+    box(8, 36, 132, 52, '', { c: C.ink }) + lbl(74, 56, 'Dormir depois de', { size: 13, fill: C.ink }) + lbl(74, 74, 'estudar ajuda.', { size: 13, fill: C.ink })
+    + arr([[144, 50], [168, 22]]) + arr([[144, 62], [168, 62]]) + arr([[144, 74], [168, 102]])
+    + R(172, 8, 240, 28, { strokeWidth: 1.3, ...WHITE, stroke: C.pen }) + lbl(180, 27, 'por quê? o sono reprisa o que entrou', { size: 13, fill: C.pen, anchor: 'start' })
+    + R(172, 48, 240, 28, { strokeWidth: 1.3, ...WHITE, stroke: C.pen }) + lbl(180, 67, 'liga a quê? consolidação, cap. 3', { size: 13, fill: C.pen, anchor: 'start' })
+    + R(172, 88, 240, 28, { strokeWidth: 1.3, ...WHITE, stroke: C.red }) + lbl(180, 107, 'onde uso? revisar antes de dormir', { size: 13, fill: C.red, anchor: 'start' }),
+    'Uma frase difícil e três perguntas curtas respondidas na margem', 420, 124),
+  // chapter-end recap: the six habits while reading, as a dashboard
+  painelLeitura: () => {
+    let s = lbl(210, 16, 'durante a leitura', { size: 16, fill: C.pen });
+    const t = [['escolha a marcha', 'pelo objetivo'], ['conte as fugas', 'em cada bloco'], ['veja a cena', 'e rabisque'], ['voz alta', 'só no essencial'], ['pergunte', 'e ligue à sua vida'], ['soletre o termo', 'uma vez']];
+    t.forEach(([a, b], i) => {
+      const x = 10 + (i % 3) * 136, y = 28 + Math.floor(i / 3) * 104, cx = x + 64;
+      s += R(x, y, 128, 96, { stroke: LG, strokeWidth: 1.2 }) + lbl(cx, y + 72, a, { size: 13, fill: C.ink }) + lbl(cx, y + 87, b, { size: 12, fill: GR });
+      const iy = y + 30;
+      if (i === 0) s += Ci(cx, iy - 10, 14, SOLID(C.ink)) + L(cx, iy - 4, cx, iy + 22, { strokeWidth: 2.4 }) + lbl(cx + 26, iy + 4, '3ª', { size: 15, fill: C.pen }) + R(cx - 16, iy + 22, 32, 6, { strokeWidth: 1.2, ...HG });
+      if (i === 1) s += [0, 1, 2].map(j => L(cx - 30 + j * 10, iy - 14, cx - 28 + j * 10, iy + 12, { stroke: C.red, strokeWidth: 2.2 })).join('') + R(cx + 12, iy - 18, 10, 36, { strokeWidth: 1.3, ...WHITE }) + R(cx + 14, iy, 6, 18, fillOnly(SOLID(C.red))) + Ci(cx + 17, iy + 22, 12, SOLID(C.red));
+      if (i === 2) s += R(cx - 34, iy - 20, 68, 44, { strokeWidth: 1.4, ...WHITE }) + [0, 1, 2, 3].map(j => R(cx - 28 + j * 17, iy - 17, 6, 4, SOLID(C.ink)) + R(cx - 28 + j * 17, iy + 17, 6, 4, SOLID(C.ink))).join('') + heart(cx - 8, iy, 0.9) + arr([[cx + 4, iy], [cx + 24, iy - 6]], { stroke: C.ink });
+      if (i === 3) s += speech(cx - 32, iy - 22, 64, 32) + L(cx - 22, iy - 10, cx + 22, iy - 10, { stroke: C.pen, strokeWidth: 3, roughness: 0.4 }) + L(cx - 22, iy, cx + 8, iy, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 });
+      if (i === 4) s += R(cx - 38, iy - 18, 76, 30, { strokeWidth: 1.3, ...WHITE, stroke: C.pen }) + lbl(cx, iy + 2, 'por quê?', { size: 14, fill: C.red }) + Pa(`M${cx} ${iy + 12} L${cx} ${iy + 22} q0 6 6 6 q6 0 6 -6`, { ...PEN, strokeWidth: 1.5 });
+      if (i === 5) s += ['hi', 'po', 'cam', 'po'].map((w, j) => box(cx - 50 + j * 25, iy - 12, 24, 24, w, { c: C.pen, size: 12, fill: C.pen })).join('');
+    });
+    return svg(s, 'Durante a leitura: escolha a marcha, conte as fugas, veja a cena, voz alta só no essencial, pergunte por quê e soletre o termo novo uma vez', 420, 238);
+  },
 };
 module.exports = D;

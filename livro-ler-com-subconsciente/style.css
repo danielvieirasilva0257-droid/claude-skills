@@ -341,3 +341,6 @@ li[data-cg]::after { content: ""; display: table; clear: both; }
 .cw { white-space: nowrap; }
 svg.cg-ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .draw.w110 { width: 110mm; margin: 3mm auto 4mm; }                   /* concept figure sized to fill a gap before a full-page plate */
+.ex .ex-main .draw.exf { clear: right; margin: 4mm 0 2mm; }          /* worked example of the exercise, below the sticky note */
+.ex .ex-main .draw.exs { clear: right; width: 112mm; margin: 2mm 0 1mm; }  /* same, smaller, to fit the gap left on the page */
+.ex .ex-main .draw.exq { clear: right; width: 72mm; margin: 2mm auto 1mm; }  /* a 200 x 150 sketch used as the worked example */
