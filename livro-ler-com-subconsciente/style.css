@@ -38,7 +38,7 @@
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
-  margin: 0; padding: 0 22mm; color: var(--ink); background: var(--paper);
+  margin: 0; padding: 0 22mm; width: 182mm; color: var(--ink); background: var(--paper);
   font-family: "Literata", Georgia, serif; font-size: 11.6pt; line-height: 1.62; font-weight: 400;
   hyphens: auto; -webkit-hyphens: auto; text-rendering: optimizeLegibility;
 }
@@ -101,6 +101,10 @@ h4 { font-family: var(--hand); font-weight: 700; font-size: 17pt; line-height: 1
 .epi p { font-style: italic; font-weight: 300; font-size: 13.4pt; line-height: 1.5; margin: 0 0 2mm; color: var(--ink); }
 .epi .who { font-size: 9.4pt; color: var(--ink-2); }
 .ch-open .draw { margin-top: 9mm; }
+/* the illustrated cover before this page already shows the number and the title */
+.ch-open.has-cover { padding-top: 2mm; }
+.ch-open.has-cover .cnum { display: none; }
+.ch-open.has-cover h1 { font-size: 1pt; line-height: 1; color: #fff; margin: 0 0 5mm; padding: 0; background: none; } /* invisible, but the TOC marker inside it still prints */
 
 /* the true story that opens each chapter */
 .story { margin: 0 0 1em; }
@@ -117,6 +121,7 @@ figure img { max-width: 100%; display: block; }
 figcaption { font-size: 8.6pt; line-height: 1.45; color: var(--ink-3); margin-top: 2mm; }
 
 /* ---------- sticky note and index card (the only things with shadow) ---------- */
+.pw { clear: both; padding-top: 4.5mm; margin-top: calc(1.4em - 4.5mm); break-inside: avoid; }
 .panel {
   position: relative; clear: both; margin: 1.4em 2mm 1.6em; padding: 9mm 8mm 6mm 17mm; break-inside: avoid;
   background-color: var(--card);
@@ -124,6 +129,7 @@ figcaption { font-size: 8.6pt; line-height: 1.45; color: var(--ink-3); margin-to
   box-shadow: 0 1px 2px rgba(60,50,30,.12), 0 8px 16px -8px rgba(60,50,30,.28);
   transform: rotate(-0.5deg); font-size: 10.8pt; line-height: 1.62;
 }
+.pw > .panel { margin-top: 0; }
 .panel::after { content: ""; position: absolute; top: -3.5mm; left: 50%; width: 30mm; height: 8mm; margin-left: -15mm; background: var(--bg-tape) center / 100% 100% no-repeat; transform: rotate(-2deg); }
 .panel > :last-child { margin-bottom: 0; }
 .panel p { margin-bottom: 0; }
@@ -309,3 +315,20 @@ table.full, table.wide { width: calc(100% + var(--out)); margin-right: calc(-1 *
 .letter p { font-size: 11.6pt; line-height: 1.62; }
 .letter .sign { font-family: var(--hand); font-weight: 600; font-size: 30pt; color: var(--pen); line-height: 1; margin: 5mm 0 0 62%; transform: rotate(-4deg); }
 .toc li.pre-row .tt { font-family: var(--hand); font-weight: 700; font-size: 17pt; color: var(--pen); line-height: 1.1; }
+
+/* doodles beside the text (doodles.js), each tied to a word by a pen arrow (arrows.js) */
+p[data-cg] { position: relative; display: flow-root; break-inside: avoid; }
+li[data-cg], td[data-cg], .ttl[data-cg] { position: relative; break-inside: avoid; }
+li[data-cg]::after { content: ""; display: table; clear: both; }
+.toc li[data-cg]::after { display: none; }
+.dd { float: right; width: 33mm; margin: 0.8mm calc(-0.6 * var(--out)) 1mm 6mm; line-height: 0; }
+.dd.dd-l { float: left; margin: 0.8mm 6mm 1mm calc(-0.6 * var(--out)); }
+.dd.dd-s { width: 25mm; }
+.dd.dd-i { margin-right: 0; width: 24mm; }                     /* inside a narrow column: no reach into the gutter */
+.dd.dd-m { float: none; position: absolute; left: calc(100% + 2.5mm); top: -1mm; width: 19mm; margin: 0; } /* in the outer margin, beside a table or a print sheet */
+.dd.dd-k { float: none; position: absolute; right: 2mm; top: -15mm; width: 22mm; margin: 0; } /* top corner of a print sheet, beside its title */
+.dd.dd-k.dd-s { width: 17mm; top: -20mm; right: 4mm; }     /* smaller, beside a short heading, clear of the text below */
+.epi-page .dd { width: 46mm; margin-top: -6mm; }
+.dd svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cw { white-space: nowrap; }
+svg.cg-ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }

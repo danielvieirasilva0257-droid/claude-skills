@@ -16,6 +16,18 @@ const out = process.argv[2] || path.join(dir, 'livro.pdf');
 const TITLE = 'Ler com o subconsciente';
 const S = require('./sketch.js');
 const D = require('./drawings.js');
+const DD = require('./doodles.js');   // small doodles tied to a word (<span class="dda"> + <span class="cw">)
+const drawArrows = require('./arrows.js');
+
+// Chromium prints the flow as one long strip cut into pages, so anything drawn above a box
+// that starts a page lands at the foot of the page before. The tape on each sticky note sits
+// 3.5mm above it: wrap each note in a box whose padding holds the tape.
+const wrapPanels = () => document.querySelectorAll('.panel').forEach(el => {
+  if (el.parentElement.classList.contains('pw')) return;
+  const w = document.createElement('div'); w.className = 'pw';
+  el.parentNode.insertBefore(w, el); w.appendChild(el);
+});
+
 // hand-drawn backgrounds, handed to the stylesheet as CSS variables
 const B = S.bg;
 const vars = {
@@ -44,7 +56,12 @@ const curly = html => html.split(/(<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<
 const miniWithKey = l => bm.mini(l) + '<div class="mini-key">' + String(l).split(',').map(x => +x.trim()).filter(Boolean)
   .map(n => `<span><span class="ref on">${n}</span> ${AREA[n]}</span>`).join('') + '</div>';
 const epi = n => { const e = EPI[n]; if (!e) throw new Error('missing epigraph ' + n); return curly(`<blockquote class="epi"><p>${e[0]}</p><span class="who">${e[1]}</span></blockquote>`); };
+// chapters that have an illustrated cover (capas/prontas/*capNN*): the cover carries the number and title,
+// so the opening page hides them (the TOC marker inside the h1 stays, at 1pt white)
+const capDir = path.join(dir, 'capas', 'prontas');
+const covered = new Set((fs.existsSync(capDir) ? fs.readdirSync(capDir) : []).map(f => (f.match(/cap(\d\d)/) || [])[1]).filter(Boolean).map(Number));
 const read = f => curly(fs.readFileSync(path.join(dir, 'parts', f), 'utf8'))
+  .replace(/<section class="ch-open">(\s*<div class="cnum">Cap\u00edtulo (\d+)<\/div>)/g, (m, inner, n) => covered.has(+n) ? `<section class="ch-open has-cover">${inner}` : m)
   // the sticky note floats, so it must come before the exercise text (done before MINI adds its own divs)
   .replace(/<div class="ex-main">([\s\S]*?)<\/div>(\s*)<div class="ex-side">([\s\S]*?)<\/div>/g, (m, main, sp, side) => `<div class="ex-side">${side}</div>${sp}<div class="ex-main">${main}</div>`)
   .replace(/<!--EPI:(\d+)-->/g, (m, n) => epi(+n))
@@ -58,7 +75,14 @@ const read = f => curly(fs.readFileSync(path.join(dir, 'parts', f), 'utf8'))
   .replace(/<!--EXREFS:(\d+)-->/g, (m, a) => exrefs(+a))
   .replace(/<span class="g (\w+)">([\s\S]*?)<\/span>/g, (m, k, t) => `<span class="g ${k}">${S.meter(k)}${t}</span>`)
   .replace(/<p class="lesson">([\s\S]*?)<\/p>/g, (m, t) => `<p class="lesson"><span class="hl">${t}</span></p>`)
-  .replace(/class="ref( on)?"/g, () => `class="ref r${1 + (refN++ % 3)}"`);
+  .replace(/class="ref( on)?"/g, () => `class="ref r${1 + (refN++ % 3)}"`)
+  // doodles: the paragraph that holds one becomes unbreakable, and the anchor becomes the floating drawing
+  .replace(/<(p|li|td)(\s[^>]*)?>(?=(?:(?!<\/\1>)[\s\S])*?<span class="dda")/g, (m, t, a) => `<${t}${a || ''} data-cg>`)
+  .replace(/<div class="ttl">(?=<span class="dda")/g, '<div class="ttl" data-cg>')
+  .replace(/<span class="dda" data-d="(\w+)" data-s="(\w+)"><\/span>/g, (m, d, s) => {
+    if (!DD[d]) throw new Error('missing doodle ' + d);
+    return `<span class="dd dd-${s[0]}${s.includes('s') ? ' dd-s' : ''}${s.includes('i') ? ' dd-i' : ''}">${DD[d]()}</span>`;
+  });
 let refN = 0;
 fs.writeFileSync(path.join(dir, 'cover.html'), wrap(cover.map(read).join('\n'), '<style>@page{size:A4;margin:0}</style>'));
 fs.writeFileSync(path.join(dir, 'book.html'), wrap(body.map(read).join('\n')));
@@ -74,6 +98,9 @@ const pdfOpts = file => ({ path: file, format: 'A4', printBackground: true, pref
   await p.pdf({ path: path.join(dir, 'cover.pdf'), format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
   const coverPages = Number(execFileSync('python3', ['-c', 'import sys;from pypdf import PdfReader;print(len(PdfReader(sys.argv[1]).pages))', path.join(dir, 'cover.pdf')]).toString());
   await p.goto('file://' + path.join(dir, 'book.html'), { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(wrapPanels);
+  const kinds = await p.evaluate(drawArrows);
   await p.pdf(pdfOpts(path.join(dir, 'body.pdf')));
   const map = JSON.parse(execFileSync('python3', ['-c', `
 import sys, json, re
@@ -87,11 +114,16 @@ if bad: print('WARNING markers on more than one page:', bad, file=sys.stderr)
 print(json.dumps({k: v[0] for k, v in out.items()}))
 `, path.join(dir, 'body.pdf')]).toString());
   console.log('toc', JSON.stringify(map), 'cover pages', coverPages);
+  console.log('arrows', kinds.length, JSON.stringify(kinds.reduce((o, k) => (k = k.split(':')[0], o[k] = (o[k] || 0) + 1, o), {})));
+  console.log('arrow words', kinds.filter(k => !k.startsWith('beside')).join(' | '));
   let html = fs.readFileSync(path.join(dir, 'book.html'), 'utf8');
   html = html.replace(/<span class="tp" data-p="(P\w+)"><\/span>/g, (m, k) => `<span class="tp">${map[k] || ''}</span>`);
   html = html.replace(/<span class="pm">@@P\w+@@<\/span>/g, ''); // markers only needed for the first pass
   fs.writeFileSync(path.join(dir, 'book.html'), html);
   await p.goto('file://' + path.join(dir, 'book.html'), { waitUntil: 'networkidle' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(wrapPanels);
+  await p.evaluate(drawArrows);
   await p.pdf(pdfOpts(path.join(dir, 'body.pdf')));
   await b.close();
   // Chapter covers (capas/prontas/*capNN*.jpg, 3:4 images made in Gemini) go in as unnumbered full-bleed

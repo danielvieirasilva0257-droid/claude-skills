@@ -1,0 +1,39 @@
+# phrase | doodle | side (r/l, + s = small) | words to mark (default: the whole phrase)
+Eu sou barbeiro|tesoura|r
+o subconsciente faz por você na leitura|iceberg|r|o subconsciente
+Com pressa?|ampulheta|r
+as <strong>regressões</strong>|olho|l
+contornava o traço com o dedo|dedo|r|com o dedo
+segue por duas rotas|placa|r|duas rotas
+treino de verdade|halter|ls
+dos dois hipocampos|cavalo|r|hipocampos
+andar de bicicleta|bicicleta|l
+13-cap03.html:A atenção é o portão por onde|portao|r|o portão
+tempos de corrida|cronometro|r
+pouco de beisebol|beisebol|l|beisebol
+média <strong>66 dias</strong>|calendario|r|<strong>66 dias</strong>
+listas de sílabas sem sentido|lista|r|listas de sílabas
+quem dorme depois de aprender|travesseiro|l|quem dorme
+tocar a aula enquanto você dorme|fones|r|tocar a aula
+certeza perfeita|lampada|rs
+veio no banho|chuveiro|ls|no banho
+a chave caía no prato|chave|r
+juntar numa tabela|balanca|rs|numa tabela
+lavar roupa|lavadora|rs
+uma névoa|nuvem|l
+32-cap08-a.html:<em>Guerra e paz</em>|livrao|r
+caixa de câmbio|cambio|r
+tentaram escrever tudo|lapis|l
+um caminho conhecido|casa|r
+fica a geladeira|geladeira|l|a geladeira
+jogo da memória|cartas|r
+um truque|cartola|r
+A hipnose é o caso|pendulo|l|A hipnose
+cerca de 43%|pizza|r|43%
+um ritual de início|xicara|rs|ritual de início
+voltar a escrever no dia seguinte|maquina|r|voltar a escrever
+52-cap14.html:a caminhada, as cartas|pegadas|l|a caminhada
+Antes do celular|celular|rs
+52-cap14.html:Leia como sempre, cronometrando|regua|r|cronometrando
+dobre as pontas|livro|rs
+simples e barato|luminaria|rs

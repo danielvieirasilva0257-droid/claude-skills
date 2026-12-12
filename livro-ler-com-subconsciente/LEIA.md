@@ -29,12 +29,25 @@ python3 zoom.py "Ler com o subconsciente.pdf" prev/z1 60 1 2 3   # páginas em z
 - `brainmap.js`: o mapa do cérebro (Gray 728) redesenhado a lápis de cor, com as 16 áreas numeradas (`<!--BRAINMAP-->`, `<!--MINI:a,b-->`, `<!--COVERMAP-->`, `<!--PLATE-->`).
 - `epigrafes.js`: as citações de abertura de cada capítulo (`<!--EPI:n-->`).
 - `capas/prontas/*capNN*.jpg`: capas ilustradas dos capítulos, feitas pelo Daniel no Gemini com os prompts de `capas/PROMPTS-capas-dos-capitulos.md`. O `build.js` corta cada imagem para A4 (3:4 perde uns 3% de cada lado), deixa o papel no mesmo branco do livro e põe a imagem como página inteira sem número, logo antes da primeira página do capítulo NN. Os números de página e o sumário não mudam. Para trocar uma capa, substitua o arquivo e rode o build de novo.
+- `doodles.js`: 67 desenhos pequenos a lápis (caixa de 160 × 160, traço 1,7, sementes fixas), um para cada palavra ligada por seta. Ver "Desenhos ligados ao texto" abaixo.
+- `arrows.js`: roda dentro da página antes de cada impressão e desenha, para cada palavra marcada, o sublinhado de caneta, a linha pontilhada e a seta até o desenho.
+- `tools/`: `mark.py` marca as palavras a partir das listas `callouts*.txt`; `preview-doodles.js` mostra os desenhos em grade; `bare-pages.py` conta traços por página (acha página sem desenho); `crop-words.py` recorta a região de cada palavra para conferir as setas.
 - `rough.cjs.js`: rough.js (licença MIT, em `LICENSE-roughjs.txt`).
 - `img/`: imagens de domínio público (Cajal, Gray) e a imagem enviada pelo Daniel.
 - `fonts2/`: Literata e Caveat (licença OFL).
 - `zoom.py`: gera páginas em PNG e junta lado a lado, para revisar.
 
 Todos os desenhos usam sementes fixas: o livro sai igual a cada geração.
+
+## Desenhos ligados ao texto (12/12/2026)
+
+Pedido do Daniel: ilustração em todas as páginas, com a palavra do texto ligada ao desenho por seta.
+
+- Na fonte, a palavra fica assim: `<span class="dda" data-d="tesoura" data-s="r"></span>... <span class="cw">Eu sou barbeiro</span>`. O `dda` é a âncora do desenho; o `cw`, a palavra.
+- `data-s`: `r`/`l` desenho flutuando à direita/esquerda e saindo um pouco na margem; `s` menor; `i` sem sair da coluna (cartões, colunas estreitas, post-its); `m` na margem externa, fora do texto (tabelas, folhas de imprimir); `k` no canto de cima, ao lado do título (ficha).
+- O `build.js` transforma o parágrafo (`p`, `li`, `td` ou título de post-it) em bloco que não quebra entre páginas e troca a âncora pelo SVG. O `arrows.js` mede a palavra e a **tinta** do desenho (não a caixa do SVG) e escolhe o caminho: ao lado, por cima, por baixo dentro da área do desenho, ou pela margem. A linha anda sempre no vão entre as linhas, nunca sobre letras.
+- Para marcar novas palavras: escreva `frase|desenho|lado|palavra` numa lista e rode `python3 tools/mark.py . tools/callouts3.txt` (faça cópia de `parts/` antes).
+- Conferir: `python3 tools/bare-pages.py "Ler com o subconsciente.pdf" 80` (páginas com tabela enganam a contagem; olhe a folha de contato também).
 
 ## Sumário automático
 
@@ -44,3 +57,6 @@ Cada `<h1>` de parte e de capítulo tem um marcador invisível `<span class="pm"
 
 - O Chromium corta o que passa da margem do `@page`. Por isso a margem da página é pequena (14 mm) e a coluna vem do `padding` do `body` (22 mm). Assim, desenhos e notas podem sair da coluna sem serem cortados.
 - A troca de ordem dos exercícios (post-it ao lado) roda antes dos marcadores que inserem `<div>`.
+- O Chromium imprime o livro como uma faixa contínua cortada em páginas: o que é desenhado acima de uma caixa que começa a página cai no pé da página anterior. A fita adesiva dos post-its ficava assim; por isso cada post-it ganha uma caixa externa (`.pw`) com espaço para a fita.
+- Para medir as setas na tela igual à impressão, o `body` tem largura fixa (182 mm). Sem isso, as quebras de linha mudam entre a medição e o PDF.
+- Capítulo com capa: o título fica com 1 pt e branco, não com `display: none` nem tamanho 0, senão o marcador do sumário some.

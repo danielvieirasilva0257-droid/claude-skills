@@ -1,7 +1,7 @@
 // Chapter epigraphs. Translations are ours, made from the original text;
 // sources and verification: research_notes/Livro Ler com o subconsciente/citacoes_verificadas.md
 module.exports = {
-  0: ['A maioria dessas experiências [do passado] permanece oculta à consciência e, ainda assim, produz um efeito significativo, que atesta que elas existiram.', 'Hermann Ebbinghaus, <em>Sobre a memória</em>, 1885'],
+  0: ['<span class="dda" data-d="raiz" data-s="r"></span>A maioria dessas experiências [do passado] permanece <span class="cw">oculta à consciência</span> e, ainda assim, produz um efeito significativo, que atesta que elas existiram.', 'Hermann Ebbinghaus, <em>Sobre a memória</em>, 1885'],
   1: ['Minha experiência é aquilo a que eu aceito prestar atenção. Só as coisas que eu noto dão forma à minha mente.', 'William James, <em>Princípios de psicologia</em>, 1890'],
   2: ['Nossas redes de neurônios são literalmente "recicladas" para a leitura.', 'Stanislas Dehaene, <em>Os neurônios da leitura</em>, 2009'],
   3: ['Somos aquilo que recordamos.', 'Iván Izquierdo, <em>Memória</em>, 2002'],
