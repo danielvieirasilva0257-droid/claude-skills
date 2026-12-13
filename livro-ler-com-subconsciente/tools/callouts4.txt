@@ -135,3 +135,17 @@
 33-cap09-b.html:enrolou ou travou|lacunasFala|rn|travou
 33-cap09-b.html:Só a expectativa de ensinar|expectativaEnsinar|r|a expectativa de ensinar
 33-cap09-b.html:o melhor intervalo|intervaloPrazo|l|o melhor intervalo
+# chapter 10
+34-cap10-a.html:estava sentado|mesaBanquete|r|estava sentado
+34-cap10-a.html:baralho embaralhado|baralhoCaminho|l|baralho embaralhado
+34-cap10-a.html:brigavam|imagensBrigam|r|brigavam
+34-cap10-a.html:pela barbearia|palacioBarbearia|r|pela barbearia
+34-cap10-b.html:como esqueleto|listaVsArgumento|r|como esqueleto
+34-cap10-b.html:40 sessões|quarentaSessoes|l|40 sessões
+34-cap10-b.html:imagem viva|imagemExagerada|rn|imagem viva
+34-cap10-b.html:cerca de 93%|historiaMaluca|rn|cerca de 93%
+34-cap10-b.html:sistema de navegação|navegacaoPronta|l|sistema de navegação
+34-cap10-b.html:uns 72% de acerto|palavraChave72|l|uns 72% de acerto
+34-cap10-b.html:cerca de 98%|noventaOito|rn|cerca de 98%
+34-cap10-b.html:rota lenta|rotaLentaRapida|l|rota lenta
+34-cap10-b.html:o mesmo gesto da leitura|mesmoGesto|l|o mesmo gesto

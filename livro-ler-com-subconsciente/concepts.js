@@ -1163,5 +1163,140 @@ const D = {
       + lbl(190, 140, 'prazo', { size: 12, fill: GR, anchor: 'end' }),
       'O melhor intervalo entre sessões é uma fração do prazo: uns 2 dias para uma semana, um mês para um ano');
   },
+  // ---------- chapter 10 ----------
+  // Simonides named the dead by remembering where each one sat
+  mesaBanquete: () => {
+    let s = E(100, 70, 120, 56, { strokeWidth: 1.6, ...hatch('#C9C4BE', 6) });
+    const seats = [[40, 70], [160, 70], [70, 34], [100, 30], [130, 34], [70, 106], [100, 110], [130, 106]];
+    seats.forEach(([x, y], i) => { s += Ci(x, y, 16, { strokeWidth: 1.3, ...(i === 2 ? HB : WHITE), stroke: i === 2 ? C.pen : C.ink }); });
+    s += arr([[22, 18], [58, 28]], { stroke: C.pen }) + lbl(20, 14, 'Escopas', { size: 13, fill: C.pen, anchor: 'start' })
+      + lbl(100, 142, 'lembrou cada um pelo lugar', { size: 13, fill: C.ink });
+    return svg(s, 'Simônides reconheceu os convidados pelo lugar onde cada um estava sentado');
+  },
+  // Foer: a shuffled deck laid along a known path
+  baralhoCaminho: () => {
+    const cardS = (x, y, t, c) => R(x, y, 22, 30, { strokeWidth: 1.3, ...WHITE }) + lbl(x + 11, y + 20, t, { size: 13, fill: c });
+    return svg(dash(Cv([[14, 124], [40, 96], [82, 104], [118, 70], [160, 80], [186, 36]], { ...PEN, strokeWidth: 1.4 }), '4 4')
+      + cardS(28, 72, '7♥', C.red) + cardS(72, 76, 'K♠', C.ink) + cardS(110, 38, '2♦', C.red) + cardS(160, 46, 'A♣', C.ink)
+      + R(6, 112, 18, 18, { strokeWidth: 1.3 }) + lbl(15, 144, 'porta', { size: 12, fill: GR }) + lbl(124, 144, '52 cartas em 1 min 40 s', { size: 12, fill: C.pen }),
+      'Cada carta do baralho deixada numa parada de um caminho conhecido');
+  },
+  // Shereshevsky: every word turned into images that fought each other
+  imagensBrigam: () => svg(
+    box(10, 56, 56, 26, 'poema', { c: C.ink, size: 14 }) + arr([[70, 69], [88, 69]], { stroke: C.graf })
+    + Ci(116, 40, 24, { strokeWidth: 1.4, ...HR }) + Pg([[140, 20], [160, 52], [124, 56]], { strokeWidth: 1.4, ...HB }) + R(150, 66, 30, 22, { strokeWidth: 1.4, ...HG })
+    + Pa('M100 92 Q114 74 128 92 Q142 110 156 92', { ...RED, strokeWidth: 1.6 }) + E(176, 36, 22, 14, { strokeWidth: 1.3, ...HB }) + Pl([[104, 68], [114, 62], [110, 74], [122, 70]], { stroke: C.red, strokeWidth: 1.5 })
+    + lbl(140, 124, 'tudo vira imagem', { size: 13, fill: C.ink }) + lbl(140, 140, 'e o sentido some', { size: 13, fill: C.red }),
+    'Para Shereshevsky, cada palavra virava imagem, e as imagens brigavam com o sentido'),
+  // a first memory palace in the barbershop
+  palacioBarbearia: () => {
+    const stops = [[24, 120, 'porta'], [40, 64, 'espera'], [100, 96, 'cadeira'], [150, 46, 'espelho'], [178, 108, 'bancada']];
+    let s = R(8, 18, 184, 116, { strokeWidth: 1.5 }) + R(16, 126, 18, 8, { strokeWidth: 1.2, ...WHITE })
+      + R(28, 54, 28, 14, { strokeWidth: 1.2, ...HG }) + R(90, 86, 22, 20, { strokeWidth: 1.2, ...HB }) + R(138, 24, 30, 8, { strokeWidth: 1.2, ...hatch(C.azul, 3) }) + R(164, 96, 24, 14, { strokeWidth: 1.2, ...HG });
+    s += dash(Pl(stops.map(([x, y]) => [x, y]), { ...RED, strokeWidth: 1.3 }), '4 3');
+    stops.forEach(([x, y, t], i) => { s += Ci(x, y, 14, { ...PEN, strokeWidth: 1.3, ...WHITE }) + lbl(x, y + 4, String(i + 1), { size: 11, fill: C.pen })
+      + lbl(x + (i === 4 ? -2 : 0), y + (i === 0 || i === 2 || i === 4 ? -12 : 20), t, { size: 12, fill: C.ink, anchor: i === 4 ? 'end' : 'middle' }); });
+    return svg(s, 'Um palácio da memória na barbearia: porta, espera, cadeira, espelho, bancada', 200, 140);
+  },
+  // champions' techniques: great for lists, only a skeleton for arguments
+  listaVsArgumento: () => {
+    let s = lbl(50, 16, 'lista', { size: 14, fill: C.pen }) + lbl(150, 16, 'argumento', { size: 14, fill: C.ink });
+    [30, 50, 70, 90].forEach((y, i) => { s += Ci(20, y, 6, SOLID(C.pen)) + L(30, y, 74, y, { stroke: C.pen, strokeWidth: 2.4, roughness: 0.4 }); });
+    s += check(50, 114, 1) + L(100, 8, 100, 130, { stroke: LG, strokeWidth: 1 });
+    s += box(126, 26, 48, 18, '', { c: C.ink }) + [116, 150, 184].map(x => L(150, 44, x, 64, { strokeWidth: 1.2 }) + dash(R(x - 13, 64, 26, 16, { strokeWidth: 1.1, stroke: GR }), '3 3')).join('')
+      + lbl(150, 104, 'só o esqueleto', { size: 12, fill: GR }) + lbl(150, 120, 'o sentido vem', { size: 12, fill: C.red }) + lbl(150, 134, 'de explicar', { size: 12, fill: C.red });
+    return svg(s, 'As técnicas de campeão servem para listas; para argumentos, só dão o esqueleto');
+  },
+  // 40 sessions of 30 minutes in six weeks: ordinary people near the athletes
+  quarentaSessoes: () => {
+    let s = '';
+    for (let w = 0; w < 6; w++) for (let d = 0; d < 7; d++) { const on = w * 7 + d < 42 && d !== 6; s += R(10 + d * 13, 14 + w * 13, 11, 11, { strokeWidth: 0.9, ...(on ? HB : WHITE), stroke: on ? C.pen : LG }); }
+    s += lbl(54, 104, '40 × 30 min', { size: 13, fill: C.pen }) + lbl(54, 120, 'em 6 semanas', { size: 12, fill: GR });
+    s += Pl([[112, 110], [112, 20]], { strokeWidth: 1.2 }) + Cv([[114, 100], [140, 70], [170, 40], [192, 34]], { ...PEN, strokeWidth: 1.8 }) + dash(L(112, 28, 194, 28, { ...RED, strokeWidth: 1.2 }), '4 3')
+      + lbl(194, 22, 'atletas', { size: 12, fill: C.red, anchor: 'end' }) + lbl(150, 126, 'pessoas comuns', { size: 12, fill: C.pen }) + lbl(150, 140, 'chegam perto', { size: 12, fill: C.pen });
+    return svg(s, 'Quarenta sessões de meia hora em seis semanas levaram pessoas comuns perto dos atletas de memória');
+  },
+  // a vivid, exaggerated, moving image (narrow)
+  imagemExagerada: () => svg(
+    E(20, 46, 14, 18, { strokeWidth: 1.2 }) + lbl(20, 74, 'sem graça', { size: 11, fill: GR })
+    + E(74, 50, 58, 74, { strokeWidth: 1.8, ...hatch('#E8D9C9', 5) }) + Pl([[60, 30], [70, 42], [62, 52], [74, 64], [68, 76]], { stroke: C.red, strokeWidth: 1.8 })
+    + [[110, 30], [116, 50], [110, 70]].map(([x, y]) => L(x, y, x + 12, y, { stroke: C.pen, strokeWidth: 1.6 })).join('')
+    + lbl(80, 108, 'gigante, rachando', { size: 12, fill: C.pen }),
+    'Uma imagem viva e exagerada: o ovo gigante rachando na porta', 130, 116),
+  // linking items into a crazy story: 93% against 13% (narrow)
+  historiaMaluca: () => svg(
+    L(8, 92, 122, 92, { strokeWidth: 1.4 }) + R(24, 22, 30, 70, { strokeWidth: 1.3, ...HB }) + R(78, 82, 30, 10, { strokeWidth: 1.3, ...HG })
+    + lbl(39, 16, '93%', { size: 14, fill: C.pen }) + lbl(93, 76, '13%', { size: 14, fill: C.ink })
+    + lbl(39, 108, 'história', { size: 12, fill: C.pen }) + lbl(93, 108, 'solta', { size: 12, fill: C.ink }),
+    'Quem ligou as palavras numa história lembrou 93%; sem história, 13%', 130, 114),
+  // the palace hangs each item on a navigation system you already own
+  navegacaoPronta: () => {
+    const pin = (x, y, c) => Pa(`M${x} ${y} Q${x - 10} ${y - 12} ${x - 8} ${y - 20} Q${x - 4} ${y - 28} ${x} ${y - 28} Q${x + 4} ${y - 28} ${x + 8} ${y - 20} Q${x + 10} ${y - 12} ${x} ${y} Z`, { strokeWidth: 1.3, ...SOLID(c) }) + Ci(x, y - 19, 6, SOLID('#fff'));
+    let s = Pl([[10, 116], [60, 84], [100, 102], [150, 62], [190, 76]], { stroke: LG, strokeWidth: 6, roughness: 0.6 }) + Pl([[10, 116], [60, 84], [100, 102], [150, 62], [190, 76]], { stroke: '#fff', strokeWidth: 1.4, roughness: 0.6 });
+    s += pin(60, 80, C.pen) + pin(100, 98, C.red) + pin(150, 58, C.pen)
+      + card(36, 14, 46, 26, { t: 'ovo', size: 13 }) + L(59, 40, 60, 50, { strokeWidth: 1 }) + card(122, 10, 54, 26, { t: 'leite', size: 13 }) + L(149, 36, 150, 28, { strokeWidth: 1 })
+      + lbl(100, 142, 'o mapa já está pronto na cabeça', { size: 13, fill: C.pen });
+    return svg(s, 'O palácio pendura cada item num sistema de navegação que você já tem pronto');
+  },
+  // E15 example: gist sounds like "giz" -> a teacher sums up the book in one chalk stroke
+  gistGiz: () => svg(
+    box(10, 30, 70, 34, 'gist', { c: C.pen, size: 18, fill: C.pen }) + lbl(45, 84, 'a essência', { size: 13, fill: GR })
+    + arr([[84, 46], [108, 46]], { stroke: C.graf }) + lbl(96, 36, 'soa', { size: 11, fill: GR })
+    + box(112, 30, 70, 34, 'giz', { c: C.ink, size: 18 }) + arr([[186, 46], [210, 46]], { stroke: C.graf })
+    + R(218, 10, 130, 72, { strokeWidth: 1.6, ...hatch('#3E4A44', 7, -30) }) + R(222, 14, 122, 64, fillOnly(SOLID('#4A5650'))) + Pa('M236 60 Q280 30 330 34', { stroke: '#fff', strokeWidth: 3 })
+    + bookC(256, 88, 34, 24, { h: HB }) + fig(374, 116, 0.9, 'point')
+    + lbl(296, 126, 'o livro inteiro num risco de giz', { size: 13, fill: C.pen }),
+    'Gist soa como giz: um professor resume o livro inteiro num risco de giz', 420, 132),
+  // the keyword method: 72% against 46%
+  palavraChave72: () => svg(
+    L(10, 112, 190, 112, { strokeWidth: 1.4 }) + R(40, 34, 36, 78, { strokeWidth: 1.4, ...HB }) + R(124, 62, 36, 50, { strokeWidth: 1.4, ...HG })
+    + lbl(58, 28, '72%', { size: 16, fill: C.pen }) + lbl(142, 56, '46%', { size: 16, fill: C.ink })
+    + lbl(58, 130, 'com imagem', { size: 13, fill: C.pen }) + lbl(142, 130, 'sem imagem', { size: 13, fill: C.ink }) + lbl(100, 146, 'palavras de russo', { size: 12, fill: GR }),
+    'Com a palavra-chave, 72% de acerto; sem ela, 46%'),
+  // E16 example: nine weeks, speed up, comprehension kept above 70%
+  cronometroProgresso: () => {
+    let s = Pl([[40, 12], [40, 96], [396, 96]], { strokeWidth: 1.4 }) + clock(18, 30, 26, -90, 60);
+    const wk = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    s += Cv(wk.map(w => [50 + w * 42, 88 - w * 3.8]), { ...PEN, strokeWidth: 2 }) + wk.map(w => Ci(50 + w * 42, 88 - w * 3.8, 6, SOLID(C.pen))).join('')
+      + dash(L(40, 40, 396, 40, { ...RED, strokeWidth: 1.2 }), '4 3') + Cv(wk.map(w => [50 + w * 42, 28 - (w % 3)]), { stroke: C.ink, strokeWidth: 1.4 })
+      + lbl(48, 52, 'mínimo: 70% de acerto', { size: 12, fill: C.red, anchor: 'start' }) + lbl(396, 18, 'acerto', { size: 12, fill: C.ink, anchor: 'end' })
+      + lbl(396, 78, 'velocidade: +50 ppm', { size: 13, fill: C.pen, anchor: 'end' }) + lbl(50, 112, 'semana 1', { size: 12, fill: GR }) + lbl(386, 112, 'semana 9', { size: 12, fill: GR, anchor: 'end' })
+      + lbl(218, 112, 'texto fácil, 10 min, 3 vezes por semana', { size: 12, fill: C.ink });
+    return svg(s, 'Nove semanas de leitura cronometrada: a velocidade sobe e o acerto fica acima de 70%', 420, 120);
+  },
+  // the slow spelling route hands the word over to the fast word-form area
+  rotaLentaRapida: () => svg(
+    lbl(10, 22, 'rota lenta', { size: 13, fill: C.red, anchor: 'start' }) + ['c', 'a', 's', 'a'].map((t, i) => box(10 + i * 26, 30, 22, 22, t, { c: C.red, size: 13, fill: C.red }) + (i < 3 ? L(32 + i * 26, 41, 36 + i * 26, 41, { stroke: C.red, strokeWidth: 1.2 }) : '')).join('')
+    + arr([[118, 41], [150, 41]], { stroke: C.red }) + bulb(170, 46, 0.7)
+    + lbl(10, 88, 'rota rápida', { size: 13, fill: C.pen, anchor: 'start' }) + box(10, 96, 100, 24, 'casa', { c: C.pen, size: 15, fill: C.pen })
+    + arr([[114, 108], [150, 108]]) + bulb(170, 112, 0.7) + lbl(100, 144, 'a repetição troca de rota', { size: 12, fill: GR }),
+    'Repetindo, a palavra sai da rota lenta de soletrar e passa à rota rápida da forma da palavra'),
+  // E17 example: count breaths 1 to 10; mind left, back to 1
+  contarRespiracao: () => {
+    let s = wave(14, 60, 300, 12, 5, { stroke: LG, strokeWidth: 1.4 });
+    for (let i = 1; i <= 6; i++) s += lbl(10 + i * 30, 36, String(i), { size: 15, fill: C.pen });
+    s += thought(244, 26, 56, 28) + lbl(244, 31, 'e o jantar?', { size: 11, fill: GR })
+      + arr([[196, 74], [120, 104], [40, 80]], { stroke: C.red }) + lbl(124, 120, 'percebeu? volta ao 1', { size: 13, fill: C.red })
+      + lbl(330, 36, '... 10', { size: 15, fill: GR }) + lbl(370, 84, '10 a 15 min', { size: 13, fill: C.ink }) + lbl(370, 100, 'por dia', { size: 13, fill: C.ink });
+    return svg(s, 'Conte as respirações de 1 a 10; percebeu que a mente saiu, volte ao 1', 420, 126);
+  },
+  // meditation and reading: the same gesture of noticing and coming back
+  mesmoGesto: () => {
+    const loop = (x, c) => Cv([[x, 40], [x + 20, 30], [x + 40, 40]], { stroke: c, strokeWidth: 1.6 }) + thought(x + 48, 22, 22, 14) + arr([[x + 44, 52], [x + 20, 64], [x, 50]], { stroke: C.red });
+    return svg(lbl(46, 96, 'respirando', { size: 13, fill: C.ink }) + wave(12, 40, 64, 6, 2, { stroke: GR }) + thought(84, 20, 22, 14) + arr([[78, 52], [46, 68], [14, 52]], { stroke: C.red })
+      + lbl(100, 50, '=', { size: 24, fill: C.ink })
+      + [30, 38, 46].map(y => L(120, y, 186, y, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 })).join('') + thought(188, 20, 20, 14) + arr([[184, 54], [152, 70], [120, 54]], { stroke: C.red })
+      + lbl(154, 96, 'lendo', { size: 13, fill: C.ink }) + lbl(100, 128, 'notar que saiu e voltar', { size: 14, fill: C.pen }),
+      'Meditar e ler pedem o mesmo gesto: notar que a mente saiu e voltar');
+  },
+  // chapter-end recap: which technique for which content
+  qualTecnica: () => {
+    let s = lbl(210, 14, 'qual técnica para quê', { size: 15, fill: C.pen });
+    const rows = [['lista, nomes, ordem', 'palácio da memória', 'E14'], ['palavra estrangeira', 'palavra-chave', 'E15'], ['inglês ainda lento', 'leitura cronometrada', 'E16'], ['mente que foge', 'atenção plena', 'E17'], ['argumento, conceito', 'explicar e lembrar', 'cap. 9']];
+    rows.forEach(([a, b, e], i) => { const y = 26 + i * 22;
+      s += R(14, y, 160, 18, { strokeWidth: 1.1, ...WHITE, stroke: LG }) + lbl(94, y + 14, a, { size: 13, fill: C.ink }) + arr([[180, y + 9], [214, y + 9]], { stroke: C.graf })
+        + R(220, y, 150, 18, { strokeWidth: 1.2, ...WHITE, stroke: i === 4 ? C.red : C.pen }) + lbl(295, y + 14, b, { size: 13, fill: i === 4 ? C.red : C.pen }) + lbl(380, y + 14, e, { size: 12, fill: GR, anchor: 'start' }); });
+    return svg(s, 'Qual técnica para cada conteúdo: palácio para listas, palavra-chave para vocabulário, leitura cronometrada para fluência, atenção plena para a divagação, explicar e lembrar para argumentos', 420, 138);
+  },
 };
 module.exports = D;
