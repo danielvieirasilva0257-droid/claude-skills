@@ -6,7 +6,7 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
 
 ## Onde está cada coisa
 
-- **Livro em PDF (108 páginas, A4, com as capas dos capítulos 1, 3, 4 e 5):** `reports/Ler com o subconsciente.pdf`
+- **Livro em PDF (119 páginas, A4, com as capas dos capítulos 1, 3, 4 e 5):** `reports/Ler com o subconsciente.pdf`
 - **Código-fonte:** branch `projeto-apostila-metaleitura`, pasta `livro-ler-com-subconsciente/` (tem um `LEIA.md` com os comandos e as armadilhas).
   https://github.com/danielvieirasilva0257-droid/claude-skills/tree/projeto-apostila-metaleitura/livro-ler-com-subconsciente
 - **As duas pesquisas de origem:**
@@ -53,6 +53,11 @@ Este arquivo guarda só o que foi feito, como foi feito e onde estão as coisas.
 11. **Título só na capa (12/12/2026, pedido do Daniel):** nos capítulos que têm capa ilustrada, o número e o nome do capítulo aparecem só na capa. A página de abertura começa direto na epígrafe.
 12. **Desenhos ligados ao texto (12/12/2026, pedido do Daniel):** "ilustração em todas as páginas, relacionada com o texto, com setas ligando palavras às ilustrações". Foram 67 desenhos pequenos a lápis (`doodles.js`), feitos com as regras da skill `svg-creation` (caixa de 160 × 160, um traço só, pontas redondas). Cada um está ligado a uma palavra: a palavra ganha um sublinhado de caneta azul e uma linha pontilhada que vai, pelo vão entre as linhas, até uma seta que entra no desenho. Exemplos: "Eu sou barbeiro" → tesoura; "o subconsciente" → iceberg; "as regressões" → olho voltando; "corações de rã" → a rã do Loewi; "a máquina ligada" → a maquininha da barbearia; "61%" → barras reler × lembrar; nas tabelas, "mito" → placa de proibido retornar e câmera (memória fotográfica); nas folhas de imprimir, gráfico, prancheta, impressora e balão de pergunta. Como montar e marcar: `LEIA.md` da branch do projeto.
 13. **Revisão:** todas as páginas em miniatura e as suspeitas em zoom. Corrigidos quadros cobrindo post-its, títulos sozinhos no pé da página, palavras sobrepostas nos desenhos e restos do tema antigo nos créditos.
+14. **Desenhos de conceito (12 e 13/12/2026, pedido do Daniel):** "quando ele fala do hipocampo, é só um desenho, nada a ver. Pega um conceito do que ele tá querendo explicar e imagina um desenho. Pode colocar 3, 4 em cada página. Não precisa desenhar por cima. Aproveita o espaço."
+   - Os desenhos que eram só um objeto viraram **conceitos** (o que o texto explica) e **exemplos resolvidos** (a conta ou o exercício feito com números). Ficam em `concepts.js`, na branch do projeto.
+   - Exemplos: no cap. 12, um anúncio de verdade lido com o checklist de compra; no cap. 13, um plano "quando-então" em três rotinas (ônibus, café, barbearia) e o caminho de 66 dias; no cap. 14, a rotina do Darwin, a meia-vida do café, a linha de base com a conta (2.000 palavras ÷ 8 min = 250 ppm; 250 × 80% = 200), o calendário de revisões, as três folhas de imprimir trabalhando juntas e como rabiscar a margem; no registro de progresso, a primeira linha preenchida como exemplo.
+   - No apêndice: ficha de como ler cada nome, modos focado e difuso, curva do esquecimento, blocos do xadrez, neurônios separados do Cajal, linha do tempo de 2.500 anos, incubação, fixação e sacada, tamanho de efeito, "cada peça testada, o pacote não", como ler uma fonte, a gravura redesenhada a lápis e os materiais do livro.
+   - Resultado: 3 a 4 desenhos por página, 119 páginas. Os capítulos 1 a 11 ficaram nas mesmas páginas da versão revisada.
 
 ## Comandos usados
 
@@ -73,6 +78,15 @@ node tools/preview-doodles.js "$PWD" prev/desenhos.png tesoura,iceberg   # grade
 python3 tools/mark.py . tools/callouts3.txt                             # marca as palavras (copie parts/ antes)
 python3 tools/bare-pages.py "Ler com o subconsciente.pdf" 80            # páginas com poucos traços
 python3 tools/crop-words.py "Ler com o subconsciente.pdf" prev/setas "Eu sou barbeiro" "61%"   # recorte em volta da palavra
+
+# desenhos de conceito: ver um desenho grande antes de pôr no livro
+node tools/preview-fig.js "$PWD" prev/fig.png linhaBaseExemplo 840
+
+# folha de contato de um trecho do PDF (páginas do PDF = página impressa + 5)
+python3 tools/sheet.py 106 114 prev/cap14.png 55
+
+# conferir que nada passa da largura (senão o Chrome encolhe o livro inteiro)
+node htmlonly.js && node tools/overflow-live.js "$PWD"    # tem de dar "overflowing 0"
 
 # depois copiar o PDF para reports/ na branch de conhecimento
 ```
@@ -98,6 +112,13 @@ python3 tools/crop-words.py "Ler com o subconsciente.pdf" prev/setas "Eu sou bar
 - **Esconder o título sem perder o sumário:** fonte de 1 pt em branco. Com `display: none` ou tamanho 0, o marcador do sumário some junto.
 - **"Todas as páginas" precisa de conferência automática:** contar traços por página acha as vazias, mas tabela engana (as linhas da tabela contam como traço). Olhe a folha de contato também. Cada desenho novo empurra o texto e pode deixar outra página vazia: confira de novo depois de cada rodada.
 - **Não use `rm` com `*`** no container: o filtro de segurança bloqueia. Gere as prévias em pastas novas.
+- **Conceito, não objeto:** um desenho que só mostra a coisa (um hipocampo, uma lupa) não ensina. Pergunte "o que o texto quer que eu entenda aqui?" e desenhe isso: um antes e depois, uma conta feita, um passo a passo. Os melhores foram os exemplos resolvidos, com os números do próprio texto.
+- **O Chrome encolhe a impressão inteira para caber o elemento mais largo.** Um desenho na margem ao lado de uma tabela mudou a escala do livro todo e a paginação de todos os capítulos. Trava: `html { min-width: 762px }` e nada passando de 762 px (conferir com `overflow-live.js`).
+- **Parágrafo com desenho nunca quebra entre páginas.** Se sobra buraco no pé da página, divida o parágrafo em dois ou diminua o desenho.
+- **Tabela grande também não quebra:** com a classe `brk` (ou `mn`, com espaço para desenho na margem) ela quebra entre linhas.
+- **Buraco no fim de seção** (antes de uma página para imprimir): encha com uma figura de exemplo resolvido, de largura inteira ou de 110 mm.
+- **Tamanho da caixa do desenho:** 200 de largura para os que ficam ao lado do texto, 130 para os da margem e das colunas estreitas, 420 para os de largura inteira. Com caixa larga demais, os rótulos saem minúsculos.
+- **Olhe cada desenho grande antes de pôr no livro:** linha passando sobre texto, rótulo cortado e símbolo que lê errado (um risco vermelho virou "proibido") só aparecem em zoom.
 
 ## Habilidades usadas
 
@@ -105,7 +126,7 @@ python3 tools/crop-words.py "Ler com o subconsciente.pdf" prev/setas "Eu sou bar
 - `skills/design/ui-ux-pro-max/SKILL.md`: tipografia, cor, contraste e revisão.
 - `skills/design/theme-factory/SKILL.md`: tema próprio ("lápis e caneta").
 - `skills/texto/humanizer/SKILL.md`: texto sem cara de IA.
-- `skills/design/svg-creation/SKILL.md`: regras dos 67 desenhos pequenos (caixa justa, um traço só, formas simples antes de caminhos livres).
+- `skills/design/svg-creation/SKILL.md`: regras dos 67 desenhos pequenos e dos desenhos de conceito (caixa justa, um traço só, formas simples antes de caminhos livres).
 - Plataforma: `anthropic-skills:pdf` (montagem do PDF) e `anthropic-skills:deep-research` (as pesquisas).
 
 ## Próximo passo (se o Daniel quiser)

@@ -16,3 +16,14 @@ Adendos datados. O mais novo fica embaixo. A skill ainda não incorpora nenhum a
 - **Seta até um SVG:** mire na tinta do desenho (`getBBox()` + `getScreenCTM()`), não na caixa do `<svg>`. O desenho quase nunca enche a caixa.
 - **Texto dentro do desenho** (rótulos como "80 dB", "reler/lembrar") só em letra de mão e curto, sem encostar em texto da página.
 
+## 13/12/2026: desenhos de conceito e exemplos resolvidos num livro em PDF
+
+- **Uso:** trocar desenhos que eram só um objeto por desenhos que explicam o conceito do texto, de 3 a 4 por página, no livro "Ler com o subconsciente". Código: branch `projeto-apostila-metaleitura`, `livro-ler-com-subconsciente/concepts.js` (com as peças de `kit.js`).
+- **Conceito, não objeto:** o desenho responde "o que o texto quer que eu entenda?". Funcionam: antes e depois, comparação lado a lado, uma conta feita com os números do texto, linha do tempo, passo a passo com setas. Um objeto solto (hipocampo, lupa, ovo) não ensina nada.
+- **Exemplo resolvido enche buraco:** quando sobra espaço no fim de uma seção, uma figura de largura inteira com o exemplo feito (a conta da taxa efetiva, a ficha preenchida, a margem rabiscada) vale mais que esticar o texto.
+- **Caixa (viewBox) pela largura impressa:** 200 para desenho ao lado do texto (44 mm), 130 para margem e coluna estreita (29 a 31 mm), 420 para largura inteira. Caixa larga demais deixa os rótulos minúsculos.
+- **Rótulo em letra de mão (Caveat):** cerca de 0,37 × tamanho por letra. Conte antes de posicionar; rótulo de duas linhas curtas cabe melhor que uma longa.
+- **Nada de linha sobre texto:** a peça pronta (por exemplo, um cartão com linhas pautadas) pode trazer linhas que passam por cima dos rótulos. Desenhe a peça sem as linhas quando for escrever dentro.
+- **Símbolo que lê errado:** um risco vermelho sobre um ícone virou "proibido". Confira cada desenho grande (prévia de 840 px) antes de pôr na página.
+- **Página impressa pelo Chrome:** o desenho mais largo da página encolhe o livro inteiro. Trave a largura mínima do `html` e confira que nada passa dela.
+
