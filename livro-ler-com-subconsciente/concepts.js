@@ -1298,5 +1298,315 @@ const D = {
         + R(220, y, 150, 18, { strokeWidth: 1.2, ...WHITE, stroke: i === 4 ? C.red : C.pen }) + lbl(295, y + 14, b, { size: 13, fill: i === 4 ? C.red : C.pen }) + lbl(380, y + 14, e, { size: 12, fill: GR, anchor: 'start' }); });
     return svg(s, 'Qual técnica para cada conteúdo: palácio para listas, palavra-chave para vocabulário, leitura cronometrada para fluência, atenção plena para a divagação, explicar e lembrar para argumentos', 420, 138);
   },
+  // ---------- chapter 11 ----------
+  // a sip of tea and the whole town comes out of the cup
+  madeleineXicara: () => {
+    const house = (x, y, w, h) => R(x, y - h, w, h, { strokeWidth: 1.2, ...WHITE }) + Pg([[x - 2, y - h], [x + w / 2, y - h - w * 0.5], [x + w + 2, y - h]], { strokeWidth: 1.2, ...HR });
+    let s = E(100, 42, 170, 70, { strokeWidth: 1.4, ...WHITE }) + Cv([[30, 64], [100, 61], [170, 64]], { stroke: GR, strokeWidth: 1 });
+    s += house(38, 64, 18, 14) + house(62, 64, 16, 20) + house(122, 64, 18, 16) + house(146, 64, 20, 12)
+      + R(88, 40, 22, 24, { strokeWidth: 1.3, ...WHITE }) + Pg([[88, 40], [99, 20], [110, 40]], { strokeWidth: 1.3, ...HB }) + L(99, 20, 99, 13, { strokeWidth: 1.2 }) + L(96, 16, 102, 16, { strokeWidth: 1.2 });
+    s += Cv([[80, 100], [74, 90], [82, 82], [78, 76]], { stroke: GR, strokeWidth: 1.2 }) + Cv([[98, 100], [104, 90], [96, 82], [100, 76]], { stroke: GR, strokeWidth: 1.2 });
+    s += E(92, 140, 128, 12, { strokeWidth: 1.4, ...WHITE }) + Pa('M56 104 L124 104 Q122 134 90 137 Q58 134 56 104 Z', { strokeWidth: 1.6, ...WHITE }) + E(90, 104, 68, 8, { strokeWidth: 1.2, ...HG })
+      + Pa('M123 110 Q138 110 134 122 Q130 130 118 128', { strokeWidth: 1.5 });
+    s += Pa('M142 138 Q140 116 158 112 Q176 116 174 138 Q158 142 142 138 Z', { strokeWidth: 1.4, ...HR }) + [146, 152, 158, 164, 170].map(x => L(158, 138, x, 119, { stroke: C.red, strokeWidth: 0.9 })).join('');
+    return svg(s, 'Um gole de chá com madeleine, e a cidade inteira sai da xícara');
+  },
+  // Proust edited the cue: stale bread, toast, biscuit, then the madeleine
+  pistaEditada: () => {
+    let s = lbl(100, 20, 'a pista, editada', { size: 13, fill: C.ink });
+    s += E(26, 62, 36, 22, { strokeWidth: 1.4, ...HG }) + [16, 26, 36].map(x => L(x - 3, 56, x + 3, 68, { strokeWidth: 1 })).join('');
+    s += Pa('M60 78 L60 54 Q60 44 74 44 Q88 44 88 54 L88 78 Z', { strokeWidth: 1.4, ...hatch('#9C9893', 3) }) + R(65, 54, 18, 20, { strokeWidth: 1, ...WHITE });
+    s += R(106, 50, 32, 24, { strokeWidth: 1.4, ...HG }) + dots([[114, 58], [122, 64], [130, 58], [118, 68], [130, 68]], 3, C.ink);
+    s += Pa('M152 76 Q150 52 170 48 Q190 52 188 76 Q170 82 152 76 Z', { strokeWidth: 1.5, ...HR }) + [158, 164, 170, 176, 182].map(x => L(170, 77, x, 54, { stroke: C.red, strokeWidth: 0.9 })).join('');
+    s += [[46, 56], [90, 103], [140, 150]].map(([a, b]) => arr([[a, 62], [b, 62]], { stroke: C.graf, len: 6 })).join('');
+    s += cross(42, 42, 0.6) + cross(90, 38, 0.6) + cross(140, 42, 0.6) + Ci(170, 63, 52, { ...RED, strokeWidth: 1.3 });
+    s += lbl(26, 100, 'pão', { size: 12, fill: C.ink }) + lbl(26, 113, 'dormido', { size: 12, fill: C.ink }) + lbl(74, 100, 'torrada', { size: 12, fill: C.ink })
+      + lbl(122, 100, 'biscoito', { size: 12, fill: C.ink }) + lbl(170, 100, 'madeleine', { size: 12, fill: C.red })
+      + lbl(26, 134, '1907', { size: 11, fill: GR }) + lbl(122, 134, '1908', { size: 11, fill: GR }) + lbl(170, 134, 'depois', { size: 11, fill: GR });
+    return svg(s, 'Nos rascunhos, a pista foi pão dormido, torrada, biscoito e só no fim a madeleine');
+  },
+  // the memory game learnt with the scent of roses
+  cartasRosa: () => {
+    let s = '';
+    [[10, 30], [44, 30], [78, 30], [112, 30], [10, 74], [44, 74], [78, 74], [112, 74]].forEach(([x, y], i) => {
+      const up = i === 1 || i === 7;
+      s += R(x, y, 28, 36, { strokeWidth: 1.3, ...(up ? WHITE : HB) }) + (up ? heart(x + 14, y + 18, 0.8) : '');
+    });
+    s += dash(Cv([[58, 66], [92, 70], [126, 74]], { ...RED, strokeWidth: 1.2 }), '3 3');
+    s += Ci(170, 62, 26, { ...RED, ...HR, strokeWidth: 1.4 }) + Cv([[164, 62], [170, 56], [176, 62], [170, 66]], { ...RED, strokeWidth: 1 }) + L(170, 75, 170, 116, { strokeWidth: 1.4 })
+      + Pa('M170 96 Q182 88 186 96 Q178 102 170 98', { strokeWidth: 1.1, ...HG });
+    s += [12, 20].map(y => Cv([[154, y + 30], [130, y + 4], [100, y + 10], [70, y], [40, y + 6]], { stroke: GR, strokeWidth: 1 })).join('');
+    s += lbl(72, 132, 'pares de cartas', { size: 13, fill: C.ink }) + lbl(170, 132, 'cheiro', { size: 13, fill: C.red }) + lbl(170, 146, 'de rosa', { size: 13, fill: C.red });
+    return svg(s, 'Um jogo da memória aprendido sentindo cheiro de rosas');
+  },
+  // the lab effect is strong; at home it is much weaker
+  labVsCasa: () => {
+    let s = bed(10, 78, 72, { zzz: false }) + R(54, 14, 34, 24, { strokeWidth: 1.4, ...WHITE }) + Pl([[58, 28], [64, 28], [67, 20], [71, 34], [75, 26], [84, 26]], { ...PEN, strokeWidth: 1.1 })
+      + Cv([[30, 46], [40, 36], [54, 30]], { stroke: GR, strokeWidth: 1 }) + lbl(46, 96, 'laboratório', { size: 12, fill: C.ink });
+    s += L(100, 10, 100, 96, { stroke: LG, strokeWidth: 1 });
+    s += bed(112, 78, 72, { zzz: false }) + R(156, 16, 26, 22, { strokeWidth: 1.3, ...WHITE }) + L(169, 16, 169, 38, { strokeWidth: 1 }) + L(156, 27, 182, 27, { strokeWidth: 1 })
+      + lbl(148, 96, 'em casa', { size: 12, fill: C.ink });
+    s += lbl(10, 122, 'lab', { size: 12, fill: C.pen, anchor: 'start' }) + R(50, 112, 136, 13, { strokeWidth: 1.3, ...HB })
+      + lbl(10, 142, 'casa', { size: 12, fill: C.ink, anchor: 'start' }) + R(50, 132, 34, 13, { strokeWidth: 1.3, ...HG }) + lbl(92, 143, 'bem menor', { size: 11, fill: GR, anchor: 'start' });
+    return svg(s, 'No laboratório o efeito do cheiro foi grande; em casa, bem menor');
+  },
+  // barbershop smell: talc and lotion bring back the high chair and dad waiting
+  talcoInfancia: () => {
+    let s = headP(34, 148, 0.82) + thought(130, 40, 124, 62);
+    s += R(84, 40, 4, 22, { strokeWidth: 1.2 }) + R(84, 52, 24, 6, { strokeWidth: 1.2, ...HB }) + L(96, 58, 96, 64, { strokeWidth: 1.2 }) + L(88, 64, 104, 64, { strokeWidth: 1.2 })
+      + Ci(98, 34, 9, { strokeWidth: 1.2, ...WHITE }) + L(98, 38, 98, 52, { strokeWidth: 1.2 });
+    s += L(136, 58, 178, 58, { strokeWidth: 1.4 }) + L(140, 58, 140, 64, { strokeWidth: 1.2 }) + L(174, 58, 174, 64, { strokeWidth: 1.2 })
+      + Ci(156, 26, 12, { strokeWidth: 1.3, ...WHITE }) + L(156, 32, 156, 50, { strokeWidth: 1.3 }) + Pl([[156, 50], [166, 50], [166, 60]], { strokeWidth: 1.3 }) + Pl([[146, 46], [156, 38], [164, 46]], { strokeWidth: 1.2 });
+    s += R(150, 98, 20, 32, { strokeWidth: 1.4, ...WHITE }) + R(154, 90, 12, 8, { strokeWidth: 1.2, ...HG }) + L(154, 112, 166, 112, { stroke: GR, strokeWidth: 1 }) + lbl(160, 145, 'talco', { size: 11, fill: GR });
+    s += [0, 1].map(i => Cv([[146, 104 + i * 8], [132, 98 + i * 8], [116, 104 + i * 8], [100, 98 + i * 8]], { stroke: GR, strokeWidth: 1.1 })).join('');
+    return svg(s, 'O cheiro de talco na barbearia traz de volta a infância: a cadeira alta e o pai esperando');
+  },
+  // this chapter closes the reading cycle: dump, sleep, morning recall
+  cicloFecha: () => {
+    const cx = 100, cy = 80, r = 46, pt = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)];
+    const seg = (i, o) => Cv([pt(-90 + 60 * i + 10), pt(-60 + 60 * i), pt(-30 + 60 * i - 10)], o);
+    let s = [0, 1, 2].map(i => seg(i, { stroke: LG, strokeWidth: 1.6 })).join('') + seg(3, { ...PEN, strokeWidth: 2.2 }) + seg(4, { ...PEN, strokeWidth: 2.2 });
+    const end = pt(-100), pre = pt(-120);
+    s += Cv([pt(-150 + 10), pt(-120), end], { ...RED, strokeWidth: 2.2 }) + head(end[0], end[1], Math.atan2(end[1] - pre[1], end[0] - pre[0]) + 0.3, { ...RED, strokeWidth: 2 });
+    const names = [['pergunte', 0, 'middle', 0, -12], ['leia', 1, 'start', 12, 4], ['pare', 2, 'start', 12, 6], ['despeje', 3, 'middle', 0, 22], ['durma', 4, 'end', -12, 6], ['lembre', 5, 'end', -12, 4]];
+    names.forEach(([t, i, an, dx, dy]) => { const [x, y] = pt(-90 + 60 * i); const on = i >= 3;
+      s += Ci(x, y, 12, { strokeWidth: 1.3, ...(on ? HB : WHITE), stroke: on ? C.pen : GR }) + lbl(x + dx, y + dy, t, { size: 12, fill: on ? C.pen : GR, anchor: an }); });
+    s += lbl(cx, cy - 2, 'este capítulo', { size: 12, fill: GR }) + lbl(cx, cy + 14, 'fecha a volta', { size: 12, fill: C.red });
+    return svg(s, 'O ciclo de leitura: este capítulo cuida do despejo, do sono e da lembrança da manhã, e fecha a volta');
+  },
+  // the work changes hands: you close the book, the brain takes the night shift
+  trocaTurno: () => svg(
+    sun(22, 22, 7) + lbl(40, 27, 'dia', { size: 13, fill: C.ink, anchor: 'start' }) + moon(124, 22, 9) + lbl(140, 27, 'noite', { size: 13, fill: C.pen, anchor: 'start' })
+    + dash(L(100, 12, 100, 140, { stroke: LG, strokeWidth: 1 }), '3 4')
+    + fig(40, 128, 1, 'read') + lbl(44, 146, 'você fecha o livro', { size: 12, fill: C.ink })
+    + brain(150, 84, 74) + arr([[64, 80], [96, 58], [116, 70]], { stroke: C.red }) + lbl(150, 128, 'o cérebro', { size: 12, fill: C.pen }) + lbl(150, 142, 'assume o turno', { size: 12, fill: C.pen }),
+    'O trabalho muda de mãos: você fecha o livro e o cérebro assume o turno da noite'),
+
+  // E18: look far away, at a tree, for 5 to 10 minutes (narrow)
+  olharLonge: () => svg(
+    lbl(65, 14, 'olhar longe', { size: 12, fill: C.pen }) + fig(22, 96, 0.8, 'stand') + dash(L(30, 50, 96, 40, { stroke: C.pen, strokeWidth: 1.1 }), '2 4')
+    + Cv([[52, 96], [86, 72], [126, 80]], { strokeWidth: 1.3 }) + L(104, 76, 104, 56, { strokeWidth: 1.4 }) + Ci(104, 46, 24, { strokeWidth: 1.3, ...HG })
+    + lbl(96, 108, '5 a 10 min', { size: 11, fill: GR }),
+    'Na pausa, olhar longe, para uma árvore, de 5 a 10 minutos', 130, 112),
+  // E18: a pause on the phone solved 22% fewer problems, same as no pause (narrow)
+  pausaCelular22: () => svg(
+    L(6, 84, 124, 84, { strokeWidth: 1.3 }) + R(12, 28, 24, 56, { strokeWidth: 1.3, ...HB }) + R(52, 46, 24, 38, { strokeWidth: 1.3, ...HG }) + R(92, 46, 24, 38, { strokeWidth: 1.3, ...HG })
+    + lbl(64, 40, '−22%', { size: 12, fill: C.red }) + lbl(84, 64, '=', { size: 16, fill: C.ink })
+    + lbl(24, 98, 'sem tela', { size: 10, fill: C.pen }) + lbl(64, 98, 'celular', { size: 10, fill: C.ink }) + lbl(104, 98, 'sem pausa', { size: 10, fill: C.ink }),
+    'Pausa no celular: 22% menos problemas resolvidos, igual a não fazer pausa', 130, 108),
+  // E18: one goal per walk: rest or ideas (narrow)
+  doisPasseios: () => svg(
+    lbl(26, 12, 'descansar', { size: 11, fill: C.ink }) + lbl(104, 12, 'ideias', { size: 11, fill: C.pen })
+    + L(26, 38, 26, 28, { strokeWidth: 1.3 }) + Ci(26, 26, 18, { strokeWidth: 1.2, ...HG }) + bulb(104, 34, 0.6) + qm(122, 34, 0.5, { stroke: C.pen })
+    + Cv([[65, 104], [64, 84], [44, 66], [28, 48]], { stroke: LG, strokeWidth: 5 }) + Cv([[65, 104], [66, 84], [86, 66], [102, 50]], { stroke: LG, strokeWidth: 5 })
+    + fig(65, 106, 0.42, 'walk'),
+    'Na caminhada, um objetivo só: descansar ou gerar ideias', 130, 112),
+  // nothing on top of what just came in: fresh ink smudges if you pile more on it
+  semNadaPorCima: () => {
+    const page = (x, y, ink) => R(x, y, 60, 76, { strokeWidth: 1.4, ...WHITE }) + [14, 26, 38, 50].map(v => L(x + 8, y + v, x + 50, y + v, { stroke: ink, strokeWidth: 2, roughness: 0.5 })).join('');
+    let s = page(12, 24, C.pen) + R(30, 42, 60, 76, { strokeWidth: 1.4, ...WHITE }) + [16, 30, 44].map(v => Cv([[38, 42 + v], [56, 40 + v], [72, 46 + v], [82, 42 + v]], { stroke: C.azul, strokeWidth: 3 })).join('')
+      + cross(84, 30, 0.9) + lbl(50, 136, 'mais coisa por cima:', { size: 12, fill: C.red }) + lbl(50, 150, 'borra', { size: 12, fill: C.red });
+    s += L(104, 14, 104, 140, { stroke: LG, strokeWidth: 1 });
+    s += page(126, 24, C.pen) + clock(176, 20, 22, -90, 60) + check(156, 116, 1) + lbl(156, 136, 'pausa: a tinta seca', { size: 12, fill: C.pen });
+    return svg(s, 'Sem nada por cima, o que acabou de entrar seca e fica; com mais coisa por cima, borra', 200, 154);
+  },
+
+  // E19: read in the morning, train in the afternoon (narrow)
+  manhaTarde: () => svg(
+    L(8, 72, 122, 72, { strokeWidth: 1.3 }) + sun(26, 18, 6) + bookC(14, 36, 24, 30) + L(26, 68, 26, 76, { strokeWidth: 1.3 })
+    + Ci(88, 56, 18, { strokeWidth: 1.3 }) + Ci(114, 56, 18, { strokeWidth: 1.3 }) + Pl([[88, 56], [98, 42], [114, 56]], { strokeWidth: 1.3 }) + L(98, 42, 110, 40, { strokeWidth: 1.3 }) + L(100, 68, 100, 76, { strokeWidth: 1.3 })
+    + dash(arr([[34, 84], [64, 92], [94, 84]], { stroke: C.red, strokeWidth: 1.2 }), '3 3')
+    + lbl(26, 106, 'manhã', { size: 11, fill: C.ink }) + lbl(100, 106, 'tarde', { size: 11, fill: C.pen }),
+    'Leu de manhã, treine à tarde, algumas horas depois', 130, 112),
+  // E19: no reading during hard exercise (narrow)
+  bikeLivro: () => svg(
+    Ci(32, 84, 30, { strokeWidth: 1.4 }) + Ci(92, 84, 30, { strokeWidth: 1.4 }) + Pl([[32, 84], [54, 60], [92, 84]], { strokeWidth: 1.4 }) + L(54, 60, 80, 58, { strokeWidth: 1.4 }) + L(80, 58, 84, 50, { strokeWidth: 1.4 })
+    + Ci(58, 22, 14, { strokeWidth: 1.5, ...WHITE }) + L(58, 29, 54, 56, { strokeWidth: 1.5 }) + Pl([[56, 36], [70, 34], [76, 28]], { strokeWidth: 1.4 })
+    + R(72, 18, 20, 16, { strokeWidth: 1.3, ...HB }) + cross(108, 22, 1.1),
+    'Não leia nem decore durante o exercício intenso', 130, 108),
+  // E19: only two times were ever tested (straight after and four hours after)
+  duasMarcas: () => {
+    let s = lbl(100, 18, 'só 2 horários testados', { size: 13, fill: C.pen }) + arr([[12, 84], [190, 84]], { stroke: C.graf, strokeWidth: 1.4 });
+    s += bookC(12, 46, 20, 26) + flag(42, 84, 1) + flag(150, 84, 1)
+      + qm(80, 70, 0.7, { stroke: GR }) + qm(112, 70, 0.7, { stroke: GR }) + qm(178, 70, 0.7, { stroke: GR });
+    s += lbl(42, 102, 'logo depois', { size: 12, fill: C.ink }) + lbl(150, 102, '4 h depois', { size: 12, fill: C.ink })
+      + lbl(42, 120, 'não ajudou', { size: 12, fill: GR }) + check(140, 116, 0.9) + lbl(162, 121, 'ajudou', { size: 12, fill: C.pen })
+      + lbl(100, 144, '1 estudo, 72 pessoas', { size: 11, fill: GR });
+    return svg(s, 'Só dois horários de exercício foram testados: logo depois e quatro horas depois', 200, 150);
+  },
+  // E20: paper under warm light, not a glowing tablet (narrow)
+  luzQuente: () => svg(
+    L(26, 2, 26, 24, { strokeWidth: 1.2 }) + Pg([[14, 24], [38, 24], [44, 38], [8, 38]], { strokeWidth: 1.4, ...HR }) + Pg([[10, 38], [42, 38], [52, 84], [0, 84]], { stroke: 'none', ...hatch('#F6D3CE', 4) })
+    + bookO(26, 62, 40) + R(80, 38, 34, 48, { strokeWidth: 1.5, ...HB }) + rays(97, 62, 28, 36, 7, -160, -20, { stroke: C.pen, strokeWidth: 1.2 }) + cross(118, 24, 0.9)
+    + lbl(26, 104, 'papel', { size: 11, fill: C.pen }) + lbl(97, 104, 'tela', { size: 11, fill: C.ink }),
+    'Na última hora, papel sob luz quente e fraca, não tela acesa', 130, 112),
+  // E20: same bedtime every night, weekend included (narrow)
+  horarioFixo: () => {
+    const ys = [42, 46, 40, 48, 44, 50, 42];
+    let s = lbl(10, 18, 'hora de deitar', { size: 11, fill: C.ink, anchor: 'start' }) + moon(116, 14, 7) + R(8, 30, 116, 28, { strokeWidth: 1.1, stroke: C.pen, ...hatch(C.azul, 6) });
+    ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].forEach((d, i) => { s += Ci(18 + i * 16, ys[i], 7, SOLID(C.pen)) + lbl(18 + i * 16, 76, d, { size: 11, fill: i > 4 ? C.red : C.ink }); });
+    s += lbl(65, 96, '7 h ou mais', { size: 11, fill: C.pen }) + lbl(65, 110, 'variando 30 a 60 min', { size: 10, fill: GR });
+    return svg(s, 'Durma no horário de sempre, com pouca variação, inclusive no fim de semana', 130, 116);
+  },
+  // E20: at night the hippocampus replays the day's notes in bursts into the cortex archive
+  copiaNoturna: () => {
+    let s = moon(100, 20, 9) + R(12, 48, 50, 60, { strokeWidth: 1.4, ...WHITE }) + [0, 1, 2, 3, 4].map(i => Ci(18 + i * 10, 48, 6, { strokeWidth: 1 })).join('')
+      + [62, 74, 86, 98].map(y => Cv([[18, y], [30, y - 3], [44, y + 2], [56, y - 1]], { stroke: C.pen, strokeWidth: 1.1 })).join('')
+      + lbl(37, 126, 'hipocampo', { size: 12, fill: C.red }) + lbl(37, 140, 'rascunho do dia', { size: 11, fill: GR });
+    s += bookC(134, 38, 54, 72, { h: HB }) + lbl(162, 126, 'córtex', { size: 12, fill: C.pen }) + lbl(162, 140, 'o arquivo', { size: 11, fill: GR });
+    s += [0, 1, 2].map(i => dash(arr([[68, 62 + i * 18], [98, 54 + i * 20], [128, 62 + i * 16]], { stroke: C.red, strokeWidth: 1.4 }), '7 5')).join('')
+      + lbl(98, 44, 'reprise', { size: 11, fill: C.red });
+    return svg(s, 'No sono profundo, o hipocampo reprisa o dia em rajadas e passa a limpo no córtex');
+  },
+  // E20 example: one evening, from the last coffee to the morning recall
+  noiteExemplo: () => {
+    const tick = x => L(x, 66, x, 74, { strokeWidth: 1.3 });
+    let s = arr([[8, 70], [414, 70]], { stroke: C.graf, strokeWidth: 1.4 }) + [28, 100, 170, 238, 392].map(tick).join('');
+    s += cup(28, 58, 1) + lbl(28, 90, '14h', { size: 13, fill: C.ink }) + lbl(28, 106, 'último café', { size: 12, fill: GR });
+    s += bookO(100, 28, 52) + lbl(100, 90, '19h', { size: 13, fill: C.ink }) + lbl(100, 106, 'capítulo', { size: 12, fill: C.pen }) + lbl(100, 120, 'difícil', { size: 12, fill: C.pen });
+    s += Pg([[160, 14], [180, 14], [186, 26], [154, 26]], { strokeWidth: 1.3, ...HR }) + Pg([[156, 26], [184, 26], [194, 62], [146, 62]], { stroke: 'none', ...hatch('#F6D3CE', 4) }) + bookO(170, 44, 32)
+      + lbl(170, 90, '21h', { size: 13, fill: C.ink }) + lbl(170, 106, 'só papel,', { size: 12, fill: C.pen }) + lbl(170, 120, 'luz fraca', { size: 12, fill: C.pen });
+    s += thought(242, 34, 60, 34) + lbl(242, 40, '1 2 3', { size: 14, fill: C.pen })
+      + lbl(238, 90, '22h45', { size: 13, fill: C.ink }) + lbl(238, 106, '3 a 5 ideias', { size: 12, fill: C.pen }) + lbl(238, 120, 'de cabeça', { size: 12, fill: C.pen });
+    s += R(280, 63, 84, 14, { strokeWidth: 1.2, ...HB }) + bed(284, 56, 76, { zzz: false }) + moon(352, 18, 8)
+      + lbl(322, 90, '23h às 7h', { size: 13, fill: C.ink }) + lbl(322, 106, 'sono,', { size: 12, fill: C.pen }) + lbl(322, 120, '7 h ou mais', { size: 12, fill: C.pen });
+    s += sun(388, 30, 7) + qm(408, 44, 0.6, { stroke: C.pen })
+      + lbl(392, 90, '7h', { size: 13, fill: C.ink }) + lbl(392, 106, 'o que', { size: 12, fill: C.red }) + lbl(392, 120, 'lembro?', { size: 12, fill: C.red });
+    return svg(s, 'Uma noite de estudo: último café às 14h, capítulo difícil às 19h, só papel às 21h, 3 a 5 ideias de cabeça antes de dormir, 7 horas de sono e a recordação da manhã', 420, 126);
+  },
+
+  // E21: the nap window, 30 to 90 minutes between noon and 4 pm (narrow)
+  janelaCochilo: () => {
+    const cx = 44, cy = 56, r = 38, P = (a, rr = r) => [cx + rr * Math.cos(a * Math.PI / 180), cy + rr * Math.sin(a * Math.PI / 180)];
+    let s = Pg([[cx, cy], ...Array.from({ length: 9 }, (_, i) => P(-90 + i * 15))], { strokeWidth: 1, stroke: C.pen, ...HB }) + Ci(cx, cy, 2 * r, { strokeWidth: 1.6 });
+    for (let h = 0; h < 12; h++) { const a = -90 + h * 30; s += L(...P(a, r - 6), ...P(a, r - 1), { strokeWidth: 1.1 }); }
+    s += Ci(cx, cy, 4, SOLID(C.ink)) + lbl(cx, 13, '12h', { size: 11, fill: C.ink }) + lbl(...P(34, r + 13), '16h', { size: 11, fill: C.ink })
+      + lbl(108, 44, '30 a 90', { size: 12, fill: C.pen }) + lbl(108, 58, 'min', { size: 12, fill: C.pen }) + lbl(65, 110, 'no começo da tarde', { size: 10, fill: GR });
+    return svg(s, 'Cochilo de 30 a 90 minutos entre 12h e 16h', 130, 116);
+  },
+  // E21: a late nap steals a piece of the night (narrow)
+  cochiloRouba: () => svg(
+    lbl(26, 14, 'cochilo às 18h', { size: 10, fill: C.red }) + R(10, 22, 32, 14, { strokeWidth: 1.3, ...HR })
+    + R(10, 62, 112, 18, { strokeWidth: 1.3, ...HB }) + R(84, 62, 26, 18, { strokeWidth: 1, ...WHITE, stroke: C.red }) + dash(R(84, 62, 26, 18, { stroke: C.red, strokeWidth: 1.2 }), '3 3')
+    + arr([[44, 30], [76, 36], [94, 58]], { stroke: C.red, strokeWidth: 1.3 }) + moon(114, 44, 6)
+    + lbl(46, 98, 'sono da noite', { size: 11, fill: C.pen }) + lbl(97, 98, 'falta', { size: 11, fill: C.red }),
+    'Cochilo depois das 16h rouba um pedaço do sono da noite', 130, 108),
+  // E21: a long nap is a miniature night, with deep sleep and spindles
+  cochiloMiniNoite: () => {
+    const cyc = (x, y, w, d) => Pa(`M${x} ${y} Q${x + w / 2} ${y + d * 2} ${x + w} ${y}`, { strokeWidth: 1.6, ...PEN, ...HB });
+    let s = lbl(14, 18, 'a noite: 4 a 5 ciclos', { size: 12, fill: C.ink, anchor: 'start' }) + moon(184, 16, 8);
+    [0, 1, 2, 3, 4].forEach(i => { s += cyc(16 + i * 34, 34, 34, 24 - i * 4); });
+    s += dash(arr([[33, 66], [33, 92]], { stroke: GR, strokeWidth: 1.2 }), '3 3') + cyc(16, 100, 34, 24)
+      + lbl(66, 106, 'cochilo longo =', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(66, 122, 'um ciclo da noite,', { size: 12, fill: C.pen, anchor: 'start' })
+      + lbl(66, 138, 'com sono profundo', { size: 12, fill: GR, anchor: 'start' }) + lbl(66, 152, 'e fusos', { size: 12, fill: GR, anchor: 'start' });
+    return svg(s, 'Um cochilo longo é um ciclo da noite em miniatura, com sono profundo e fusos', 200, 156);
+  },
+  // E22: write exactly where and why you got stuck (narrow)
+  notaTravou: () => svg(
+    R(8, 12, 114, 80, { strokeWidth: 1.4, ...WHITE }) + R(50, 6, 30, 12, { strokeWidth: 1, ...HG })
+    + lbl(16, 34, 'travei: p. 43, 2º §', { size: 11, fill: C.ink, anchor: 'start' }) + lbl(16, 52, 'não sei o que é', { size: 11, fill: C.ink, anchor: 'start' })
+    + lbl(16, 70, '"custo marginal"', { size: 11, fill: C.red, anchor: 'start' }) + L(96, 106, 122, 94, { strokeWidth: 3 }) + L(92, 108, 96, 106, { stroke: C.ink, strokeWidth: 2 }),
+    'Anote onde travou e por quê: página, parágrafo e a palavra que não entrou', 130, 112),
+  // E22: the drop at the edge of sleep: the object falls, you write it down (narrow)
+  objetoCai: () => svg(
+    R(10, 22, 12, 62, { strokeWidth: 1.3, ...HG }) + R(10, 70, 58, 10, { strokeWidth: 1.3, ...HG }) + L(14, 80, 14, 96, { strokeWidth: 1.3 }) + L(64, 80, 64, 96, { strokeWidth: 1.3 })
+    + Ci(34, 34, 16, { strokeWidth: 1.5, ...WHITE }) + Cv([[30, 34], [32, 36], [34, 34]], { strokeWidth: 1 }) + L(34, 42, 40, 68, { strokeWidth: 1.6 }) + L(40, 68, 60, 68, { strokeWidth: 1.6 }) + L(60, 68, 60, 96, { strokeWidth: 1.6 })
+    + Pl([[36, 50], [72, 56], [76, 68]], { strokeWidth: 1.5 }) + Ci(78, 80, 7, { strokeWidth: 1.3 }) + L(78, 84, 78, 92, { strokeWidth: 1.3 }) + E(80, 104, 30, 7, { strokeWidth: 1.3 })
+    + lbl(104, 96, 'plim!', { size: 12, fill: C.red }) + R(94, 12, 28, 34, { strokeWidth: 1.3, ...WHITE }) + [22, 30, 38].map(y => L(98, y, 118, y, { stroke: C.pen, strokeWidth: 1 })).join('')
+    + lbl(108, 60, 'anote', { size: 11, fill: C.pen }),
+    'Na pausa à beira do sono, o objeto cai e você anota na hora o que estava na cabeça', 130, 112),
+  // E22: the break loosens the fixation on a wrong reading
+  fixacaoSolta: () => svg(
+    R(108, 52, 10, 74, { strokeWidth: 1.4, ...HG }) + [[18, 84], [18, 104], [18, 124]].map(([x, y]) => arr([[x, y], [104, 104]], { stroke: C.red, strokeWidth: 1.3 })).join('')
+    + arr([[34, 72], [58, 30], [112, 24], [150, 52], [166, 86]], { stroke: C.pen, strokeWidth: 1.7 }) + lbl(78, 18, 'depois da pausa', { size: 11, fill: C.pen })
+    + bulb(178, 110, 0.8) + lbl(56, 144, 'fixação', { size: 12, fill: C.red }) + lbl(156, 144, 'outro jeito de ver', { size: 12, fill: C.pen }),
+    'A pausa solta a fixação: em vez de bater sempre na mesma parede, você encontra outro caminho'),
+  // E22 example: note, light break, reread only the passage; still stuck, sleep on it
+  destraveExemplo: () => {
+    let s = R(14, 18, 74, 46, { strokeWidth: 1.4, ...WHITE }) + R(40, 12, 22, 10, { strokeWidth: 1, ...HG }) + lbl(51, 38, 'travei:', { size: 12, fill: C.ink }) + lbl(51, 54, '"custo marginal"', { size: 11, fill: C.red });
+    s += Pa('M114 36 L176 36 L170 62 L120 62 Z', { strokeWidth: 1.4, ...WHITE }) + Pa('M150 36 L150 18 L164 18 L164 26', { strokeWidth: 1.6 }) + E(134, 46, 22, 6, { strokeWidth: 1.1 }) + E(154, 50, 22, 6, { strokeWidth: 1.1 })
+      + L(164, 30, 164, 34, { ...PEN, strokeWidth: 1.4 });
+    s += bookO(240, 26, 66) + R(212, 38, 24, 8, { stroke: 'none', ...hatch(C.azul, 2.5) });
+    s += bulb(318, 46, 0.95) + rays(318, 38, 18, 24, 5, -150, -30, { stroke: C.red, strokeWidth: 1.2 });
+    s += arr([[92, 40], [110, 40]]) + arr([[180, 44], [202, 44]]) + arr([[276, 44], [298, 44]]) + dash(L(352, 14, 352, 120, { stroke: LG, strokeWidth: 1 }), '3 4') + moon(392, 34, 10);
+    s += lbl(51, 90, '1. anote', { size: 12, fill: C.ink }) + lbl(51, 106, 'onde travou', { size: 12, fill: C.ink }) + lbl(145, 90, '2. louça', { size: 12, fill: C.ink }) + lbl(145, 106, '15 min', { size: 12, fill: GR })
+      + lbl(240, 90, '3. releia', { size: 12, fill: C.ink }) + lbl(240, 106, 'só o trecho', { size: 12, fill: C.ink }) + lbl(318, 90, 'clareou', { size: 12, fill: C.pen })
+      + lbl(388, 74, 'ainda não?', { size: 12, fill: C.red }) + lbl(388, 90, 'durma,', { size: 12, fill: C.ink }) + lbl(388, 106, 'releia', { size: 12, fill: C.ink }) + lbl(388, 120, 'de manhã', { size: 12, fill: C.ink });
+    return svg(s, 'Destravar um trecho: anote onde travou, lave a louça por 15 minutos, releia só o trecho; se não clarear, durma e releia de manhã', 420, 126);
+  },
+
+  // E23: a new, distinct scent, not the soap you already use (narrow)
+  cheiroNovo: () => svg(
+    R(10, 38, 18, 40, { strokeWidth: 1.3, ...HG }) + R(14, 30, 10, 8, { strokeWidth: 1.2 }) + E(44, 72, 24, 12, { strokeWidth: 1.3, ...HG }) + cross(30, 22, 0.9)
+    + L(65, 16, 65, 86, { stroke: LG, strokeWidth: 1 })
+    + R(86, 44, 22, 34, { strokeWidth: 1.4, ...HR }) + R(92, 34, 10, 10, { strokeWidth: 1.2 }) + Cv([[94, 28], [90, 20], [96, 14]], { stroke: GR, strokeWidth: 1 }) + Cv([[102, 28], [106, 20], [100, 12]], { stroke: GR, strokeWidth: 1 }) + check(118, 24, 0.9)
+    + lbl(30, 100, 'do dia a dia', { size: 10, fill: GR }) + lbl(97, 100, 'só do estudo', { size: 10, fill: C.pen }),
+    'Escolha um cheiro novo, só do estudo, diferente do sabonete e do xampu de sempre', 130, 108),
+  // E23: at least three days and nights in a row (narrow)
+  tresNoites: () => {
+    let s = '';
+    [0, 1, 2].forEach(i => { const x = 24 + i * 41; s += sun(x, 18, 5) + moon(x, 48, 7) + R(x - 7, 66, 14, 11, { strokeWidth: 1.2, ...HR }) + L(x - 4, 66, x + 4, 66, { stroke: C.red, strokeWidth: 1.6 }) + lbl(x, 94, `dia ${i + 1}`, { size: 11, fill: C.ink }); });
+    return svg(s + lbl(65, 110, 'seguidos, com o mesmo sachê', { size: 10, fill: C.pen }), 'Pelo menos três dias e noites seguidos com o mesmo cheiro', 130, 116);
+  },
+  // E23: smell takes a short path to the amygdala and hippocampus
+  atalhoOlfato: () => svg(
+    brain(92, 64, 118, { h: WHITE }) + Ci(90, 62, 14, { strokeWidth: 1.2, ...HB }) + Ci(114, 86, 12, SOLID(C.red))
+    + bookC(170, 38, 22, 26) + lbl(182, 30, 'visão', { size: 11, fill: GR })
+    + Ci(182, 90, 16, { ...RED, ...HR, strokeWidth: 1.3 }) + Cv([[178, 90], [182, 86], [186, 90]], { ...RED, strokeWidth: 1 }) + L(182, 98, 182, 114, { strokeWidth: 1.3 }) + lbl(182, 126, 'cheiro', { size: 11, fill: C.red })
+    + arr([[172, 90], [122, 87]], { stroke: C.red, strokeWidth: 2.2 })
+    + dash(Cv([[166, 50], [130, 52], [98, 60]], { stroke: C.graf, strokeWidth: 1.3 }) + arr([[84, 58], [58, 40], [44, 58], [70, 78], [106, 84]], { stroke: C.graf, strokeWidth: 1.3 }), '4 3')
+    + lbl(92, 140, 'cheiro: caminho curto', { size: 13, fill: C.red }) + lbl(92, 154, 'visão e som dão a volta', { size: 12, fill: GR }),
+    'O cheiro chega à amígdala e ao hipocampo por um caminho curto; visão e som dão a volta pelo tálamo', 200, 158),
+  // E23 example: the same sachet while studying, at night and at review, three days
+  cheiroExemplo: () => {
+    const sache = (x, y) => R(x, y, 14, 12, { strokeWidth: 1.2, ...HR }) + L(x + 3, y, x + 11, y, { stroke: C.red, strokeWidth: 1.6 }) + Cv([[x + 5, y - 4], [x + 2, y - 10], [x + 6, y - 16]], { stroke: GR, strokeWidth: 1 });
+    let s = L(14, 70, 112, 70, { strokeWidth: 1.6 }) + bookO(54, 36, 52) + sache(92, 58);
+    s += bed(150, 74, 84, { zzz: false }) + R(240, 54, 16, 20, { strokeWidth: 1.3, ...HG }) + sache(241, 42) + moon(200, 22, 8);
+    s += card(286, 30, 54, 36, { t: 'córtex = ?', size: 12 }) + sache(350, 56);
+    s += arr([[116, 50], [140, 50]]) + arr([[262, 50], [280, 50]]);
+    s += lbl(62, 96, 'estudo', { size: 13, fill: C.ink }) + lbl(62, 112, 'lista de termos', { size: 11, fill: GR }) + lbl(198, 96, 'noite no quarto', { size: 13, fill: C.ink }) + lbl(198, 112, 'o mesmo sachê', { size: 11, fill: GR })
+      + lbl(318, 96, 'revisão', { size: 13, fill: C.ink }) + lbl(318, 112, 'o mesmo cheiro', { size: 11, fill: GR }) + lbl(396, 56, '× 3', { size: 18, fill: C.pen }) + lbl(396, 74, 'dias', { size: 12, fill: C.pen });
+    return svg(s, 'O mesmo sachê no estudo da lista, no quarto à noite e na revisão, por três dias', 420, 120);
+  },
+
+  // nothing playing all night: continuous sound breaks sleep into pieces
+  somNoite: () => svg(
+    bed(10, 76, 104, { zzz: false }) + R(150, 26, 28, 42, { strokeWidth: 1.4, ...WHITE }) + Ci(164, 40, 14, { strokeWidth: 1.2 }) + Ci(164, 58, 9, { strokeWidth: 1.2 }) + L(164, 68, 164, 78, { strokeWidth: 1.3 })
+    + [0, 1, 2].map(i => Cv([[140 - i * 10, 34], [136 - i * 10, 46], [140 - i * 10, 58]], { stroke: C.pen, strokeWidth: 1.2 })).join('') + lbl(116, 30, '♪', { size: 18, fill: C.pen }) + cross(184, 18, 1)
+    + Pl([[14, 104], [30, 104], [32, 124], [48, 124], [50, 100], [54, 100], [56, 124], [72, 124], [74, 100], [78, 100], [80, 118], [100, 118], [102, 100], [106, 100], [108, 124], [124, 124], [126, 100], [130, 100], [132, 120], [150, 120], [152, 100], [156, 100], [158, 124], [186, 124]], { stroke: C.red, strokeWidth: 1.4 })
+    + lbl(100, 146, 'som a noite toda: sono picado', { size: 12, fill: C.red }),
+    'Som tocando a noite toda pica o sono em pedaços'),
+
+  // chapter-end recap: one study day, from morning to night
+  diaDeEstudo: () => {
+    const xs = [46, 128, 210, 292, 374];
+    let s = lbl(210, 16, 'um dia de estudo, do começo ao fim', { size: 15, fill: C.pen }) + arr([[10, 72], [412, 72]], { stroke: LG, strokeWidth: 1.3 }) + arr([[10, 166], [412, 166]], { stroke: LG, strokeWidth: 1.3 });
+    s += sun(36, 46, 7) + qm(60, 52, 0.7, { stroke: C.pen });
+    s += bookO(128, 34, 50);
+    s += fig(196, 66, 0.55) + L(230, 66, 230, 50, { strokeWidth: 1.3 }) + Ci(230, 42, 18, { strokeWidth: 1.2, ...HG }) + dash(L(202, 38, 222, 40, { stroke: C.pen, strokeWidth: 1 }), '2 3');
+    s += R(276, 40, 6, 26, { strokeWidth: 1.3, ...HG }) + R(276, 56, 34, 8, { strokeWidth: 1.3, ...HG }) + Ci(292, 46, 12, { strokeWidth: 1.3, ...WHITE }) + zzz(300, 40, 0.5);
+    s += Ci(362, 56, 18, { strokeWidth: 1.3 }) + Ci(388, 56, 18, { strokeWidth: 1.3 }) + Pl([[362, 56], [372, 42], [388, 56]], { strokeWidth: 1.3 }) + L(372, 42, 384, 40, { strokeWidth: 1.3 });
+    const top = [['lembre de ontem', 'E20'], ['leia e pare', 'cap. 7 a 9'], ['pausa sem tela', 'E18'], ['cochilo', 'E21'], ['exercício', 'E19']];
+    top.forEach(([a, b], i) => { s += lbl(xs[i], 88, a, { size: 12, fill: C.ink }) + lbl(xs[i], 102, b, { size: 11, fill: GR }); });
+    s += Pg([[30, 116], [46, 116], [50, 126], [26, 126]], { strokeWidth: 1.2, ...HR }) + bookC(28, 132, 24, 26);
+    s += card(108, 128, 40, 26, { t: '?', size: 16 }) + cup(162, 156, 0.6);
+    s += thought(214, 138, 56, 30) + lbl(214, 144, '1 2 3', { size: 13, fill: C.pen });
+    s += bed(262, 160, 66, { zzz: false }) + moon(322, 126, 7);
+    s += R(366, 140, 16, 14, { strokeWidth: 1.2, ...HR }) + L(370, 140, 378, 140, { stroke: C.red, strokeWidth: 1.6 }) + Cv([[372, 134], [368, 126], [374, 118]], { stroke: GR, strokeWidth: 1 });
+    const bot = [['capítulo difícil', 'E20'], ['travou? pausa', 'E22'], ['3 a 5 ideias', 'E20'], ['dormir 7 h', 'E20'], ['cheiro', 'opcional, E23']];
+    bot.forEach(([a, b], i) => { s += lbl(xs[i], 182, a, { size: 12, fill: C.ink }) + lbl(xs[i], 196, b, { size: 11, fill: GR }); });
+    return svg(s, 'Um dia de estudo: lembrar de ontem, ler e parar, pausa sem tela, cochilo, exercício; à noite, capítulo difícil, destravar, 3 a 5 ideias, dormir 7 horas e, se quiser, o cheiro', 420, 204);
+  },
+  // E19 example: train hours after reading and you remember more; reading on the bike does not help
+  depoisDurante: () => {
+    const bike = (x, y) => Ci(x, y, 16, { strokeWidth: 1.3 }) + Ci(x + 26, y, 16, { strokeWidth: 1.3 }) + Pl([[x, y], [x + 10, y - 14], [x + 26, y]], { strokeWidth: 1.3 }) + L(x + 10, y - 14, x + 22, y - 16, { strokeWidth: 1.3 });
+    let s = lbl(10, 34, 'depois:', { size: 13, fill: C.pen, anchor: 'start' }) + bookC(72, 12, 22, 28) + arr([[100, 28], [124, 28]], { stroke: C.graf }) + clock(142, 28, 24, -90, 60)
+      + lbl(142, 54, 'algumas horas', { size: 10, fill: GR }) + arr([[160, 28], [182, 28]], { stroke: C.graf }) + bike(196, 34) + arr([[236, 28], [270, 28]], { stroke: C.graf })
+      + lbl(253, 20, 'd = 0,33', { size: 10, fill: GR }) + lbl(330, 33, 'lembra mais', { size: 13, fill: C.pen }) + check(392, 28, 1.1);
+    s += L(10, 66, 410, 66, { stroke: LG, strokeWidth: 1 });
+    s += lbl(10, 92, 'durante:', { size: 13, fill: C.red, anchor: 'start' }) + bike(96, 96) + R(110, 66, 18, 14, { strokeWidth: 1.2, ...HB }) + L(116, 80, 112, 84, { strokeWidth: 1.2 })
+      + arr([[140, 88], [270, 88]], { stroke: C.graf }) + lbl(205, 82, 'd ≈ 0', { size: 10, fill: GR }) + lbl(330, 93, 'não ajudou', { size: 13, fill: C.red }) + cross(392, 88, 1);
+    return svg(s, 'Treinar algumas horas depois de ler ajudou a lembrar; ler pedalando não ajudou', 420, 106);
+  },
 };
 module.exports = D;

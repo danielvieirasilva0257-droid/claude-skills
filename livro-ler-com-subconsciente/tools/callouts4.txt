@@ -149,3 +149,28 @@
 34-cap10-b.html:cerca de 98%|noventaOito|rn|cerca de 98%
 34-cap10-b.html:rota lenta|rotaLentaRapida|l|rota lenta
 34-cap10-b.html:o mesmo gesto da leitura|mesmoGesto|l|o mesmo gesto
+35-cap11-a.html:a cidade toda sai da xícara|madeleineXicara|r|sai da xícara
+35-cap11-a.html:como quem edita uma cena|pistaEditada|l|edita uma cena
+35-cap11-a.html:o resultado é bem mais fraco|labVsCasa|l|bem mais fraco
+35-cap11-a.html:volta sem querer para a infância|talcoInfancia|r|para a infância
+35-cap11-a.html:Este capítulo fecha o ciclo|cicloFecha|ls|fecha o ciclo
+35-cap11-b.html:Agora o trabalho muda de mãos|trocaTurno|r|muda de mãos
+35-cap11-b.html:olhando longe ou para o verde|olharLonge|rn|olhando longe
+35-cap11-b.html:Sem celular, sem podcast|pausaCelular22|rn|Sem celular
+35-cap11-b.html:escolha um objetivo só|doisPasseios|rn|um objetivo só
+35-cap11-b.html:reprocessa o que acabou de entrar|semNadaPorCima|l|acabou de entrar
+35-cap11-b.html:Leu de manhã? Treine à tarde.|manhaTarde|rn|Treine à tarde
+35-cap11-b.html:Não leia nem decore durante|bikeLivro|rn|Não leia
+35-cap11-b.html:Só dois horários foram testados|duasMarcas|l|dois horários
+35-cap11-b.html:sob luz quente e fraca|luzQuente|rn|luz quente
+35-cap11-b.html:no horário de sempre, com variação|horarioFixo|rn|horário de sempre
+35-cap11-b.html:reprisa o dia em rajadas|copiaNoturna|l|em rajadas
+35-cap11-b.html:entre 12h e 16h, nos dias|janelaCochilo|rn|entre 12h e 16h
+35-cap11-b.html:Evite cochilar depois das 16h|cochiloRouba|rn|depois das 16h
+35-cap11-b.html:as mesmas ferramentas da noite|cochiloMiniNoite|l|ferramentas da noite
+35-cap11-b.html:Escreva exatamente onde e por que travou|notaTravou|rn|onde e por que
+35-cap11-b.html:Quando ele cair, anote na hora|objetoCai|rn|Quando ele cair
+35-cap11-b.html:solta a fixação|fixacaoSolta|l|solta a fixação
+35-cap11-b.html:Escolha um cheiro diferente e discreto|cheiroNovo|rn|cheiro diferente
+35-cap11-b.html:Repita por pelo menos 3 dias e noites seguidos|tresNoites|rn|3 dias e noites
+35-cap11-b.html:por um caminho curto|atalhoOlfato|l|caminho curto
