@@ -213,3 +213,15 @@
 52-cap14.html:Se lembrar de três, ótimo|oitoIdeias|r|Se lembrar de três
 52-cap14.html:Evite perguntas de sim ou não|perguntaBoa|r|sim ou não
 52-cap14.html:o intervalo ideal entre duas sessões|calendarioRevisoes|r|o intervalo ideal
+# appendix (placed by hand, not with mark.py)
+60-apendice.html:As pessoas que aparecem no livro|fichaPessoa|k|com o capítulo
+60-apendice.html:Barbara Oakley|modosOakley|ri|modos focado e difuso
+60-apendice.html:Hermann Ebbinghaus|curvaEbbinghaus|ri|curva do esquecimento
+60-apendice.html:William Chase e Herbert Simon|chunkXadrez|ri|Os chunks
+60-apendice.html:Santiago Ramón y Cajal|neuroniosCajal|ri|neurônios são células separadas
+60-apendice.html:Incubação.|incubacaoConceito|ri|O tempo longe
+60-apendice.html:Fixação.|fixacaoSacada|ri|parada do olho
+60-apendice.html:Tamanho de efeito|tamanhoEfeito|ri|diferença entre grupos
+60-apendice.html:O ciclo de seis passos|pecasPacote|r|o pacote nunca foi testado inteiro
+60-apendice.html:Mapa do cérebro (capa|gravuraLapis|r|gravura
+60-apendice.html:Projeto gráfico|paletaLivro|r|notas em caneta azul

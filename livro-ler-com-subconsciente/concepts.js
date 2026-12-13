@@ -2287,5 +2287,126 @@ const D = {
     s += lbl(300, 106, 'discorde', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(300, 120, 'por escrito', { size: 12, fill: C.pen, anchor: 'start' });
     return svg(s, 'Como rabiscar uma página: sublinhe só a ideia, ponto de interrogação onde ficou dúvida, "não!" na margem onde discorda, ponta dobrada para voltar e um resumo de uma linha no pé', 420, 150);
   },
+  // ---- appendix ----
+  // how to read an entry of "Quem é quem": name, years, what they did, the chapter
+  fichaPessoa: () => {
+    let s = R(8, 8, 184, 104, { strokeWidth: 1.5, ...WHITE }) + L(8, 20, 192, 20, { ...RED, strokeWidth: 1 });
+    s += lbl(20, 46, 'Ebbinghaus', { size: 22, fill: C.ink, anchor: 'start' }) + lbl(20, 70, '1850–1909', { size: 18, fill: GR, anchor: 'start' });
+    s += lbl(20, 98, 'a curva', { size: 18, fill: C.pen, anchor: 'start' }) + lbl(148, 98, 'cap. 3', { size: 19, fill: C.red }) + E(148, 92, 64, 28, { ...RED, strokeWidth: 1.3 });
+    return svg(s, 'Uma ficha de exemplo: Ebbinghaus, 1850 a 1909, a curva do esquecimento, capítulo 3', 200, 120);
+  },
+  // Barbara Oakley: focused mode keeps the ball among close pins, diffuse mode lets it travel far
+  modosOakley: () => {
+    let s = R(6, 8, 54, 66, { strokeWidth: 1.3, ...WHITE }) + R(70, 8, 54, 66, { strokeWidth: 1.3, ...WHITE });
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) s += Ci(17 + c * 15 + (r % 2) * 6, 22 + r * 14, 7, { strokeWidth: 1.1, ...WHITE, roughness: 0.6 });
+    [[82, 24], [112, 32], [88, 56], [114, 62]].forEach(([x, y]) => s += Ci(x, y, 7, { strokeWidth: 1.1, ...WHITE, roughness: 0.6 }));
+    s += Pl([[33, 14], [26, 30], [38, 42], [30, 56], [36, 68]], { ...RED, strokeWidth: 1.3 }) + Ci(33, 14, 5, SOLID(C.red));
+    s += Cv([[97, 14], [78, 40], [118, 46], [84, 70]], { ...RED, strokeWidth: 1.3 }) + Ci(97, 14, 5, SOLID(C.red));
+    s += lbl(33, 90, 'focado', { size: 13, fill: C.pen }) + lbl(97, 90, 'difuso', { size: 13, fill: C.pen });
+    return svg(s, 'Os dois modos: no focado, a bola anda pouco entre pinos juntos; no difuso, viaja longe entre pinos espalhados', 130, 98);
+  },
+  // Ebbinghaus: most of it goes in the first day
+  curvaEbbinghaus: () => {
+    let s = Pl([[14, 8], [14, 72], [124, 72]], { strokeWidth: 1.3 });
+    s += Cv([[16, 12], [22, 36], [32, 50], [52, 59], [86, 63], [122, 64]], { ...RED, strokeWidth: 1.8 });
+    s += L(30, 72, 30, 77, { strokeWidth: 1.2 }) + lbl(30, 88, '1 dia', { size: 12, fill: GR }) + lbl(104, 88, 'dias', { size: 12, fill: GR });
+    s += lbl(78, 32, 'esquece rápido', { size: 12.5, fill: C.red });
+    return svg(s, 'A curva do esquecimento: a lembrança cai rápido no primeiro dia e depois quase para de cair', 130, 96);
+  },
+  // Chase and Simon: the master sees three pieces as one block
+  chunkXadrez: () => {
+    let s = R(8, 8, 75, 75, { strokeWidth: 1.4, ...WHITE });
+    for (let i = 1; i < 5; i++) s += L(8 + i * 15, 8, 8 + i * 15, 83, { stroke: LG, strokeWidth: 0.8 }) + L(8, 8 + i * 15, 83, 8 + i * 15, { stroke: LG, strokeWidth: 0.8 });
+    const at = (c, r) => [8 + c * 15 + 7.5, 8 + r * 15 + 7.5];
+    [[1, 1], [2, 1], [2, 2], [4, 3], [0, 4], [3, 4]].forEach(([c, r]) => { const [x, y] = at(c, r); s += Ci(x, y, 9, SOLID(C.ink)); });
+    s += E(41, 38, 42, 36, { ...RED, strokeWidth: 1.4 });
+    s += lbl(106, 38, '3 peças', { size: 12.5, fill: C.pen }) + lbl(106, 54, '= 1 bloco', { size: 12.5, fill: C.red });
+    return svg(s, 'Um tabuleiro com três peças circuladas juntas: para o mestre, três peças são um bloco só', 130, 92);
+  },
+  // Ramón y Cajal: neurons are separate cells, with a gap between them
+  neuroniosCajal: () => {
+    const cell = (x, y, ds) => Ci(x, y, 14, { strokeWidth: 1.3, ...HB }) + ds.map(([a, b]) => Cv([[x, y], [(x + a) / 2 + 2, (y + b) / 2 - 2], [a, b]], { strokeWidth: 1.1 })).join('');
+    let s = cell(26, 34, [[10, 20], [8, 40], [24, 16], [14, 52]]);
+    s += Cv([[33, 38], [50, 46], [70, 58]], { strokeWidth: 1.3 }) + L(70, 58, 75, 54, { strokeWidth: 1.1 }) + L(70, 58, 75, 63, { strokeWidth: 1.1 });
+    s += cell(102, 64, [[88, 54], [118, 50], [116, 80], [96, 82]]) + Cv([[95, 62], [88, 60], [84, 59]], { strokeWidth: 1.1 });
+    s += dash(Ci(80, 59, 14, { ...RED, strokeWidth: 1.2 }), '3 3');
+    s += lbl(64, 12, 'células separadas', { size: 12, fill: C.pen }) + lbl(72, 94, 'um vão entre elas', { size: 12, fill: C.red });
+    return svg(s, 'Dois neurônios desenhados como células separadas, com um pequeno vão entre eles', 130, 100);
+  },
+  // incubation: stuck, time away, it comes
+  incubacaoConceito: () => {
+    let s = Cv([[10, 40], [24, 26], [32, 44], [12, 50], [20, 30], [34, 36], [26, 54]], { strokeWidth: 1.4 });
+    s += arr([[40, 40], [52, 40]], { strokeWidth: 1.2 }) + moon(66, 40, 10) + arr([[80, 40], [90, 40]], { strokeWidth: 1.2 }) + bulb(106, 46, 0.72);
+    s += lbl(21, 76, 'travou', { size: 12, fill: GR }) + lbl(66, 76, 'tempo', { size: 12, fill: GR }) + lbl(66, 90, 'longe', { size: 12, fill: GR }) + lbl(106, 76, 'veio', { size: 12.5, fill: C.pen });
+    return svg(s, 'Incubação: o problema travou, você passa um tempo longe, e a solução vem', 130, 96);
+  },
+  // fixations and saccades over a line of text
+  fixacaoSacada: () => {
+    const t = textLine(8, 62, [20, 26, 12, 24, 16], 4, { w: 5 });
+    let s = t.svg;
+    t.xs.forEach((x, i) => { s += Ci(x, 62, 7, SOLID(C.pen)); if (i) s += Pa(`M${t.xs[i - 1] + 3} 56 Q${(t.xs[i - 1] + x) / 2} 34 ${x - 3} 56`, { ...RED, strokeWidth: 1.2 }); });
+    s += lbl(t.xs[0] + 6, 88, 'fixação', { size: 12.5, fill: C.pen }) + L(t.xs[0], 76, t.xs[0], 68, { ...PEN, strokeWidth: 1 });
+    s += lbl((t.xs[1] + t.xs[2]) / 2 + 4, 24, 'sacada', { size: 12.5, fill: C.red });
+    return svg(s, 'Numa linha de texto, o olho para numa palavra (fixação) e salta para a próxima (sacada)', 130, 92);
+  },
+  // effect size: how far apart the two groups sit
+  tamanhoEfeito: () => {
+    let s = '';
+    [[0.2, 5], [0.5, 13], [0.8, 21]].forEach(([v, d], i) => { const y = 30 + i * 28, x = 12;
+      s += Pa(`M${x} ${y} Q${x + 26} ${y - 40} ${x + 52} ${y}`, { stroke: GR, strokeWidth: 1.3 }) + Pa(`M${x + d} ${y} Q${x + d + 26} ${y - 40} ${x + d + 52} ${y}`, { ...PEN, strokeWidth: 1.5 });
+      s += L(x - 2, y, x + 76, y, { stroke: LG, strokeWidth: 0.8 }) + lbl(106, y - 2, String(v).replace('.', ','), { size: 13, fill: i === 2 ? C.red : C.pen }); });
+    return svg(s, 'Tamanho de efeito: as curvas dos dois grupos se afastam mais em 0,5 e mais ainda em 0,8', 130, 96);
+  },
+  // each piece tested, the whole package never
+  pecasPacote: () => {
+    let s = '';
+    [[10, 18], [50, 18], [10, 58], [50, 58]].forEach(([x, y]) => s += R(x, y, 34, 34, { strokeWidth: 1.3, ...WHITE }) + check(x + 16, y + 17, 0.7, { strokeWidth: 1.8 }));
+    s += arr([[92, 56], [112, 56]], { strokeWidth: 1.3 });
+    s += R(120, 18, 72, 74, { strokeWidth: 1.5, ...WHITE }) + L(156, 18, 156, 92, { stroke: LG, strokeWidth: 0.9 }) + L(120, 55, 192, 55, { stroke: LG, strokeWidth: 0.9 });
+    s += Ci(156, 55, 30, { strokeWidth: 1, ...WHITE, stroke: 'none' }) + qm(156, 58, 1);
+    s += lbl(46, 118, 'cada peça: testada', { size: 12, fill: C.pen });
+    s += lbl(156, 118, 'o pacote inteiro:', { size: 12, fill: C.red }) + lbl(156, 132, 'ainda não', { size: 12, fill: C.red });
+    return svg(s, 'Quatro peças, cada uma com um visto, juntas num pacote com um ponto de interrogação: cada peça foi testada, o pacote inteiro ainda não', 200, 140);
+  },
+  // how to read a reference: who, when, title, where it came out
+  comoLerFonte: () => {
+    const lit = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-family="Literata, Georgia, serif" font-size="14"${o.it ? ' font-style="italic"' : ''} fill="${C.ink}">${t}</text>`;
+    let s = lit(20, 50, 'Roediger, H. L. e Karpicke, J. D.') + lit(282, 50, '(2006).');
+    s += lit(20, 82, 'Test-enhanced learning.') + lit(204, 82, 'Psychological Science', { it: 1 }) + lit(352, 82, '17.');
+    s += Pa('M20 30 Q20 26 26 26 L226 26 Q232 26 232 30', { ...PEN, strokeWidth: 1.2 }) + lbl(126, 18, 'quem fez o estudo', { size: 13, fill: C.pen });
+    s += Pa('M282 30 Q282 26 288 26 L322 26 Q328 26 328 30', { ...PEN, strokeWidth: 1.2 }) + lbl(305, 18, 'quando saiu', { size: 13, fill: C.pen });
+    s += Pa('M20 90 Q20 94 26 94 L178 94 Q184 94 184 90', { ...PEN, strokeWidth: 1.2 }) + lbl(102, 110, 'o título', { size: 13, fill: C.pen });
+    s += Pa('M204 90 Q204 94 210 94 L366 94 Q372 94 372 90', { ...RED, strokeWidth: 1.2 }) + lbl(288, 110, 'a revista e o volume', { size: 13, fill: C.red });
+    return svg(s, 'Como ler uma fonte: quem fez o estudo, quando saiu, o título, e a revista com o volume', 390, 116);
+  },
+  // the brain plate: an engraving from 1918, redrawn in coloured pencil
+  gravuraLapis: () => {
+    let s = brain(50, 54, 76, { h: HG }) + arr([[94, 54], [108, 54]], { strokeWidth: 1.3 });
+    s += E(166, 44, 30, 22, fillOnly(HB)) + E(134, 48, 26, 20, fillOnly(HR)) + brain(150, 54, 76, { h: { fill: 'none' } });
+    s += Ci(170, 26, 13, { strokeWidth: 1.1, ...WHITE, stroke: C.pen }) + lbl(170, 31, '1', { size: 12, fill: C.pen }) + L(170, 33, 168, 40, { ...PEN, strokeWidth: 0.9 });
+    s += Ci(124, 30, 13, { strokeWidth: 1.1, ...WHITE, stroke: C.pen }) + lbl(124, 35, '2', { size: 12, fill: C.pen }) + L(126, 37, 130, 44, { ...PEN, strokeWidth: 0.9 });
+    s += lbl(50, 104, 'gravura de 1918', { size: 12, fill: GR }) + lbl(150, 104, 'a lápis de cor', { size: 12, fill: C.pen });
+    return svg(s, 'O mapa do cérebro: a gravura de 1918 em cinza e a versão redesenhada a lápis, com lobos hachurados em azul e vermelho e números em caneta', 200, 112);
+  },
+  // the book's materials: graphite, blue pen, red pen, white paper
+  paletaLivro: () => {
+    const pen = (x, y, c, h) => R(x, y, 66, 12, { strokeWidth: 1.3, stroke: c, ...h }) + Pg([[x + 66, y], [x + 80, y + 6], [x + 66, y + 12]], { strokeWidth: 1.2, ...WHITE }) + Ci(x + 80, y + 6, 2.5, SOLID(c));
+    let s = pen(8, 12, C.graf, HG) + pen(110, 12, C.pen, HB) + pen(8, 76, C.red, HR);
+    s += R(132, 64, 32, 34, { strokeWidth: 1.3, ...WHITE }) + Pg([[154, 64], [164, 74], [154, 74]], { strokeWidth: 1.1, ...HG });
+    [[48, 44, 'grafite', 'desenhos'], [150, 44, 'caneta azul', 'notas'], [48, 108, 'caneta vermelha', 'frases-chave'], [148, 116, 'papel branco', '']].forEach(([x, y, a, b]) => s += lbl(x, y, a, { size: 13, fill: C.ink }) + (b ? lbl(x, y + 14, b, { size: 12, fill: GR }) : ''));
+    return svg(s, 'Os materiais do livro: lápis de grafite para os desenhos, caneta azul para as notas, caneta vermelha para as frases-chave e papel branco', 200, 126);
+  },
+  // 2,500 years of people studying memory, as a vertical timeline for the glossary column
+  linhaDoTempo: () => {
+    const ev = [['c. 500 a.C.', 'Simônides', 'o palácio da memória'], ['1620', 'Bacon', 'recitar vence reler'], ['1885', 'Ebbinghaus', 'a curva do esquecimento'],
+      ['1924', 'Jenkins e Dallenbach', 'o sono protege'], ['1957', 'Milner e H.M.', 'o hipocampo'], ['1972', 'Craik e Lockhart', 'processar fundo'],
+      ['2006', 'Roediger e Karpicke', 'o efeito do teste'], ['2007', 'Rasch e Born', 'o cheiro no sono'], ['2021', 'Lacaux e Oudiette', 'a beira do sono']];
+    let s = lbl(100, 16, '2.500 anos estudando a memória', { size: 14, fill: C.pen });
+    s += L(58, 34, 58, 62, { strokeWidth: 1.5 }) + L(58, 72, 58, 278, { strokeWidth: 1.5 }) + L(52, 64, 64, 60, { strokeWidth: 1.2 }) + L(52, 70, 64, 66, { strokeWidth: 1.2 });
+    ev.forEach(([d, n, t], i) => { const y = 44 + i * 29 + (i ? 6 : 0);
+      s += Ci(58, y - 4, 7, SOLID(i ? C.pen : GR)) + lbl(50, y, d, { size: 11.5, fill: GR, anchor: 'end' });
+      s += lbl(68, y, n, { size: 12.5, fill: C.ink, anchor: 'start' }) + lbl(68, y + 13, t, { size: 11.5, fill: C.pen, anchor: 'start' }); });
+    return svg(s, 'Linha do tempo de quem estudou a memória, de Simônides, por volta de 500 a.C., até a beira do sono, em 2021', 200, 290);
+  },
 };
 module.exports = D;

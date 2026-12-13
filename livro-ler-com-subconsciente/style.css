@@ -359,3 +359,6 @@ table.full.brk { break-inside: auto; }
 table.brk tr { break-inside: avoid; }
 .dd.dd-w.dd-k { width: 30mm; top: -17mm; }
 .track tr.ex-row td { font-family: var(--hand); color: var(--pen); font-size: 14pt; }
+/* appendix: concept sketches (130 x 100) floated inside a glossary column */
+.gloss .dd.dd-w.dd-i { width: 29mm; margin-left: 3mm; }
+.gloss .draw.col { margin: 3mm 0 0; }                              /* timeline at the foot of a glossary column */
