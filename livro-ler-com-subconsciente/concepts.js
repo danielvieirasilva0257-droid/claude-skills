@@ -1019,5 +1019,149 @@ const D = {
     });
     return svg(s, 'Durante a leitura: escolha a marcha, conte as fugas, veja a cena, voz alta só no essencial, pergunte por quê e soletre o termo novo uma vez', 420, 238);
   },
+  // ---------- chapter 9 ----------
+  // Bacon: twenty plain readings vs ten readings trying to recite
+  baconDez: () => {
+    let s = lbl(8, 24, 'lê 20 vezes seguidas', { size: 13, fill: C.ink, anchor: 'start' }) + lbl(8, 84, 'lê 10 vezes, recitando', { size: 13, fill: C.pen, anchor: 'start' }) + lbl(176, 16, 'decora', { size: 12, fill: GR });
+    for (let i = 0; i < 20; i++) s += R(8 + i * 7, 32, 5, 14, { strokeWidth: 0.9, ...HG });
+    for (let i = 0; i < 10; i++) s += R(8 + i * 14, 92, 5, 14, { strokeWidth: 0.9, ...HB }) + Pa(`M${16 + i * 14} ${95} Q${20 + i * 14} ${99} ${16 + i * 14} ${103}`, { ...RED, strokeWidth: 1.2 });
+    s += R(158, 34, 14, 12, { strokeWidth: 1.3, ...HG }) + R(158, 94, 36, 12, { strokeWidth: 1.3, ...HB }) + lbl(100, 140, 'a ideia de Bacon, em 1620', { size: 12, fill: GR });
+    return svg(s, 'Ler vinte vezes seguidas decora menos que ler dez vezes tentando recitar');
+  },
+  // re-read 14 times: 40%; read once and recalled three times: 61%
+  quatorzeVezes: () => {
+    let s = '';
+    for (let i = 0; i < 14; i++) s += R(14 + i * 2.4, 22 + i * 3.2, 44, 30, { strokeWidth: 0.9, ...WHITE, stroke: GR });
+    s += lbl(54, 118, 'releu 14×', { size: 13, fill: C.ink }) + lbl(54, 138, '40%', { size: 17, fill: C.ink });
+    s += R(112, 40, 30, 40, { strokeWidth: 1.3, ...WHITE }) + [50, 58, 66].map(y => L(117, y, 137, y, { stroke: LG, strokeWidth: 2, roughness: 0.4 })).join('')
+      + [[170, 28], [182, 56], [170, 84]].map(([x, y]) => E(x, y, 30, 20, { strokeWidth: 1.3, ...WHITE, stroke: C.pen }) + lbl(x, y + 4, '...', { size: 12, fill: C.pen })).join('')
+      + lbl(150, 118, 'leu 1, lembrou 3', { size: 13, fill: C.pen }) + lbl(150, 138, '61%', { size: 17, fill: C.pen });
+    return svg(s, 'Quem releu 14 vezes guardou 40%; quem leu uma vez e lembrou três, 61%');
+  },
+  // facing the blank: the effort is the learning
+  encararBranco: () => svg(
+    R(104, 12, 84, 104, { strokeWidth: 1.5, ...WHITE }) + L(114, 26, 150, 26, { stroke: LG, strokeWidth: 2.4, roughness: 0.4 }) + qm(146, 76, 1.4, { stroke: LG })
+    + fig(52, 118, 1, 'think') + Pa('M70 54 q3 5 0 7 q-3 -2 0 -7 Z', { ...PEN, ...HB, strokeWidth: 1 }) + Pa('M76 66 q3 5 0 7 q-3 -2 0 -7 Z', { ...PEN, ...HB, strokeWidth: 1 })
+    + Pl([[20, 40], [26, 34], [30, 42], [36, 34]], { stroke: C.red, strokeWidth: 1.4 })
+    + lbl(100, 142, 'o esforço é o aprendizado', { size: 13, fill: C.pen }),
+    'Encarar o branco de livro fechado: o esforço é o aprendizado acontecendo'),
+  // each re-reading makes the text more familiar; the closed book still draws a blank
+  familiarVsSabe: () => {
+    let s = '';
+    [LG, GR, C.ink].forEach((c, i) => { const x = 8 + i * 40;
+      s += R(x, 30, 34, 46, { strokeWidth: 1.3, ...WHITE }) + [40, 48, 56, 64].map(y => L(x + 5, y, x + 29, y, { stroke: c, strokeWidth: 2.4, roughness: 0.4 })).join('') + lbl(x + 17, 92, (i + 1) + 'ª', { size: 13, fill: C.ink }); });
+    s += lbl(64, 22, 'cada releitura, mais familiar', { size: 12, fill: GR }) + arr([[126, 54], [144, 54]], { stroke: C.graf }) + bookC(150, 34, 30, 42) + thought(182, 24, 28, 22) + lbl(182, 29, '?', { size: 14, fill: C.red })
+      + lbl(100, 128, 'familiar não é saber', { size: 15, fill: C.red });
+    return svg(s, 'Cada releitura deixa o texto mais familiar, mas de livro fechado vem o branco');
+  },
+  // the only change: try to recall first, then look
+  ordemLembrarOlhar: () => svg(
+    bookC(18, 44, 40, 54) + thought(82, 32, 56, 30) + lbl(82, 37, '. . .', { size: 14, fill: C.pen })
+    + arr([[102, 76], [124, 76]]) + bookO(160, 52, 66) + check(160, 40, 0.9)
+    + Ci(38, 122, 20, { ...PEN, strokeWidth: 1.4 }) + lbl(38, 127, '1', { size: 14, fill: C.pen }) + lbl(56, 127, 'tenta lembrar', { size: 13, fill: C.pen, anchor: 'start' })
+    + Ci(132, 142, 20, { strokeWidth: 1.4 }) + lbl(132, 147, '2', { size: 14, fill: C.ink }) + lbl(150, 147, 'depois olha', { size: 13, fill: C.ink, anchor: 'start' }),
+    'Primeiro tentar lembrar de livro fechado, depois olhar', 200, 156),
+  // Bjork: retrieval strength vs storage strength
+  duasForcas: () => svg(
+    L(10, 110, 190, 110, { strokeWidth: 1.4 })
+    + dash(R(26, 40, 24, 70, { strokeWidth: 1.3, ...HG }), '4 3') + R(54, 86, 24, 24, { strokeWidth: 1.3, ...HB })
+    + R(120, 70, 24, 40, { strokeWidth: 1.3, ...HG }) + R(148, 30, 24, 80, { strokeWidth: 1.3, ...HB })
+    + lbl(52, 126, 'reler', { size: 14, fill: C.ink }) + lbl(146, 126, 'buscar', { size: 14, fill: C.pen })
+    + R(14, 136, 10, 8, { strokeWidth: 1, ...HG }) + lbl(28, 144, 'à mão agora', { size: 12, fill: C.ink, anchor: 'start' })
+    + R(112, 136, 10, 8, { strokeWidth: 1, ...HB }) + lbl(126, 144, 'bem gravada', { size: 12, fill: C.pen, anchor: 'start' }),
+    'Reler sobe a força de estar à mão; buscar sobe a força de estar bem gravada', 200, 152),
+  // forgetting a little helps: recalling a weak memory rebuilds it deeper
+  esquecerAjuda: () => svg(
+    L(12, 110, 194, 110, { strokeWidth: 1.4 }) + L(12, 110, 12, 10, { strokeWidth: 1.4 }) + lbl(16, 12, 'memória', { size: 12, fill: GR, anchor: 'start' })
+    + Cv([[16, 26], [40, 40], [64, 52]], { stroke: C.ink, strokeWidth: 1.7 }) + L(64, 52, 64, 30, { ...PEN, strokeWidth: 2 }) + head(64, 30, -Math.PI / 2, { ...PEN, strokeWidth: 2 })
+    + Cv([[64, 30], [104, 66], [148, 94]], { stroke: C.ink, strokeWidth: 1.7 }) + L(148, 94, 148, 16, { ...RED, strokeWidth: 2.6 }) + head(148, 16, -Math.PI / 2, { ...RED, strokeWidth: 2.6 })
+    + dash(Cv([[148, 16], [172, 22], [192, 28]], { stroke: C.ink, strokeWidth: 1.5 }), '4 3')
+    + lbl(58, 126, 'fresca:', { size: 12, fill: C.pen }) + lbl(58, 140, 'ganho pequeno', { size: 12, fill: C.pen })
+    + lbl(148, 126, 'quase esquecida:', { size: 12, fill: C.red }) + lbl(148, 140, 'regrava fundo', { size: 12, fill: C.red }),
+    'Buscar uma lembrança fresca rende pouco; buscar uma quase esquecida regrava fundo'),
+  // the hippocampus takes a snapshot at each change of scene
+  retratoCena: () => {
+    const cam = (x, y) => R(x - 12, y - 7, 24, 16, { strokeWidth: 1.3, ...WHITE }) + Ci(x, y + 1, 9, { strokeWidth: 1.2 }) + R(x - 9, y - 11, 7, 4, { strokeWidth: 1 });
+    return svg(lbl(10, 22, 'hipocampo', { size: 12, fill: C.red, anchor: 'start' })
+      + Pl([[10, 50], [62, 50], [68, 22], [74, 50], [124, 50], [130, 18], [136, 50], [190, 50]], { ...RED, strokeWidth: 1.6 })
+      + R(10, 66, 180, 26, { strokeWidth: 1.4, ...hatch('#C9C4BE', 6) }) + L(68, 62, 68, 96, { strokeWidth: 2 }) + L(130, 62, 130, 96, { strokeWidth: 2 })
+      + lbl(39, 84, 'cena 1', { size: 12, fill: C.ink }) + lbl(99, 84, 'cena 2', { size: 12, fill: C.ink }) + lbl(160, 84, 'cena 3', { size: 12, fill: C.ink })
+      + cam(68, 112) + cam(130, 112) + lbl(100, 142, 'na troca de cena, um retrato', { size: 13, fill: C.pen }),
+      'Na troca de cena o hipocampo sobe, como quem tira um retrato do episódio');
+  },
+  // E10 example: end of section, 30-60 seconds, two sentences, a snapshot
+  paradaSecao: () => {
+    let s = R(10, 12, 100, 76, { strokeWidth: 1.4, ...WHITE }) + L(18, 22, 70, 22, { stroke: C.ink, strokeWidth: 3.2, roughness: 0.4 }) + [34, 44, 54, 64, 74].map(y => L(18, y, 102, y, { stroke: LG, strokeWidth: 2.2, roughness: 0.4 })).join('')
+      + dash(L(120, 8, 120, 94, { ...RED, strokeWidth: 1.4 }), '4 3') + lbl(60, 106, 'fim da seção', { size: 13, fill: C.ink })
+      + clock(168, 46, 40, -90, 120) + lbl(168, 106, '30 a 60 s', { size: 13, fill: C.ink }) + arr([[194, 46], [212, 46]], { stroke: C.graf })
+      + R(218, 14, 120, 64, { strokeWidth: 1.4, ...WHITE, stroke: C.pen }) + lbl(278, 40, 'o que disse', { size: 13, fill: C.pen }) + lbl(278, 64, 'por que importa', { size: 13, fill: C.pen })
+      + lbl(278, 106, 'duas frases, sem olhar', { size: 13, fill: C.pen }) + arr([[342, 46], [358, 46]], { stroke: C.graf })
+      + R(366, 30, 44, 30, { strokeWidth: 1.5, ...WHITE }) + Ci(388, 45, 18, { strokeWidth: 1.4 }) + R(370, 24, 12, 6, { strokeWidth: 1.1 }) + rays(388, 45, 26, 32, 5, -150, -30, { stroke: C.red })
+      + lbl(388, 106, 'um retrato', { size: 13, fill: C.ink });
+    return svg(s, 'No fim da seção, 30 a 60 segundos sem olhar: duas frases, e o cérebro tira um retrato', 420, 114);
+  },
+  // sketch the chapter from memory (narrow)
+  esbocoMemoria: () => svg(
+    R(6, 6, 118, 86, { strokeWidth: 1.4, ...WHITE }) + box(14, 16, 38, 18, '') + box(78, 16, 38, 18, '') + box(44, 60, 42, 18, '')
+    + arr([[54, 25], [76, 25]], { stroke: C.ink }) + arr([[34, 36], [52, 58]], { stroke: C.ink }) + arr([[96, 36], [80, 58]], { stroke: C.ink })
+    + lbl(65, 108, 'de memória', { size: 13, fill: C.pen }),
+    'Um esboço do capítulo desenhado de memória', 130, 114),
+  // E11 example: dump with the book closed, check and correct in red, review the red
+  despejoExemplo: () => {
+    const paper = (x, red) => R(x, 10, 96, 78, { strokeWidth: 1.4, ...WHITE }) + [22, 34, 46, 58, 70].map((y, i) => L(x + 8, y, x + (i % 2 ? 70 : 86), y, { stroke: GR, strokeWidth: 2, roughness: 0.6 })).join('')
+      + (red ? L(x + 8, 40, x + 60, 40, { ...RED, strokeWidth: 2.2 }) + E(x + 76, 58, 26, 14, { ...RED, strokeWidth: 1.4 }) + L(x + 8, 82, x + 50, 82, { ...RED, strokeWidth: 2.2 }) : '');
+    return svg(paper(10, false) + lbl(58, 106, 'de livro fechado', { size: 13, fill: C.ink })
+      + arr([[112, 48], [150, 48]], { stroke: C.graf }) + bookO(131, 24, 30, { lines: false })
+      + paper(158, true) + lbl(206, 106, 'confere em vermelho', { size: 13, fill: C.red })
+      + arr([[260, 48], [298, 48]], { stroke: C.graf }) + card(310, 22, 54, 34, { st: { stroke: C.red } }) + card(326, 34, 54, 34, { st: { stroke: C.red } }) + lbl(352, 106, 'revisa só o vermelho', { size: 13, fill: C.red }),
+      'Escreve de livro fechado, confere e corrige em vermelho, revisa só o vermelho', 420, 114);
+  },
+  // writing what you remember beat a concept map made with the book open
+  lembrarVsMapa: () => svg(
+    L(10, 112, 190, 112, { strokeWidth: 1.4 }) + R(36, 44, 36, 68, { strokeWidth: 1.4, ...HB }) + R(128, 72, 36, 40, { strokeWidth: 1.4, ...HG })
+    + thought(54, 22, 40, 22) + lbl(54, 27, '...', { size: 12, fill: C.pen }) + bookO(146, 50, 40, { lines: false })
+    + lbl(54, 128, 'escreveu', { size: 12, fill: C.pen }) + lbl(54, 142, 'de memória', { size: 12, fill: C.pen })
+    + lbl(146, 128, 'mapa com o', { size: 12, fill: C.ink }) + lbl(146, 142, 'livro aberto', { size: 12, fill: C.ink }),
+    'Escrever de memória venceu o mapa de conceitos feito com o livro aberto'),
+  // explain it in five minutes to the phone recorder (narrow)
+  explicarGravador: () => svg(
+    R(40, 6, 46, 82, { strokeWidth: 1.6, ...WHITE }) + R(45, 14, 36, 58, { strokeWidth: 1, stroke: GR }) + Ci(63, 38, 14, SOLID(C.red)) + lbl(63, 64, '5:00', { size: 13, fill: C.ink })
+    + Pa('M94 30 Q100 40 94 50', { ...PEN, strokeWidth: 1.4 }) + Pa('M102 24 Q110 40 102 56', { ...PEN, strokeWidth: 1.4 }) + Pa('M110 18 Q120 40 110 62', { ...PEN, strokeWidth: 1.4 })
+    + lbl(65, 108, 'sem olhar nada', { size: 13, fill: C.pen }),
+    'Explicar em cinco minutos para o gravador do celular, sem olhar nada', 130, 114),
+  // where you stalled is where the gaps are (narrow)
+  lacunasFala: () => {
+    const h = [8, 18, 12, 24, 16, 6, 0, 0, 0, 10, 20, 14, 22, 8, 16, 0, 0, 12, 18, 10];
+    let s = h.map((v, i) => v ? L(8 + i * 6, 50 - v, 8 + i * 6, 50 + v, { ...PEN, strokeWidth: 2 }) : L(8 + i * 6, 50, 12 + i * 6, 50, { stroke: C.red, strokeWidth: 2 })).join('');
+    s += Pa('M42 76 Q44 84 50 84 Q56 84 58 76', { ...RED, strokeWidth: 1.4 }) + Pa('M96 76 Q98 84 103 84 Q108 84 110 76', { ...RED, strokeWidth: 1.4 })
+      + lbl(65, 104, 'travou = lacuna', { size: 13, fill: C.red });
+    return svg(s, 'Onde a fala travou é onde está a lacuna', 130, 110);
+  },
+  // expecting to teach, you read for the structure
+  expectativaEnsinar: () => svg(
+    fig(34, 128, 1, 'read') + thought(46, 30, 74, 30) + lbl(46, 35, 'vou ensinar', { size: 13, fill: C.pen })
+    + box(112, 20, 66, 24, 'a tese', { c: C.pen, size: 13, fill: C.pen })
+    + L(145, 44, 145, 58, { ...PEN, strokeWidth: 1.4 }) + L(110, 58, 180, 58, { ...PEN, strokeWidth: 1.4 }) + [110, 145, 180].map(x => L(x, 58, x, 70, { ...PEN, strokeWidth: 1.4 }) + R(x - 15, 70, 30, 18, { strokeWidth: 1.2, ...WHITE })).join('')
+    + lbl(146, 122, 'lê procurando', { size: 13, fill: C.pen }) + lbl(146, 137, 'a estrutura', { size: 13, fill: C.pen }),
+    'Quem espera ensinar lê procurando a estrutura'),
+  // E13 example: review days on a 30-day strip, starting with the book closed
+  calendarioRevisao: () => {
+    let s = lbl(210, 14, 'sempre começando de livro fechado', { size: 13, fill: GR });
+    const rev = { 1: '1', 3: '2', 8: '3', 24: '4' };
+    for (let d = 0; d < 30; d++) { const x = 15 + d * 13, r = rev[d];
+      s += R(x, 46, 12, 16, { strokeWidth: 1, ...(d === 0 ? HG : r ? HB : WHITE), stroke: r ? C.pen : LG });
+      if (r) s += Ci(x + 6, 34, 16, { ...PEN, strokeWidth: 1.3, ...WHITE }) + lbl(x + 6, 39, r, { size: 12, fill: C.pen }) + moon(x + 6, 80, 5); }
+    s += lbl(21, 104, 'lê', { size: 12, fill: C.ink }) + lbl(34, 104, '1', { size: 12, fill: C.pen }) + lbl(66, 104, '3–4', { size: 12, fill: C.pen }) + lbl(132, 104, '7–10', { size: 12, fill: C.pen }) + lbl(327, 104, '21–30', { size: 12, fill: C.pen })
+      + lbl(412, 104, 'depois, Anki', { size: 12, fill: GR, anchor: 'end' });
+    return svg(s, 'Revisões nos dias 1, 3 ou 4, 7 a 10 e 21 a 30, perto da hora de dormir', 420, 112);
+  },
+  // the best gap is a fraction of the deadline
+  intervaloPrazo: () => {
+    const tl = (y, t, gx, gl, c) => lbl(10, y - 12, t, { size: 13, fill: C.ink, anchor: 'start' }) + L(10, y, 190, y, { strokeWidth: 1.6 }) + L(190, y - 6, 190, y + 6, { strokeWidth: 1.6 })
+      + Ci(10, y, 9, SOLID(c)) + Ci(gx, y, 9, SOLID(c)) + Pa(`M10 ${y + 10} Q${(10 + gx) / 2} ${y + 22} ${gx} ${y + 10}`, { stroke: c, strokeWidth: 1.3 }) + lbl(Math.max((10 + gx) / 2, 34), y + 34, gl, { size: 12, fill: c });
+    return svg(tl(36, 'prova em 1 semana', 64, '~2 dias', C.pen) + tl(102, 'lembrar daqui a 1 ano', 24, '~1 mês', C.red)
+      + lbl(190, 140, 'prazo', { size: 12, fill: GR, anchor: 'end' }),
+      'O melhor intervalo entre sessões é uma fração do prazo: uns 2 dias para uma semana, um mês para um ano');
+  },
 };
 module.exports = D;

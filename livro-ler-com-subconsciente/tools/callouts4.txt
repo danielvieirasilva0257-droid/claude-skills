@@ -120,3 +120,18 @@
 32-cap08-b.html:ganchos novos|ganchosPergunta|r|ganchos novos
 32-cap08-b.html:Hi-po-cam-po|soletrar|rn|Hi-po-cam-po
 32-cap08-b.html:deixa um traço borrado|tracoBorrado|l|um traço borrado
+# chapter 9
+33-cap09-a.html:vinte vezes seguidas|baconDez|r|vinte vezes seguidas
+33-cap09-a.html:umas 14 vezes|quatorzeVezes|r|umas 14 vezes
+33-cap09-a.html:encarar o branco|encararBranco|r|encarar o branco
+33-cap09-a.html:a familiaridade é confundida|familiarVsSabe|l|familiaridade
+33-cap09-a.html:na sua leitura: a ordem|ordemLembrarOlhar|r|a ordem
+33-cap09-b.html:duas forças|duasForcas|r|duas forças
+33-cap09-b.html:Esquecer um pouco|esquecerAjuda|l|Esquecer um pouco
+33-cap09-b.html:tirasse um retrato|retratoCena|l|um retrato
+33-cap09-b.html:um esboço do capítulo|esbocoMemoria|rn|um esboço
+33-cap09-b.html:venceu fazer um mapa|lembrarVsMapa|r|venceu
+33-cap09-b.html:em 5 minutos|explicarGravador|rn|em 5 minutos
+33-cap09-b.html:enrolou ou travou|lacunasFala|rn|travou
+33-cap09-b.html:Só a expectativa de ensinar|expectativaEnsinar|r|a expectativa de ensinar
+33-cap09-b.html:o melhor intervalo|intervaloPrazo|l|o melhor intervalo
