@@ -1,6 +1,6 @@
 # Livro "Ler com o subconsciente": código-fonte
 
-Livro em PDF A4 que junta as duas pesquisas (metaleitura e subconsciente na leitura). O passo a passo está em `projetos/apostila-metaleitura/PASSO-A-PASSO.md`, na branch de conhecimento.
+Livro em PDF A4 que junta as duas pesquisas (metaleitura e subconsciente na leitura). O passo a passo está em `projetos/livro-ler-com-subconsciente/PASSO-A-PASSO.md`, na branch de conhecimento.
 
 ## Visual (versão 2, "lápis e caneta")
 
