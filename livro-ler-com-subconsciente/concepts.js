@@ -221,7 +221,7 @@ const D = {
 
   // the same word in any font becomes one word
   caixaLetras: () => svg(
-    sertext(10, 30, [['CASA']], 20) + T(14, 66, 'casa', { size: 26, fill: C.ink }) + `<text x="10" y="104" font-family="Literata, Georgia, serif" font-size="20" font-style="italic" font-weight="700" fill="${C.ink}">Casa</text>`
+    sertext(10, 30, [['CASA']], 20) + T(14, 66, 'casa', { size: 26, fill: C.ink }) + `<text x="10" y="104" font-family="Literata, Georgia, serif" font-size="20" font-style="italic" font-weight="600" fill="${C.ink}">Casa</text>`
     + arr([[76, 24], [112, 60]]) + arr([[76, 60], [112, 66]]) + arr([[76, 98], [112, 72]]) + box(116, 48, 74, 36, 'casa', { c: C.pen, size: 20 })
     + lbl(152, 110, 'uma palavra só', { size: 16, fill: C.pen }) + lbl(100, 140, 'em qualquer fonte e tamanho', { size: 15, fill: C.ink }),
     'Em qualquer fonte, a mesma palavra'),
@@ -315,7 +315,7 @@ const D = {
       + lbl(100, 138, 'um ofício leva a outro', { size: 16, fill: C.pen }), 'De aprendiz de barbeiro aos desenhos de neurônios');
   },
   nCaixa: () => svg(
-    sertext(6, 24, [['CASA']], 16) + T(8, 52, 'casa', { size: 21, fill: C.ink }) + `<text x="6" y="80" font-family="Literata, Georgia, serif" font-size="16" font-style="italic" font-weight="700" fill="${C.ink}">Casa</text>`
+    sertext(6, 24, [['CASA']], 16) + T(8, 52, 'casa', { size: 21, fill: C.ink }) + `<text x="6" y="80" font-family="Literata, Georgia, serif" font-size="16" font-style="italic" font-weight="600" fill="${C.ink}">Casa</text>`
     + arr([[60, 20], [80, 44]]) + arr([[60, 48], [80, 50]]) + arr([[60, 76], [80, 56]]) + box(82, 36, 44, 28, 'casa', { c: C.pen, size: 17 }) + lbl(65, 104, 'a mesma palavra', { size: 15, fill: C.pen }),
     'Qualquer fonte, a mesma palavra', 130, 110),
   nSilabas: () => svg(
@@ -1607,6 +1607,211 @@ const D = {
     s += lbl(10, 92, 'durante:', { size: 13, fill: C.red, anchor: 'start' }) + bike(96, 96) + R(110, 66, 18, 14, { strokeWidth: 1.2, ...HB }) + L(116, 80, 112, 84, { strokeWidth: 1.2 })
       + arr([[140, 88], [270, 88]], { stroke: C.graf }) + lbl(205, 82, 'd ≈ 0', { size: 10, fill: GR }) + lbl(330, 93, 'não ajudou', { size: 13, fill: C.red }) + cross(392, 88, 1);
     return svg(s, 'Treinar algumas horas depois de ler ajudou a lembrar; ler pedalando não ajudou', 420, 106);
+  },
+  // ---------- chapter 12 ----------
+  // Vicary: one frame flashed too fast to see, in the middle of the film
+  pipocaFlash: () => {
+    let s = R(6, 20, 188, 54, { strokeWidth: 1.4, ...HG });
+    for (let i = 0; i < 6; i++) { const x = 12 + i * 31, hot = i === 3;
+      s += R(x, 30, 26, 34, { strokeWidth: 1.2, ...WHITE, stroke: hot ? C.red : C.graf })
+        + (hot ? lbl(x + 13, 45, 'coma', { size: 8, fill: C.red }) + lbl(x + 13, 56, 'pipoca', { size: 8, fill: C.red }) : Pl([[x + 3, 60], [x + 10, 46], [x + 15, 54], [x + 19, 48], [x + 24, 60]], { stroke: GR, strokeWidth: 1 })); }
+    s += [50, 84, 118].map(x => Ci(x, 112, 22, { strokeWidth: 1.4, ...WHITE }) + Pa(`M${x - 16} 138 Q${x} 118 ${x + 16} 138`, { strokeWidth: 1.4 })).join('')
+      + Pa('M146 104 L170 104 L166 136 L150 136 Z', { strokeWidth: 1.3, ...WHITE }) + [152, 158, 164].map(x => L(x, 106, x - 1, 134, { stroke: C.red, strokeWidth: 1.4 })).join('') + dots([[150, 100], [158, 97], [166, 100]], 7, '#E8D9C9')
+      + lbl(100, 14, '1 quadro, rápido demais para ver', { size: 12, fill: C.ink });
+    return svg(s, 'Uma frase piscada num único quadro do filme, rápido demais para alguém ver', 200, 146);
+  },
+  // the claim had no data, and nobody could repeat it
+  vicaryReplica: () => svg(
+    L(14, 112, 190, 112, { strokeWidth: 1.4 }) + dash(R(30, 34, 34, 78, { stroke: C.red, strokeWidth: 1.4 }), '5 4') + lbl(47, 26, '+57,5%', { size: 13, fill: C.red }) + qm(47, 76, 0.9)
+    + R(110, 106, 18, 6, { strokeWidth: 1.2, ...HG }) + R(136, 108, 18, 4, { strokeWidth: 1.2, ...HG }) + R(162, 106, 18, 6, { strokeWidth: 1.2, ...HG }) + lbl(145, 94, '≈ 0', { size: 15, fill: C.ink })
+    + lbl(47, 128, 'o anúncio', { size: 12, fill: C.red }) + lbl(47, 142, 'sem dados', { size: 11, fill: GR }) + lbl(145, 128, 'quem tentou', { size: 12, fill: C.ink }) + lbl(145, 142, 'repetir', { size: 12, fill: C.ink }),
+    'O anúncio de 57,5% a mais nunca teve dados, e quem tentou repetir não achou nada', 200, 150),
+  // Loftus: three true childhood stories and one false; a quarter "remembered" it
+  shoppingFalso: () => {
+    const cardAt = (x, inner, fake) => (fake ? dash(R(x, 16, 42, 46, { strokeWidth: 1.4, stroke: C.red }), '4 3') : R(x, 16, 42, 46, { strokeWidth: 1.4, ...WHITE })) + inner;
+    let s = cardAt(8, Pg([[16, 40], [29, 28], [42, 40]], { strokeWidth: 1.2, ...HR }) + R(19, 40, 20, 14, { strokeWidth: 1.2 }), false) + check(46, 14, 0.6)
+      + cardAt(56, Ci(66, 48, 12, { strokeWidth: 1.2 }) + Ci(86, 48, 12, { strokeWidth: 1.2 }) + Pl([[66, 48], [74, 38], [86, 48]], { strokeWidth: 1.2 }), false) + check(94, 14, 0.6)
+      + cardAt(104, R(112, 40, 26, 14, { strokeWidth: 1.2, ...HB }) + L(125, 40, 125, 30, { stroke: C.red, strokeWidth: 1.4 }), false) + check(142, 14, 0.6)
+      + cardAt(152, Ci(166, 32, 10, { strokeWidth: 1.2, ...WHITE }) + L(166, 37, 166, 52, { strokeWidth: 1.2 }) + L(163, 33, 162, 38, { ...PEN, strokeWidth: 1 }) + [24, 34, 44].map(y => L(176, y, 190, y, { stroke: GR, strokeWidth: 1 })).join(''), true)
+      + lbl(173, 76, 'falsa', { size: 11, fill: C.red });
+    s += arr([[166, 82], [154, 92]], { stroke: C.red, strokeWidth: 1.2 }) + thought(110, 106, 128, 34) + lbl(110, 104, 'e tinha uma senhora', { size: 11, fill: C.ink }) + lbl(110, 117, 'de casaco azul...', { size: 11, fill: C.ink })
+      + lbl(100, 146, '1 em cada 4 passou a "lembrar"', { size: 12, fill: C.red });
+    return svg(s, 'Três histórias verdadeiras da infância e uma falsa: um em cada quatro passou a lembrar da falsa, com detalhes', 200, 150);
+  },
+  // a suggestion under hypnosis comes back as a memory
+  barulhoSugerido: () => svg(
+    L(48, 10, 40, 46, { strokeWidth: 1.2 }) + Ci(39, 52, 12, { strokeWidth: 1.2, ...HB }) + Ci(48, 92, 28, { strokeWidth: 1.5, ...WHITE }) + L(40, 92, 46, 92, { strokeWidth: 1.2 }) + L(52, 92, 58, 92, { strokeWidth: 1.2 })
+    + lbl(48, 128, 'sugestão:', { size: 11, fill: GR }) + lbl(48, 142, '"teve um barulho"', { size: 11, fill: C.ink })
+    + L(100, 10, 100, 140, { stroke: LG, strokeWidth: 1 })
+    + Ci(148, 100, 28, { strokeWidth: 1.5, ...WHITE }) + Ci(142, 98, 3, SOLID(C.ink)) + Ci(154, 98, 3, SOLID(C.ink)) + thought(158, 42, 72, 44)
+    + Pg(Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, r = i % 2 ? 9 : 19; return [160 + r * Math.cos(a), 40 + r * Math.sin(a)]; }), { stroke: C.red, strokeWidth: 1.2, ...HR }) + lbl(160, 45, 'BUM', { size: 10, fill: C.ink })
+    + lbl(150, 128, 'depois:', { size: 11, fill: GR }) + lbl(150, 142, '"eu ouvi!"', { size: 11, fill: C.red }),
+    'Uma sugestão feita sob hipnose voltou depois como lembrança de verdade'),
+  // an hour of "subconscious" audio at night is an hour less of the sleep that files the day
+  audioRoubaSono: () => {
+    let s = moon(184, 30, 9) + lbl(14, 28, 'a noite', { size: 12, fill: C.ink, anchor: 'start' }) + R(14, 64, 172, 22, { strokeWidth: 1.3, ...HB });
+    for (let h = 1; h < 8; h++) s += L(14 + h * 21.5, 64, 14 + h * 21.5, 86, { stroke: '#fff', strokeWidth: 1.4 });
+    s += R(14, 64, 21.5, 22, { strokeWidth: 1, ...WHITE, stroke: C.red }) + cross(25, 75, 0.6)
+      + Pa('M14 52 Q25 34 36 52', { strokeWidth: 1.6 }) + R(10, 48, 7, 11, { strokeWidth: 1.3, ...HG }) + R(33, 48, 7, 11, { strokeWidth: 1.3, ...HG })
+      + lbl(46, 48, '1 h de áudio no fone', { size: 12, fill: C.red, anchor: 'start' })
+      + lbl(100, 112, 'uma hora a menos do sono', { size: 12, fill: C.pen }) + lbl(100, 128, 'que arquiva o que você leu', { size: 12, fill: C.pen });
+    return svg(s, 'Uma hora de áudio no fone à noite é uma hora a menos do sono que arquiva o que você leu', 200, 140);
+  },
+  // hypnosis raises certainty, not accuracy
+  certezaSemAcerto: () => svg(
+    L(14, 116, 190, 116, { strokeWidth: 1.4 }) + R(26, 66, 22, 50, { strokeWidth: 1.3, ...HB }) + R(58, 66, 22, 50, { strokeWidth: 1.3, ...HB }) + lbl(53, 56, '=', { size: 18, fill: C.ink })
+    + R(116, 78, 22, 38, { strokeWidth: 1.3, ...HG }) + R(148, 20, 22, 96, { strokeWidth: 1.3, ...HR }) + arr([[127, 70], [140, 34]], { stroke: C.red, strokeWidth: 1.3 })
+    + lbl(53, 134, 'acertos', { size: 13, fill: C.pen }) + lbl(143, 134, 'certeza', { size: 13, fill: C.red }) + lbl(100, 150, 'antes e depois da hipnose', { size: 11, fill: GR }),
+    'Hipnose: os acertos ficam iguais e a certeza dispara', 200, 154),
+  // a slogan pulls the opposite thoughts; a script says what to do
+  sloganVsRoteiro: () => svg(
+    speech(6, 14, 90, 28) + lbl(51, 33, '"eu absorvo tudo"', { size: 11, fill: C.ink }) + thought(34, 78, 48, 20) + lbl(34, 82, 'será?', { size: 11, fill: C.red })
+    + thought(70, 104, 58, 20) + lbl(70, 108, 'nem lembro', { size: 11, fill: C.red }) + lbl(50, 140, 'slogan', { size: 13, fill: C.red })
+    + L(102, 12, 102, 144, { stroke: LG, strokeWidth: 1 })
+    + R(112, 14, 82, 98, { strokeWidth: 1.4, ...WHITE }) + [['1. objetivo', 36], ['2. ideia', 56], ['3. feche', 76], ['4. lembre', 96]].map(([t, y]) => lbl(120, y, t, { size: 12, fill: C.ink, anchor: 'start' }) + check(182, y - 5, 0.6)).join('')
+    + lbl(153, 140, 'roteiro', { size: 13, fill: C.pen }),
+    'Um slogan puxa os pensamentos contrários; um roteiro diz o que fazer passo a passo'),
+  // a pacer pushes the eyes: more words per minute, fewer details
+  marcapassoOlhos: () => {
+    let s = [30, 46, 62].map(y => textLine(14, y, [24, 30, 18, 34, 22, 26], 6).svg).join('');
+    s += Cv([[20, 24], [60, 8], [104, 24]], { ...PEN, strokeWidth: 1.3 }) + arr([[104, 24], [148, 8], [186, 22]], { strokeWidth: 1.3 })
+      + Pa('M128 74 L150 72 Q156 72 156 76 Q156 80 150 80 L136 80 Q132 88 124 86 Z', { strokeWidth: 1.4, ...WHITE }) + [80, 86].map(y => L(96, y - 6, 118, y - 6, { stroke: GR, strokeWidth: 1 })).join('')
+      + lbl(56, 104, 'palavras/min', { size: 12, fill: C.ink }) + arr([[56, 140], [56, 112]], { stroke: C.pen, strokeWidth: 2 })
+      + lbl(146, 104, 'detalhes', { size: 12, fill: C.ink }) + arr([[146, 112], [146, 140]], { stroke: C.red, strokeWidth: 2 });
+    return svg(s, 'Um marcapasso empurra os olhos: sobem as palavras por minuto e caem os detalhes', 200, 146);
+  },
+
+  // margin, promises table: speed against comprehension is a trade
+  trocaVelComp: () => svg(
+    L(14, 30, 116, 68, { strokeWidth: 2.4 }) + Pg([[65, 50], [52, 78], [78, 78]], { strokeWidth: 1.4, ...HG })
+    + lbl(22, 22, 'ppm', { size: 15, fill: C.pen }) + arr([[40, 26], [40, 8]], { stroke: C.pen, strokeWidth: 1.6 }) + lbl(88, 96, 'entende', { size: 15, fill: C.red }) + arr([[118, 70], [118, 86]], { stroke: C.red, strokeWidth: 1.6 }),
+    'Velocidade e compreensão são uma troca: uma sobe, a outra desce', 130, 100),
+  // margin: going back is the brain checking
+  voltaConfere: () => {
+    const t = textLine(8, 66, [24, 16, 28, 20, 22], 5);
+    return svg(t.svg + Cv([[t.xs[0], 58], [(t.xs[0] + t.xs[1]) / 2, 46], [t.xs[1], 58]], { ...PEN, strokeWidth: 1.3 }) + Cv([[t.xs[1], 58], [(t.xs[1] + t.xs[2]) / 2, 46], [t.xs[2], 58]], { ...PEN, strokeWidth: 1.3 })
+      + Cv([[t.xs[2], 58], [(t.xs[2] + t.xs[3]) / 2, 46], [t.xs[3], 58]], { ...PEN, strokeWidth: 1.3 }) + arr([[t.xs[3], 74], [(t.xs[1] + t.xs[3]) / 2, 90], [t.xs[1], 76]], { stroke: C.red, strokeWidth: 1.5 })
+      + lbl(65, 28, 'voltar é conferir', { size: 14, fill: C.red }), 'Voltar no texto é o cérebro conferindo', 130, 100);
+  },
+  // margin: Bionic Reading reads at the same speed
+  bionicNegrito: () => svg(
+    `<text x="8" y="34" font-family="Literata, Georgia, serif" font-size="16" fill="${C.ink}"><tspan font-weight="600">Le</tspan>itura <tspan font-weight="600">rá</tspan>pida</text>`
+    + `<text x="8" y="66" font-family="Literata, Georgia, serif" font-size="16" fill="${C.ink}">Leitura rápida</text>` + lbl(124, 52, '=', { size: 20, fill: C.pen, anchor: 'end' })
+    + lbl(65, 94, 'mesma velocidade', { size: 14, fill: C.pen }), 'Negrito no começo das palavras: mesma velocidade', 130, 100),
+  // margin: "attention lasts 10 minutes" rests on one manuscript from 1978
+  atencao1978: () => svg(
+    R(10, 6, 110, 38, { strokeWidth: 1.5, ...WHITE, stroke: C.red }) + lbl(65, 31, 'atenção: 10 min', { size: 15, fill: C.red }) + L(65, 44, 65, 66, { strokeWidth: 1.2 })
+    + R(54, 66, 22, 26, { strokeWidth: 1.3, ...WHITE }) + lbl(65, 84, '1978', { size: 10, fill: C.ink }) + lbl(65, 108, 'um manuscrito só', { size: 14, fill: GR }),
+    'A ideia de que a atenção dura 10 minutos se apoia num único manuscrito de 1978', 130, 114),
+  // margin, methods table: subliminal tapes with swapped labels
+  rotulosTrocados: () => svg(
+    lbl(65, 22, 'autoestima', { size: 15, fill: C.red }) + R(10, 34, 110, 52, { strokeWidth: 1.5, ...HG }) + R(18, 38, 94, 14, { strokeWidth: 1.2, ...WHITE })
+    + lbl(65, 50, 'memória', { size: 13, fill: C.ink }) + L(38, 46, 92, 44, { stroke: C.red, strokeWidth: 1.6 }) + R(36, 58, 58, 22, { strokeWidth: 1.2, ...WHITE })
+    + Ci(52, 69, 13, { strokeWidth: 1.2 }) + Ci(78, 69, 13, { strokeWidth: 1.2 }) + lbl(65, 106, 'rótulo trocado', { size: 14, fill: C.ink }),
+    'Fitas subliminares com os rótulos trocados: as pessoas melhoraram no que dizia o rótulo', 130, 112),
+  // margin: baroque at 60 beats, "1,000% faster" never repeated
+  barroco60: () => svg(
+    Pg([[22, 92], [70, 92], [58, 18], [34, 18]], { strokeWidth: 1.4, ...HG }) + L(46, 84, 60, 26, { strokeWidth: 1.8 }) + R(52, 40, 12, 8, { strokeWidth: 1.2, ...WHITE }) + lbl(46, 108, '60', { size: 14, fill: C.ink })
+    + lbl(102, 44, '1.000%', { size: 15, fill: C.red }) + L(80, 40, 124, 36, { stroke: C.red, strokeWidth: 1.6 }) + lbl(102, 70, 'não se', { size: 13, fill: GR }) + lbl(102, 86, 'repetiu', { size: 13, fill: GR }),
+    'Barroco a 60 batidas e a promessa de 1.000% mais rápido: não se repetiu', 130, 114),
+  // margin: binaural beats "synchronized" in 5 of 14 studies
+  binaural5de14: () => {
+    let s = lbl(65, 18, '5 de 14 estudos', { size: 15, fill: C.pen });
+    for (let i = 0; i < 14; i++) s += Ci(14 + (i % 7) * 17, 40 + Math.floor(i / 7) * 22, 12, i < 5 ? SOLID(C.pen) : { strokeWidth: 1.2, stroke: GR });
+    return svg(s + lbl(65, 98, 'o resto, nada', { size: 14, fill: GR }), 'As batidas binaurais sincronizaram o cérebro em só 5 de 14 estudos', 130, 106);
+  },
+  // margin: flashing light glasses: risk of seizure
+  luzPiscante: () => svg(
+    Ci(34, 56, 30, { strokeWidth: 1.6, ...HB }) + Ci(72, 56, 30, { strokeWidth: 1.6, ...HB }) + Pa('M49 54 Q53 48 57 54', { strokeWidth: 1.4 }) + rays(53, 56, 30, 38, 7, -170, -10, { stroke: C.red, strokeWidth: 1.4 })
+    + Pg([[110, 32], [126, 62], [94, 62]], { ...RED, strokeWidth: 1.8 }) + L(110, 42, 110, 52, { ...RED, strokeWidth: 2 }) + Ci(110, 57, 3, SOLID(C.red))
+    + lbl(65, 98, 'risco de crise', { size: 15, fill: C.red }),
+    'Óculos de luz piscante: sem evidência para estudar e com risco de crise convulsiva', 130, 106),
+
+  // what helps is simple and cheap; the "frequency" headset is expensive and unproven
+  simplesBarato: () => svg(
+    L(8, 104, 96, 104, { strokeWidth: 1.5 }) + E(26, 102, 26, 6, { strokeWidth: 1.3 }) + Pl([[26, 100], [18, 62], [38, 42]], { strokeWidth: 1.6 })
+    + Pg([[32, 36], [56, 30], [60, 46], [40, 52]], { strokeWidth: 1.3, ...HR }) + Pg([[42, 52], [60, 46], [86, 96], [54, 100]], { stroke: 'none', ...hatch('#F6D3CE', 4) }) + bookO(70, 80, 40) + check(84, 24, 1)
+    + L(104, 10, 104, 140, { stroke: LG, strokeWidth: 1 })
+    + Pa('M120 72 Q150 30 180 72', { strokeWidth: 1.7 }) + R(114, 66, 12, 22, { strokeWidth: 1.4, ...HG }) + R(174, 66, 12, 22, { strokeWidth: 1.4, ...HG })
+    + wave(122, 102, 56, 4, 3, { stroke: C.pen, strokeWidth: 1.1 }) + Pg([[126, 18], [162, 18], [170, 28], [162, 38], [126, 38]], { strokeWidth: 1.3, ...WHITE }) + lbl(146, 33, 'R$ 497', { size: 11, fill: C.red }) + cross(184, 24, 0.9)
+    + lbl(52, 128, 'simples e barato', { size: 12, fill: C.pen }) + lbl(150, 128, 'caro, sem prova', { size: 12, fill: C.red }),
+    'O que ajuda é simples e barato: luz boa e silêncio; o fone de frequências é caro e sem prova', 200, 140),
+  // margin, light table: about 500 lux on the desk
+  lux500: () => svg(
+    Pg([[44, 12], [86, 12], [96, 32], [34, 32]], { strokeWidth: 1.4, ...HR }) + L(65, 2, 65, 12, { strokeWidth: 1.2 })
+    + Pg([[36, 32], [94, 32], [116, 82], [14, 82]], { stroke: 'none', ...hatch('#F6D3CE', 4) }) + bookO(65, 62, 50) + L(6, 86, 124, 86, { strokeWidth: 1.4 })
+    + lbl(65, 104, '500 lux', { size: 15, fill: C.pen }), 'Cerca de 500 lux na mesa para ler', 130, 110),
+  // margin: speech you understand fights reading for the same inner voice
+  falaDisputa: () => svg(
+    speech(4, 6, 50, 26) + lbl(29, 24, 'blá blá', { size: 12, fill: C.ink }) + bookO(98, 12, 44)
+    + arr([[34, 44], [56, 62]], { stroke: C.red, strokeWidth: 1.5 }) + arr([[96, 44], [74, 62]], { stroke: C.pen, strokeWidth: 1.5 })
+    + Pg([[50, 64], [80, 64], [70, 84], [60, 84]], { strokeWidth: 1.4, ...HG }) + lbl(65, 104, 'mesmo canal', { size: 14, fill: C.red }),
+    'Uma fala que você entende disputa com a leitura o mesmo canal da voz interna', 130, 110),
+  // the red lines: study at 60 to 70 dBA, never past 80 on average
+  volume80: () => {
+    const cx = 100, cy = 112, r = 74, ang = v => (180 + (v - 40) / 60 * 180) * Math.PI / 180, P = (v, rr = r) => [cx + rr * Math.cos(ang(v)), cy + rr * Math.sin(ang(v))];
+    const wedge = (a, b, o) => Pg([[cx, cy], ...Array.from({ length: 7 }, (_, i) => P(a + (b - a) * i / 6))], o);
+    let s = wedge(60, 70, { strokeWidth: 1, stroke: C.pen, ...HB }) + wedge(80, 100, { strokeWidth: 1, stroke: C.red, ...HR })
+      + Cv(Array.from({ length: 13 }, (_, i) => P(40 + i * 5)), { strokeWidth: 1.6 });
+    [40, 60, 70, 80, 100].forEach(v => { s += L(...P(v, r - 6), ...P(v, r + 2), { strokeWidth: 1.2 }) + lbl(...P(v, r + 12), String(v), { size: 11, fill: v === 80 ? C.red : C.ink }); });
+    s += L(cx, cy, ...P(80, r - 16), { stroke: C.ink, strokeWidth: 2.4 }) + Ci(cx, cy, 8, SOLID(C.ink))
+      + lbl(cx, cy + 22, 'estudo: 60 a 70 dBA', { size: 12, fill: C.pen }) + lbl(cx, cy + 38, '+3 dB = metade do tempo seguro', { size: 11, fill: C.red });
+    return svg(s, 'Som de estudo entre 60 e 70 dBA; o limite médio é 80 dBA, e cada 3 dB a mais corta pela metade o tempo seguro', 200, 156);
+  },
+  // "95%" without source against about 43% of daily actions repeated as habits
+  pizza95: () => {
+    const pie = (cx, cy, r, from, to, o) => Pg([[cx, cy], ...Array.from({ length: 13 }, (_, i) => { const a = (from + (to - from) * i / 12) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; })], o);
+    return svg(Ci(52, 62, 72, { strokeWidth: 1.4 }) + pie(52, 62, 36, -90, 252, { strokeWidth: 1, stroke: C.red, ...HR }) + cross(90, 24, 0.9)
+      + Ci(148, 62, 72, { strokeWidth: 1.4, ...WHITE }) + pie(148, 62, 36, -90, 65, { strokeWidth: 1, stroke: C.pen, ...HB })
+      + lbl(52, 118, '"95%"', { size: 15, fill: C.red }) + lbl(52, 134, 'sem fonte', { size: 11, fill: GR })
+      + lbl(148, 118, '43%', { size: 15, fill: C.pen }) + lbl(148, 134, 'hábitos repetidos', { size: 11, fill: GR }),
+      'Os cursos dizem 95% sem fonte; os estudos de diário acham cerca de 43% de ações repetidas por hábito', 200, 142);
+  },
+  // red flags pinned to the ad
+  bandeirasVermelhas: () => {
+    let s = R(8, 14, 70, 124, { strokeWidth: 1.5, ...WHITE }) + lbl(43, 42, '10×', { size: 22, fill: C.red }) + lbl(43, 60, 'mais rápido', { size: 10, fill: C.ink })
+      + Ci(28, 84, 12, { strokeWidth: 1.2, ...WHITE }) + lbl(56, 88, '"mudou', { size: 9, fill: GR }) + lbl(56, 98, 'tudo!"', { size: 9, fill: GR })
+      + R(20, 110, 46, 16, { strokeWidth: 1.3, ...HR }) + lbl(43, 122, 'só hoje', { size: 10, fill: C.ink });
+    ['número mágico', '"sem esforço"', 'só depoimento', 'frequências', 'venda em escada'].forEach((t, i) => { const y = 30 + i * 24;
+      s += flag(90, y + 6, 0.5) + lbl(102, y, t, { size: 12, fill: C.red, anchor: 'start' }); });
+    return svg(s, 'Sinais de alerta num anúncio: número mágico, sem esforço, só depoimento, frequências e venda em escada', 200, 146);
+  },
+  // marketing exaggeration everyone gets, against a promise meant literally
+  sloganLiteral: () => svg(
+    Pg([[14, 40], [80, 40], [76, 116], [18, 116]], { strokeWidth: 1.5, ...WHITE }) + Pl([[14, 40], [22, 30], [72, 30], [80, 40]], { strokeWidth: 1.3 })
+    + lbl(47, 66, 'Vitória', { size: 13, fill: C.red }) + lbl(47, 82, 'em cada', { size: 13, fill: C.red }) + lbl(47, 98, 'mordida!', { size: 13, fill: C.red }) + check(88, 26, 0.9)
+    + lbl(47, 136, 'todo mundo entende', { size: 11, fill: GR })
+    + R(112, 36, 74, 62, { strokeWidth: 1.5, ...WHITE }) + lbl(149, 60, '10× mais', { size: 13, fill: C.red }) + lbl(149, 76, 'rápido!', { size: 13, fill: C.red }) + lbl(149, 92, 'R$ 997', { size: 10, fill: C.ink }) + cross(186, 26, 0.9)
+    + lbl(149, 120, 'pede que acredite', { size: 11, fill: C.ink }) + lbl(149, 134, 'ao pé da letra', { size: 11, fill: C.red }),
+    'O slogan da hamburgueria é um exagero que todo mundo entende; o curso pede que você acredite ao pé da letra', 200, 144),
+  // a start ritual and a sentence you believe: the calm, for free
+  ritualInicio: () => svg(
+    cup(30, 96, 1.4) + card(62, 30, 86, 50) + lbl(105, 52, 'vou ler 20 min', { size: 11, fill: C.ink }) + lbl(105, 68, 'e lembrar 3 ideias', { size: 11, fill: C.pen })
+    + arr([[150, 56], [168, 56]]) + bookO(184, 44, 28) + lbl(100, 122, 'ritual de início', { size: 13, fill: C.pen }) + lbl(100, 138, 'de graça', { size: 12, fill: GR }),
+    'Um ritual de início e uma frase em que você acredita: a calma, de graça', 200, 146),
+  // chapter-end recap: before buying a "subconscious" course
+  checklistCompra: () => {
+    let s = lbl(210, 16, 'antes de comprar um curso de "subconsciente"', { size: 15, fill: C.pen }) + R(10, 28, 276, 140, { strokeWidth: 1.5, ...WHITE });
+    ['tem estudo publicado, ou só depoimento?', 'promete número mágico (95%, 10×)?', 'diz "sem esforço" ou "dormindo"?', 'fala em frequências ou ondas alfa?', 'vende em escada, nível por nível?'].forEach((t, i) => { const y = 52 + i * 25;
+      s += R(22, y - 12, 14, 14, { strokeWidth: 1.3 }) + lbl(46, y, t, { size: 13, fill: C.ink, anchor: 'start' }); });
+    s += R(304, 40, 108, 82, { strokeWidth: 1.4, ...WHITE }) + R(304, 40, 108, 16, { strokeWidth: 1.3, ...HR });
+    for (let d = 0; d < 14; d++) { const x = 310 + (d % 7) * 14.5, y = 62 + Math.floor(d / 7) * 26; s += R(x, y, 11, 20, { strokeWidth: 1, ...(d < 7 ? HB : WHITE), stroke: d < 7 ? C.pen : LG }); }
+    s += lbl(358, 142, '7 dias para desistir', { size: 12, fill: C.pen }) + lbl(358, 158, 'e guarde os prints', { size: 12, fill: GR });
+    return svg(s, 'Antes de comprar um curso: estudo publicado, número mágico, sem esforço, frequências, venda em escada; e 7 dias para desistir', 420, 172);
+  },
+  // worked example of the checklist: one made-up ad, each promise tied to the red flag it raises
+  anuncioExemplo: () => {
+    let s = R(10, 8, 198, 142, { strokeWidth: 1.5, ...WHITE }) + lbl(109, 25, 'curso "Mente Turbo"', { size: 14, fill: C.ink }) + L(18, 33, 200, 33, { stroke: LG, strokeWidth: 1 });
+    const ad = ['"mudou minha vida!" (Ana, SP)', '95% do cérebro, 10× mais rápido', 'aprenda ouvindo enquanto dorme', 'áudio em ondas alfa', 'nível 1 → 2 → 3 (VIP)'];
+    const fl = ['só depoimento', 'número mágico', 'sem esforço', 'frequências', 'venda em escada'];
+    ad.forEach((t, i) => { const y = 54 + i * 21;
+      s += lbl(20, y, t, { size: 12.5, fill: C.ink, anchor: 'start' });
+      s += dash(L(212, y - 4, 236, y - 4, { stroke: LG, strokeWidth: 1 }), '1 3');
+      s += R(242, y - 11, 13, 13, { strokeWidth: 1.2 }) + check(249, y - 5, 0.75, { ...RED, strokeWidth: 1.8 });
+      s += lbl(263, y, fl[i], { size: 12.5, fill: GR, anchor: 'start' }); });
+    s += Ci(381, 70, 46, { ...RED, strokeWidth: 1.6 }) + lbl(381, 77, '5/5', { size: 19, fill: C.red });
+    s += lbl(381, 116, 'guarde o', { size: 13, fill: C.red }) + lbl(381, 131, 'dinheiro', { size: 13, fill: C.red });
+    return svg(s, 'Exemplo: um anúncio de curso passado pelo checklist; depoimento, número mágico, dormindo, ondas alfa e venda em escada marcam 5 de 5 sinais', 420, 158);
   },
 };
 module.exports = D;

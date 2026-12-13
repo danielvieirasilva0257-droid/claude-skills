@@ -174,3 +174,14 @@
 35-cap11-b.html:Escolha um cheiro diferente e discreto|cheiroNovo|rn|cheiro diferente
 35-cap11-b.html:Repita por pelo menos 3 dias e noites seguidos|tresNoites|rn|3 dias e noites
 35-cap11-b.html:por um caminho curto|atalhoOlfato|l|caminho curto
+# chapter 12
+41-cap12.html:rápido demais para alguém perceber|pipocaFlash|r|rápido demais
+41-cap12.html:ninguém conseguiu repetir o efeito|vicaryReplica|r|repetir o efeito
+41-cap12.html:acrescentaram uma quarta, falsa|shoppingFalso|l|uma quarta, falsa
+41-cap12.html:tinham acordado com barulhos altos|barulhoSugerido|r|barulhos altos
+41-cap12.html:uma hora roubada do sono|audioRoubaSono|r|roubada do sono
+41-cap12.html:muito mais certeza|certezaSemAcerto|l|muito mais certeza
+41-cap12.html:entre um slogan e um roteiro|sloganVsRoteiro|r|um slogan
+41-cap12.html:um marcapasso (o dedo|marcapassoOlhos|l|um marcapasso
+41-cap12.html:Desconfie quando encontrar|bandeirasVermelhas|l|Desconfie
+41-cap12.html:acredite ao pé da letra|sloganLiteral|r|ao pé da letra

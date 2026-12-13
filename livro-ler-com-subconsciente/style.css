@@ -36,7 +36,12 @@
 
 @page { size: A4; margin: 22mm 14mm 25mm 14mm; }
 * { box-sizing: border-box; }
-html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  /* Chrome shrinks the whole print to fit the widest element. The book was laid out and reviewed
+     at 688/762 (body text prints at ~10.5pt), so the page is pinned at 762px wide: the scale stays
+     fixed and editing one chapter no longer reflows the others. Nothing may go past 762px
+     (check with tools/overflow.js). */
+  min-width: 762px; }
 body {
   margin: 0; padding: 0 22mm; width: 182mm; color: var(--ink); background: var(--paper);
   font-family: "Literata", Georgia, serif; font-size: 11.6pt; line-height: 1.62; font-weight: 400;
@@ -345,3 +350,8 @@ svg.cg-ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-even
 .ex .ex-main .draw.exf { clear: right; margin: 4mm 0 2mm; }          /* worked example of the exercise, below the sticky note */
 .ex .ex-main .draw.exs { clear: right; width: 112mm; margin: 2mm 0 1mm; }  /* same, smaller, to fit the gap left on the page */
 .ex .ex-main .draw.exq { clear: right; width: 72mm; margin: 2mm auto 1mm; }  /* a 200 x 150 sketch used as the worked example */
+/* table with drawings in the margin beside its last column (data-s="m"): shorter, so the
+   31mm drawing still ends inside the pinned 762px page width */
+table.full.mn { width: calc(100% + 7mm); margin-right: -7mm; }
+table.full.mn { break-inside: auto; }
+table.mn tr { break-inside: avoid; }
