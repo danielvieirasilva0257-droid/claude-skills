@@ -185,3 +185,19 @@
 41-cap12.html:um marcapasso (o dedo|marcapassoOlhos|l|um marcapasso
 41-cap12.html:Desconfie quando encontrar|bandeirasVermelhas|l|Desconfie
 41-cap12.html:acredite ao pé da letra|sloganLiteral|r|ao pé da letra
+51-cap13.html:parar no meio faz você voltar amanhã|voltarAmanha|l|voltar amanhã
+51-cap13.html:O gatilho aparece, e a ação vem sozinha|gatilhoAcao|r|O gatilho aparece
+51-cap13.html:O que derruba o hábito é falhar dois dias seguidos|doisSeguidos|r|dois dias seguidos
+51-cap13.html:depois do almoço) e escreva o plano|quandoEntao|r|escreva o plano
+51-cap13.html:O celular fica em outro cômodo|outroComodo|r|outro cômodo
+51-cap13.html:Escreva uma pergunta curiosa|perguntaCuriosa|r|uma pergunta curiosa
+51-cap13.html:sem antes tentar lembrar dele|lembrarDepoisOlhar|r|tentar lembrar
+51-cap13.html:uma decisão, um projeto, uma conversa|ondeUso|r|um projeto
+51-cap13.html:para o fim da tarde ou a noite|dificilNoite|r|fim da tarde
+51-cap13.html:diga ou escreva as 3 a 5 ideias do dia|tresIdeias|r|3 a 5 ideias
+51-cap13.html:antes do celular e antes das anotações|manhaLembrar|r|antes do celular
+51-cap13.html:inspeção de 1 a 2 minutos e 3 perguntas|perguntasPalpite|r|3 perguntas
+51-cap13.html:Antes de abrir, decida|marchaEscolhida|r|decida
+51-cap13.html:depois de ler: de 5 a 10 minutos|blocoPausaBloco|r|de 5 a 10 minutos
+51-cap13.html:algumas horas depois de ler|lerDepoisMover|r|depois de ler
+51-cap13.html:o ganho aparece na lembrança do dia seguinte|sensacaoVsDia|r|na lembrança

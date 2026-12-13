@@ -1813,5 +1813,265 @@ const D = {
     s += lbl(381, 116, 'guarde o', { size: 13, fill: C.red }) + lbl(381, 131, 'dinheiro', { size: 13, fill: C.red });
     return svg(s, 'Exemplo: um anúncio de curso passado pelo checklist; depoimento, número mágico, dormindo, ondas alfa e venda em escada marcam 5 de 5 sinais', 420, 158);
   },
+  // ---- chapter 13: habits ----
+  // Hemingway: stop while it goes well, knowing what comes next; the night works on it; pick up there tomorrow
+  paraNoMeio: () => {
+    const bar = (x1, y, x2, o = {}) => L(x1, y, x2, y, { stroke: GR, strokeWidth: 1.7, roughness: 0.5, ...o });
+    const sheet = (x, cont) => {
+      let t = R(x, 26, 60, 84, { strokeWidth: 1.4, ...WHITE });
+      [38, 48, 58, 68].forEach(y => t += bar(x + 7, y, x + 53));
+      t += bar(x + 7, 78, x + 31);
+      if (cont) t += bar(x + 33, 78, x + 53, PEN) + bar(x + 7, 88, x + 53, PEN) + bar(x + 7, 98, x + 40, PEN);
+      return t;
+    };
+    let s = lbl(38, 17, 'hoje', { size: 13, fill: C.ink }) + sheet(8, false) + L(41, 70, 41, 85, { ...RED, strokeWidth: 2.1 }) + lbl(38, 101, 'pare aqui', { size: 12, fill: C.red });
+    s += lbl(162, 17, 'amanhã', { size: 13, fill: C.ink }) + sheet(132, true);
+    s += moon(100, 20, 9) + E(100, 54, 50, 30, { strokeWidth: 1.3, ...WHITE }) + gear(100, 54, 7);
+    s += lbl(100, 84, 'trabalha', { size: 12, fill: C.pen }) + lbl(100, 96, 'sozinho', { size: 12, fill: C.pen });
+    s += arr([[38, 116], [100, 136], [160, 116]], { strokeWidth: 1.3 });
+    return svg(s, 'Pare no meio, sabendo o que vem: de noite o subconsciente trabalha no texto, e no dia seguinte você continua dali', 200, 144);
+  },
+  // the Ovsiankina verdict: an open task pulls you back, but is not remembered better
+  voltarAmanha: () => {
+    let s = '';
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { if (r === 1 && c === 2) continue; s += R(10 + c * 24, 18 + r * 24, 24, 24, { strokeWidth: 1.3, ...((r + c) % 2 ? HB : WHITE) }); }
+    s += dash(R(58, 42, 24, 24, { ...RED, strokeWidth: 1.4 }), '3 3') + qm(70, 54, 0.55);
+    s += lbl(46, 86, 'ficou aberto', { size: 12, fill: GR });
+    s += lbl(94, 30, 'vontade de voltar', { size: 12.5, fill: C.ink, anchor: 'start' }) + check(186, 24, 0.75);
+    s += lbl(94, 58, 'lembrar mais', { size: 12.5, fill: C.ink, anchor: 'start' }) + cross(186, 53, 0.6);
+    s += lbl(94, 86, 'pausa leve ajuda', { size: 12.5, fill: C.ink, anchor: 'start' }) + check(186, 80, 0.75);
+    return svg(s, 'O que ficou aberto: dá vontade de voltar (sim), não faz lembrar mais (não), e a pausa leve ajuda (sim)', 200, 100);
+  },
+  // William James' automatism: the trigger fires the action, no decision in between
+  gatilhoAcao: () => {
+    let s = E(100, 24, 104, 28, { strokeWidth: 1.3, ...WHITE }) + lbl(100, 29, 'leio ou não leio?', { size: 12, fill: GR }) + L(60, 27, 140, 23, { ...RED, strokeWidth: 1.2 });
+    s += cup(30, 98, 1.2) + lbl(30, 118, 'gatilho', { size: 13, fill: C.ink });
+    s += arr([[54, 84], [118, 84]], { strokeWidth: 1.6 }) + lbl(86, 76, 'sem decidir', { size: 12, fill: C.pen });
+    s += bookO(156, 66, 62) + lbl(156, 118, 'ação', { size: 13, fill: C.ink });
+    s += lbl(100, 138, 'a atenção fica para o texto', { size: 12, fill: C.pen });
+    return svg(s, 'O gatilho (o café) dispara a leitura sem decidir; a pergunta leio ou não leio some, e a atenção fica para o texto', 200, 146);
+  },
+  // missing one day vs missing two in a row
+  doisSeguidos: () => {
+    const row = (y, marks, lab, ok) => {
+      let t = lbl(8, y - 7, lab, { size: 12, fill: GR, anchor: 'start' });
+      marks.forEach((m, i) => { const x = 8 + i * 15.5;
+        t += R(x, y, 13, 13, { strokeWidth: 1.1, stroke: m === 0 ? LG : C.graf });
+        if (m === 1) t += check(x + 6, y + 7, 0.48, { strokeWidth: 1.6 });
+        if (m === 2) t += cross(x + 6.5, y + 6.5, 0.42, { strokeWidth: 1.8 }); });
+      return t + lbl(184, y + 11, ok ? 'segue' : 'cai', { size: 13.5, fill: ok ? C.pen : C.red });
+    };
+    const s = row(22, [1, 1, 1, 1, 2, 1, 1, 1, 1, 1], 'falhou 1 dia', true) + row(66, [1, 1, 1, 2, 2, 0, 0, 0, 0, 0], 'falhou 2 seguidos', false);
+    return svg(s, 'Falhar um dia: o hábito segue. Falhar dois dias seguidos: o hábito cai', 200, 90);
+  },
+  // one habit per step, not fifteen at once
+  umPorVez: () => {
+    const rc = (cx, cy, w, h, a) => { const c = Math.cos(a), sn = Math.sin(a); return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => [cx + x * c - y * sn, cy + x * sn + y * c]); };
+    let s = '';
+    [[22, 84, 0.3], [40, 78, -0.4], [30, 96, -0.1], [50, 94, 0.5], [18, 106, -0.5], [42, 110, 0.2], [58, 108, -0.25], [34, 88, 0.8]].forEach(([x, y, a]) => s += Pg(rc(x, y, 24, 15, a), { strokeWidth: 1.2, ...WHITE }));
+    s += cross(38, 96, 1.5) + lbl(38, 140, '15 de uma vez', { size: 12, fill: C.red });
+    s += Pg([[80, 124], [80, 102], [109, 102], [109, 80], [138, 80], [138, 58], [167, 58], [167, 36], [196, 36], [196, 124]], { strokeWidth: 1.5, ...HB });
+    ['H1', 'H2', 'H3'].forEach((t, i) => { const x = 83 + i * 29, y = 102 - i * 22; s += R(x, y - 15, 23, 13, { strokeWidth: 1.2, ...WHITE }) + lbl(x + 11.5, y - 5, t, { size: 11, fill: C.ink }); });
+    s += dash(R(170, 21, 23, 13, { strokeWidth: 1.2, stroke: C.pen }), '3 2') + lbl(181.5, 31, '+1', { size: 11, fill: C.pen });
+    s += lbl(140, 140, 'um a cada 2 a 4 semanas', { size: 12, fill: C.pen });
+    return svg(s, 'Quinze hábitos de uma vez não sobem; um por degrau, um novo a cada duas a quatro semanas', 200, 148);
+  },
+  // H1: the when-then plan written down, plus the marked calendar
+  quandoEntao: () => {
+    let s = R(8, 8, 184, 86, { strokeWidth: 1.4, ...WHITE }) + L(8, 56, 192, 56, { stroke: LG, strokeWidth: 0.9 });
+    s += lbl(17, 28, 'quando eu tomar o café,', { size: 13, fill: C.ink, anchor: 'start' }) + lbl(17, 47, 'vou ler 15 min na poltrona.', { size: 13, fill: C.ink, anchor: 'start' });
+    s += lbl(17, 72, 'se eu pegar o celular,', { size: 12.5, fill: C.red, anchor: 'start' }) + lbl(17, 87, 'ele vai para outro cômodo.', { size: 12.5, fill: C.red, anchor: 'start' });
+    [1, 1, 1, 1, 2, 1, 1].forEach((m, i) => { const x = 8 + i * 17; s += R(x, 104, 14, 14, { strokeWidth: 1.1 }) + (m === 1 ? check(x + 6.5, 111, 0.5, { strokeWidth: 1.6 }) : cross(x + 7, 111, 0.42, { strokeWidth: 1.8 })); });
+    s += lbl(160, 116, 'marque os dias', { size: 12, fill: GR });
+    return svg(s, 'O plano escrito: quando eu tomar o café, vou ler 15 minutos na poltrona; se pegar o celular, ele vai para outro cômodo; e os dias marcados', 200, 126);
+  },
+  // H2: seen from above, the book waits in one room, the phone sleeps in the other
+  outroComodo: () => {
+    let s = R(8, 12, 184, 102, { strokeWidth: 1.7, ...WHITE });
+    s += L(110, 12, 110, 46, { strokeWidth: 1.7 }) + L(110, 76, 110, 114, { strokeWidth: 1.7 }) + Pa('M110 46 Q132 50 134 72', { stroke: LG, strokeWidth: 1 });
+    s += R(28, 46, 42, 38, { strokeWidth: 1.4, ...HG }) + bookO(49, 52, 34);
+    s += lbl(52, 104, 'livro aberto', { size: 12, fill: C.ink });
+    s += phone(142, 36, 0.85);
+    const bx = 176, by = 50; s += Pa(`M${bx - 8} ${by + 6} Q${bx - 8} ${by - 9} ${bx} ${by - 10} Q${bx + 8} ${by - 9} ${bx + 8} ${by + 6} L${bx + 10} ${by + 8} L${bx - 10} ${by + 8} Z`, { strokeWidth: 1.3 }) + L(bx - 11, by + 11, bx + 11, by - 13, { ...RED, strokeWidth: 1.8 });
+    s += lbl(152, 104, 'celular, sem som', { size: 12, fill: GR });
+    return svg(s, 'Vista de cima: o livro aberto espera num cômodo, e o celular fica no outro, sem som', 200, 122);
+  },
+  // H3: stop with a curious question, and write when you'll be back
+  perguntaCuriosa: () => {
+    let s = bookC(14, 42, 52, 66) + R(48, 22, 9, 26, { ...RED, ...HR, strokeWidth: 1.2 });
+    s += dash(L(57, 26, 84, 30, { stroke: GR, strokeWidth: 1 }), '2 3');
+    s += R(84, 12, 108, 66, { strokeWidth: 1.4, ...WHITE }) + lbl(138, 33, 'e o que ele fez', { size: 13, fill: C.pen }) + lbl(138, 49, 'depois?', { size: 13, fill: C.pen });
+    s += lbl(138, 70, 'volto: amanhã, 7h', { size: 11.5, fill: C.ink });
+    s += lbl(100, 128, 'parar com vontade de saber', { size: 12, fill: GR });
+    return svg(s, 'Um marcador com uma pergunta curiosa e a hora da volta: parar com vontade de saber', 200, 136);
+  },
+  // H5: same theme, easiest to hardest; the same term keeps coming back until it is yours
+  pilhaTema: () => {
+    let s = lbl(100, 14, 'o mesmo tema', { size: 12.5, fill: C.pen }) + L(10, 126, 190, 126, { strokeWidth: 1.8 });
+    s += R(22, 82, 22, 44, { strokeWidth: 1.4, ...HG }) + R(76, 72, 30, 54, { strokeWidth: 1.5, ...HB }) + R(138, 62, 42, 64, { strokeWidth: 1.6, ...HR });
+    s += lbl(33, 142, 'fácil', { size: 12, fill: C.ink }) + lbl(91, 142, 'médio', { size: 12, fill: C.ink }) + lbl(159, 142, 'difícil', { size: 12, fill: C.ink });
+    s += dash(R(12, 30, 42, 18, { stroke: GR, strokeWidth: 1.1 }), '2 2') + lbl(33, 43, 'termo?', { size: 12, fill: GR });
+    s += R(70, 30, 42, 18, { strokeWidth: 1.2, ...WHITE }) + lbl(91, 43, 'termo', { size: 12, fill: C.ink });
+    s += R(134, 30, 50, 18, { strokeWidth: 1.4, ...WHITE, stroke: C.pen }) + lbl(152, 43, 'termo', { size: 12, fill: C.pen }) + check(176, 38, 0.5, { strokeWidth: 1.6 });
+    s += arr([[56, 39], [68, 39]], { strokeWidth: 1.2 }) + arr([[114, 39], [132, 39]], { strokeWidth: 1.2 });
+    s += dash(L(33, 50, 33, 78, { stroke: LG, strokeWidth: 1 }) + L(91, 50, 91, 68, { stroke: LG, strokeWidth: 1 }) + L(159, 50, 159, 58, { stroke: LG, strokeWidth: 1 }), '2 3');
+    return svg(s, 'Dois a quatro textos do mesmo tema, do mais fácil ao mais difícil: o mesmo termo volta em cada um até ficar seu', 200, 150);
+  },
+  // H7: first recall with the book closed, then open it and check
+  lembrarDepoisOlhar: () => {
+    let s = headP(26, 106, 0.6) + bookC(66, 78, 20, 28, { h: HG });
+    s += E(80, 30, 46, 28, { strokeWidth: 1.3, ...WHITE }) + Ci(64, 50, 6, { strokeWidth: 1.1 }) + Ci(59, 56, 3.5, { strokeWidth: 1 }) + qm(80, 34, 0.55);
+    s += arr([[98, 70], [106, 64], [114, 68]], { strokeWidth: 1.4 });
+    s += bookO(156, 44, 70) + check(140, 63, 0.5, { strokeWidth: 1.7 }) + check(176, 58, 0.5, { strokeWidth: 1.7 }) + E(174, 75, 24, 9, { ...RED, strokeWidth: 1.3 });
+    s += lbl(46, 126, '1. tentar lembrar', { size: 12.5, fill: C.pen }) + lbl(154, 126, '2. abrir e conferir', { size: 12.5, fill: C.ink });
+    return svg(s, 'Primeiro tentar lembrar de livro fechado; depois abrir e conferir o que veio e o que faltou', 200, 134);
+  },
+  // H8: one line that ties the idea to your own life
+  ondeUso: () => {
+    let s = card(72, 54, 56, 30, { t: 'a ideia', size: 13 });
+    s += R(12, 18, 40, 28, { strokeWidth: 1.4, ...HB }) + R(12, 12, 16, 7, { strokeWidth: 1.2 }) + lbl(32, 62, 'projeto', { size: 12, fill: C.ink });
+    s += speech(150, 14, 40, 24) + lbl(170, 62, 'conversa', { size: 12, fill: C.ink });
+    s += R(80, 104, 40, 26, { strokeWidth: 1.4, ...WHITE }) + Pg([[95, 110], [95, 124], [107, 117]], { ...RED, ...HR, strokeWidth: 1.2 }) + lbl(126, 122, 'vídeo', { size: 12, fill: C.ink, anchor: 'start' });
+    s += dash(L(72, 62, 54, 44, { stroke: C.pen, strokeWidth: 1.2 }) + L(128, 62, 148, 44, { stroke: C.pen, strokeWidth: 1.2 }) + L(100, 84, 100, 103, { stroke: C.pen, strokeWidth: 1.2 }), '3 3');
+    return svg(s, 'A ideia lida ligada a um projeto, uma conversa e um vídeo seus', 200, 138);
+  },
+  // H11: the hard chapter late in the day, ending 1 to 3 hours before bed
+  dificilNoite: () => {
+    const X = h => 14 + (h - 7) * 10.75;
+    let s = sun(14, 20, 7) + moon(188, 16, 8) + L(X(7), 70, X(23), 70, { strokeWidth: 1.6 });
+    [7, 12, 18, 23].forEach(h => s += L(X(h), 66, X(h), 74, { strokeWidth: 1.2 }) + lbl(X(h), 88, h + 'h', { size: 11, fill: GR }));
+    s += R(X(8.5), 54, 30, 14, { strokeWidth: 1.2, ...HG }) + lbl(X(8.5) + 15, 48, 'fácil', { size: 12, fill: C.ink });
+    s += R(X(17.4), 50, 38, 18, { ...RED, ...HR, strokeWidth: 1.4 }) + lbl(X(17.4) + 19, 44, 'difícil', { size: 12.5, fill: C.red });
+    s += Pl([[X(21), 60], [X(21), 56], [X(23), 56], [X(23), 60]], { ...PEN, strokeWidth: 1.2 }) + lbl(X(22), 48, '1 a 3 h', { size: 11.5, fill: C.pen });
+    s += bed(140, 136, 50, { zzz: false });
+    return svg(s, 'Um dia de leitura: o fácil de manhã, o difícil no fim da tarde, terminando de 1 a 3 horas antes de deitar', 200, 142);
+  },
+  // H12: five minutes before lights out: book closed, 3 to 5 ideas, no screen
+  tresIdeias: () => {
+    let s = bookC(8, 34, 30, 42) + arr([[42, 56], [54, 56]], { strokeWidth: 1.3 });
+    s += R(58, 18, 82, 70, { strokeWidth: 1.4, ...WHITE });
+    [1, 2, 3].forEach(i => { const y = 18 + i * 18; s += lbl(66, y + 3, String(i), { size: 12, fill: C.pen }) + L(74, y, 132 - i * 7, y, { ...PEN, strokeWidth: 1.6, roughness: 0.5 }); });
+    s += lbl(99, 104, '3 a 5 ideias', { size: 12.5, fill: C.pen });
+    s += moon(172, 28, 10) + phone(160, 50, 0.62) + cross(167, 63, 1.1);
+    s += lbl(170, 104, 'sem tela', { size: 12, fill: C.red });
+    return svg(s, 'Antes de apagar a luz: livro fechado, 3 a 5 ideias num cartão, e nada de tela depois', 200, 112);
+  },
+  // H13: one week of nights inside the same window, weekend included
+  mesmoHorario: () => {
+    let s = dash(R(24, 22, 154, 16, { stroke: C.pen, strokeWidth: 1 }) + R(24, 102, 154, 16, { stroke: C.pen, strokeWidth: 1 }), '3 3');
+    s += lbl(12, 34, '23h', { size: 11, fill: GR }) + lbl(12, 114, '7h', { size: 11, fill: GR });
+    const j = [2, -3, 4, 0, -2, 3, -1];
+    'STQQSSD'.split('').forEach((d, i) => { const x = 32 + i * 21; s += R(x, 30 + j[i], 14, 80 + (j[(i + 3) % 7] - j[i]) * 0.6, { strokeWidth: 1.2, ...HB }) + lbl(x + 7, 134, d, { size: 11.5, fill: i > 4 ? C.pen : GR }); });
+    s += Pl([[137, 140], [137, 144], [170, 144], [170, 140]], { ...PEN, strokeWidth: 1.1 }) + lbl(124, 158, 'fim de semana também', { size: 12, fill: C.pen });
+    return svg(s, 'Uma semana de sono: todas as noites dentro da mesma janela, de umas 23h às 7h, inclusive no fim de semana', 200, 164);
+  },
+  // H14: in the morning, recall yesterday before the phone and before the notes
+  manhaLembrar: () => {
+    let s = sun(18, 20, 7) + headP(28, 128, 0.62);
+    s += E(118, 46, 92, 54, { strokeWidth: 1.3, ...WHITE }) + Ci(80, 80, 7, { strokeWidth: 1.1 }) + Ci(72, 90, 4, { strokeWidth: 1 });
+    s += lbl(88, 36, 'ontem:', { size: 12, fill: GR, anchor: 'start' });
+    [[46, 146], [56, 136], [66, 150]].forEach(([y, x2]) => s += L(92, y, x2, y, { ...PEN, strokeWidth: 1.7, roughness: 0.5 }));
+    s += phone(158, 92, 0.6) + cross(165, 104, 1);
+    s += lbl(166, 140, 'celular: depois', { size: 11.5, fill: GR });
+    return svg(s, 'De manhã, antes do celular: o que eu lembro de ontem?', 200, 148);
+  },
+  // H15: the idea arrives off-hours; paper holds it, if the handwriting is legible
+  papelSegura: () => {
+    let s = Pg([[12, 54], [40, 48], [74, 56], [78, 84], [70, 108], [40, 112], [14, 104], [18, 80]], { strokeWidth: 1.3, ...WHITE });
+    [66, 78, 90, 100].forEach((y, i) => s += Cv([[22, y], [30, y - 5], [38, y + 3], [46, y - 4], [54, y + 2], [64 - i * 4, y - 3]], { stroke: GR, strokeWidth: 1.2 }));
+    s += qm(60, 36, 0.7) + lbl(45, 130, 'ilegível', { size: 12, fill: C.red });
+    s += R(114, 44, 72, 72, { strokeWidth: 1.4, ...WHITE });
+    [126, 140, 154, 168].forEach(x => s += Ci(x, 44, 6, { strokeWidth: 1 }));
+    [62, 74, 86, 98].forEach((y, i) => s += L(122, y, 176 - (i % 2) * 14, y, { ...PEN, strokeWidth: 1.6, roughness: 0.5 }));
+    s += check(180, 30, 0.7) + lbl(150, 132, 'legível', { size: 12, fill: C.pen });
+    s += bulb(96, 32, 0.7) + arr([[98, 50], [104, 62], [112, 66]], { strokeWidth: 1.3 });
+    return svg(s, 'A ideia chega fora de hora: anotada às pressas fica ilegível; num caderno à mão, com letra legível, ela fica', 200, 140);
+  },
+  // recap: a worked plan, new habits one at a time, the first one turning automatic around day 66
+  planoTresMeses: () => {
+    let s = lbl(210, 16, 'um exemplo: um hábito novo por vez', { size: 15, fill: C.pen });
+    const x0 = 132, cw = 23, rows = [['os 3 do capítulo 14', 1], ['+ H1 gatilho fixo', 5], ['+ H5 vários livros', 9]];
+    s += lbl(12, 40, 'semana', { size: 12, fill: GR, anchor: 'start' });
+    for (let w = 1; w <= 12; w++) s += lbl(x0 + (w - 1) * cw + cw / 2, 40, String(w), { size: 11.5, fill: GR });
+    const xa = x0 + 9 * cw;   // ~66 days falls in week 10: the line sits in the gap before it
+    rows.forEach(([t, st], r) => { const y = 50 + r * 30;
+      s += lbl(12, y + 16, t, { size: 13, fill: C.ink, anchor: 'start' });
+      for (let w = 1; w <= 12; w++) { const x = x0 + (w - 1) * cw + 1;
+        if (w < st) { s += dash(R(x, y, cw - 2, 22, { stroke: LG, strokeWidth: 1 }), '2 3'); continue; }
+        s += R(x, y, cw - 2, 22, { strokeWidth: 1.1, ...(r === 0 && x > xa ? HB : WHITE) });
+        s += w === st && r > 0 ? lbl(x + (cw - 2) / 2, y + 16, '+1', { size: 12, fill: C.red }) : check(x + 10, y + 11, 0.5, { strokeWidth: 1.6 }); } });
+    s += dash(L(xa, 44, xa, 142, { ...RED, strokeWidth: 1.4 }), '4 3') + lbl(xa, 158, '~66 dias: o 1º já é automático', { size: 12, fill: C.red });
+    s += Pl([[x0 + 1, 140], [x0 + 1, 144], [x0 + 4 * cw - 1, 144], [x0 + 4 * cw - 1, 140]], { ...PEN, strokeWidth: 1.1 }) + lbl(x0 + 2 * cw, 158, '4 semanas', { size: 12, fill: C.pen });
+    return svg(s, 'Um exemplo de plano: os 3 hábitos do capítulo 14 desde a semana 1, mais um na semana 5 e outro na semana 9; perto do dia 66 o primeiro já é automático', 420, 166);
+  },
+  // H4: three questions, each with a guess; the answer jumps out of the page when it passes
+  perguntasPalpite: () => {
+    let s = R(8, 12, 86, 80, { strokeWidth: 1.4, ...WHITE });
+    [1, 2, 3].forEach(i => { const y = 14 + i * 22; s += lbl(17, y, '?', { size: 15, fill: C.red }) + lbl(27, y, 'palpite:', { size: 11.5, fill: GR, anchor: 'start' }) + L(64, y + 1, 88, y + 1, { ...PEN, strokeWidth: 1.5, roughness: 0.5 }); });
+    s += R(112, 12, 80, 104, { strokeWidth: 1.4, ...WHITE });
+    [26, 38, 50, 62, 74, 86, 98].forEach((y, i) => s += i === 3 ? R(120, y - 4, 60, 8, { ...RED, ...HR, strokeWidth: 1 }) : L(120, y, 184 - (i % 3) * 8, y, { stroke: GR, strokeWidth: 1.6, roughness: 0.5 }));
+    s += check(180, 47, 0.55, { strokeWidth: 1.7 }) + dash(Cv([[90, 58], [104, 66], [118, 62]], { ...PEN, strokeWidth: 1.2 }), '3 3');
+    s += lbl(100, 136, 'a resposta salta da página', { size: 12, fill: C.pen });
+    return svg(s, 'Três perguntas com palpite antes de ler; quando a resposta passa pela página, ela salta aos olhos', 200, 144);
+  },
+  // H6: five ways to read the same book; pick one before opening
+  marchaEscolhida: () => {
+    let s = '';
+    const cx = i => 27 + i * 37;
+    s += Ci(cx(0) - 3, 36, 18, { strokeWidth: 1.5 }) + L(cx(0) + 4, 43, cx(0) + 11, 51, { strokeWidth: 2 });
+    s += bookO(cx(1), 32, 30, { lines: false }) + Pa(`M${cx(1) + 4} 33 Q${cx(1) + 10} 18 ${cx(1) + 16} 30`, { stroke: GR, strokeWidth: 1.1 }) + Pa(`M${cx(1) + 6} 33 Q${cx(1) + 14} 14 ${cx(1) + 20} 28`, { stroke: GR, strokeWidth: 1.1 });
+    s += bookO(cx(2), 32, 30);
+    s += bookO(cx(3), 32, 30) + L(cx(3) + 5, 54, cx(3) + 17, 38, { strokeWidth: 2.6 }) + L(cx(3) + 5, 54, cx(3) + 3, 58, { strokeWidth: 1.4 });
+    s += R(cx(4) - 13, 30, 26, 18, { strokeWidth: 1.4, ...WHITE }) + Pa(`M${cx(4) + 16} 28 Q${cx(4) + 22} 14 ${cx(4)} 16`, { ...PEN, strokeWidth: 1.3 }) + head(cx(4), 16, Math.PI, { ...PEN, strokeWidth: 1.3, len: 6 });
+    ['procurar', 'folhear', 'normal', 'estudar', 'decorar'].forEach((t, i) => s += lbl(cx(i), 78, t, { size: 11.5, fill: i === 3 ? C.pen : GR }));
+    s += E(cx(3), 42, 40, 46, { ...PEN, strokeWidth: 1.5 });
+    s += lbl(100, 104, 'escolha antes de abrir', { size: 12.5, fill: C.pen });
+    return svg(s, 'Cinco jeitos de ler o mesmo livro: procurar, folhear, normal, estudar, decorar; escolha um antes de abrir', 200, 112);
+  },
+  // H9: block, screen-free pause on your feet, block
+  blocoPausaBloco: () => {
+    let s = R(8, 70, 62, 22, { strokeWidth: 1.4, ...HB }) + R(130, 70, 62, 22, { strokeWidth: 1.4, ...HB });
+    s += lbl(39, 62, 'ler 25 min', { size: 12, fill: C.ink }) + lbl(161, 62, 'ler de novo', { size: 12, fill: C.ink });
+    s += fig(100, 98, 0.6, 'walk') + phone(90, 8, 0.5) + cross(95.5, 18, 0.9) + lbl(110, 22, 'sem tela', { size: 11.5, fill: C.red, anchor: 'start' });
+    s += lbl(100, 116, 'pausa: 5 a 10 min em pé', { size: 12, fill: C.pen });
+    return svg(s, 'Entre um bloco de leitura e outro, uma pausa de 5 a 10 minutos em pé, sem tela', 200, 124);
+  },
+  // H10: move after reading, not during
+  lerDepoisMover: () => {
+    let s = bookO(30, 20, 44) + lbl(30, 62, 'ler', { size: 12.5, fill: C.ink });
+    s += arr([[58, 36], [84, 36]], { strokeWidth: 1.5 }) + lbl(71, 28, 'depois', { size: 11.5, fill: C.pen });
+    s += fig(108, 62, 0.75, 'walk') + lbl(128, 40, '20 a 35 min', { size: 12, fill: C.pen, anchor: 'start' });
+    s += L(8, 76, 192, 76, { stroke: LG, strokeWidth: 0.9 });
+    s += fig(56, 128, 0.6, 'read') + [100, 108, 116].map(y => L(30, y, 42, y, { stroke: GR, strokeWidth: 1.1 })).join('') + cross(84, 100, 1.1);
+    s += lbl(140, 110, 'intenso durante:', { size: 12, fill: C.red }) + lbl(140, 124, 'não', { size: 12, fill: C.red });
+    return svg(s, 'Primeiro ler, depois 20 a 35 minutos de caminhada; exercício intenso durante a leitura, não', 200, 134);
+  },
+  // worked example: the same when-then plan in three different days
+  tresPlanos: () => {
+    let s = lbl(210, 166, 'o mesmo plano, três rotinas', { size: 15, fill: C.pen });
+    const cards = [['quando sentar no ônibus,', 'leio 10 páginas.', 'se estiver em pé,', 'leio 1 página.'],
+      ['quando terminar o café,', 'leio 15 min na mesa.', 'se pegar o celular,', 'ele vai para a gaveta.'],
+      ['quando fechar a barbearia,', 'leio 20 min no sofá.', 'se estiver cansado,', 'leio 1 página.']];
+    cards.forEach((c, i) => { const x = 12 + i * 136, m = x + 63;
+      s += R(x, 58, 126, 90, { strokeWidth: 1.4, ...WHITE }) + L(x, 104, x + 126, 104, { stroke: LG, strokeWidth: 0.9 });
+      s += lbl(x + 7, 78, c[0], { size: 12, fill: C.ink, anchor: 'start' }) + lbl(x + 7, 95, c[1], { size: 12, fill: C.ink, anchor: 'start' });
+      s += lbl(x + 7, 122, c[2], { size: 12, fill: C.red, anchor: 'start' }) + lbl(x + 7, 138, c[3], { size: 12, fill: C.red, anchor: 'start' });
+      if (i === 0) s += R(m - 22, 28, 44, 20, { strokeWidth: 1.4, ...HB }) + [m - 16, m - 4, m + 8].map(wx => R(wx, 32, 9, 7, { strokeWidth: 1, ...WHITE })).join('') + Ci(m - 12, 50, 7, { strokeWidth: 1.3, ...WHITE }) + Ci(m + 12, 50, 7, { strokeWidth: 1.3, ...WHITE });
+      if (i === 1) s += cup(m, 50, 1.05);
+      if (i === 2) s += Ci(m - 9, 46, 10, { strokeWidth: 1.4 }) + Ci(m + 9, 46, 10, { strokeWidth: 1.4 }) + L(m - 5, 41, m + 10, 24, { strokeWidth: 1.6 }) + L(m + 5, 41, m - 10, 24, { strokeWidth: 1.6 });
+    });
+    return svg(s, 'O mesmo plano quando-então em três rotinas: no ônibus, depois do café e ao fechar a barbearia, cada um com o seu plano para o obstáculo', 420, 174);
+  },
+  // recall feels harder while you do it, and keeps more by the next day
+  sensacaoVsDia: () => {
+    const face = (x, y, happy) => Ci(x, y, 28, { strokeWidth: 1.5, ...WHITE }) + Ci(x - 5, y - 3, 2.6, SOLID(C.ink)) + Ci(x + 5, y - 3, 2.6, SOLID(C.ink))
+      + (happy ? Pa(`M${x - 6} ${y + 4} Q${x} ${y + 10} ${x + 6} ${y + 4}`, { strokeWidth: 1.4 })
+               : Pa(`M${x - 6} ${y + 7} Q${x - 3} ${y + 4} ${x} ${y + 7} Q${x + 3} ${y + 10} ${x + 6} ${y + 7}`, { strokeWidth: 1.4 }) + Pa(`M${x + 15} ${y - 10} Q${x + 12} ${y - 4} ${x + 15} ${y - 2} Q${x + 18} ${y - 4} ${x + 15} ${y - 10} Z`, { ...PEN, ...HB, strokeWidth: 1 }));
+    let s = lbl(100, 14, 'reler', { size: 12.5, fill: C.ink }) + lbl(162, 14, 'lembrar', { size: 12.5, fill: C.pen });
+    s += lbl(6, 46, 'durante', { size: 12, fill: GR, anchor: 'start' }) + lbl(6, 104, 'amanhã', { size: 12, fill: GR, anchor: 'start' });
+    s += face(100, 40, true) + face(162, 40, false);
+    s += jar(88, 74, 24, 42, 0.25) + jar(150, 74, 24, 42, 0.72);
+    return svg(s, 'Durante a leitura, reler parece fácil e lembrar parece difícil; no dia seguinte, lembrar guardou bem mais', 200, 122);
+  },
 };
 module.exports = D;
