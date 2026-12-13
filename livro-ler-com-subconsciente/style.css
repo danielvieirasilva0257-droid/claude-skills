@@ -355,3 +355,7 @@ svg.cg-ov { position: absolute; left: 0; top: 0; overflow: visible; pointer-even
 table.full.mn { width: calc(100% + 7mm); margin-right: -7mm; }
 table.full.mn { break-inside: auto; }
 table.mn tr { break-inside: avoid; }
+table.full.brk { break-inside: auto; }
+table.brk tr { break-inside: avoid; }
+.dd.dd-w.dd-k { width: 30mm; top: -17mm; }
+.track tr.ex-row td { font-family: var(--hand); color: var(--pen); font-size: 14pt; }

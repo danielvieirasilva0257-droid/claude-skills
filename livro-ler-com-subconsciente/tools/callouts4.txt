@@ -201,3 +201,15 @@
 51-cap13.html:depois de ler: de 5 a 10 minutos|blocoPausaBloco|r|de 5 a 10 minutos
 51-cap13.html:algumas horas depois de ler|lerDepoisMover|r|depois de ler
 51-cap13.html:o ganho aparece na lembrança do dia seguinte|sensacaoVsDia|r|na lembrança
+# chapter 14
+52-cap14.html:Para contar as voltas sem interromper o pensamento, usava pedras de sílex|pedrasSilex|r|pedras de sílex
+52-cap14.html:A hora muda; a ordem fica|ordemNaoRelogio|r|a ordem fica
+52-cap14.html:que são as de melhor custo-benefício|custoBeneficio|r|custo-benefício
+52-cap14.html:Para quem dorme às 23h. Energéticos|cafeMeiaVida|r|dorme às 23h
+52-cap14.html:Até 45 minutos de leitura|sessao20h|r|Até 45 minutos
+52-cap14.html:o ganho aparece como menos releituras|ganhoOndeAparece|m|menos releituras
+52-cap14.html:Cada semana acrescenta uma camada|quatroCamadas|r|uma camada
+52-cap14.html:Ler mais rápido e lembrar menos faz ele cair|rapidoCai|r|faz ele cair
+52-cap14.html:Se lembrar de três, ótimo|oitoIdeias|r|Se lembrar de três
+52-cap14.html:Evite perguntas de sim ou não|perguntaBoa|r|sim ou não
+52-cap14.html:o intervalo ideal entre duas sessões|calendarioRevisoes|r|o intervalo ideal

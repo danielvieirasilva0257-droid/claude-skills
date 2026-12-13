@@ -2073,5 +2073,219 @@ const D = {
     s += jar(88, 74, 24, 42, 0.25) + jar(150, 74, 24, 42, 0.72);
     return svg(s, 'Durante a leitura, reler parece fácil e lembrar parece difícil; no dia seguinte, lembrar guardou bem mais', 200, 122);
   },
+  // ---- chapter 14: one day, four weeks ----
+  // Darwin's Sandwalk from above: a pile of flints at the curve, one knocked over per lap
+  pedrasSilex: () => {
+    let s = E(100, 66, 180, 100, { strokeWidth: 1.5, ...HG }) + E(100, 66, 124, 52, { strokeWidth: 1.4, ...WHITE });
+    s += lbl(94, 62, '~400 m', { size: 12, fill: GR }) + lbl(94, 80, 'volta 2 de 5', { size: 12.5, fill: C.pen });
+    [[171, 52], [180, 50], [175, 43]].forEach(([x, y]) => s += E(x, y, 10, 7, { strokeWidth: 1.2, ...SOLID('#8F8A84') }));
+    [[168, 86], [180, 90]].forEach(([x, y]) => s += E(x, y, 11, 6, { strokeWidth: 1.2, ...SOLID('#8F8A84') }));
+    s += arr([[188, 58], [194, 72], [186, 84]], { ...RED, strokeWidth: 1.3 });
+    s += fig(64, 28, 0.34, 'walk');
+    s += lbl(100, 136, 'uma pedra derrubada por volta', { size: 12, fill: C.pen });
+    return svg(s, 'O caminho de areia de Darwin visto de cima: um monte de pedras na curva, e uma derrubada a cada volta, para contar sem parar de pensar', 200, 142);
+  },
+  // the same order every day, for decades
+  rotinaDarwin: () => {
+    const cols = [['trabalho', HB], ['caminhada', HG], ['cartas', HR], ['descanso', WHITE]];
+    let s = '';
+    cols.forEach(([t], i) => s += lbl(48 + i * 42, 22, t, { size: 11.5, fill: C.ink }));
+    ['dia 1', 'dia 2', 'dia 3'].forEach((d, r) => { const y = 32 + r * 28;
+      s += lbl(4, y + 14, d, { size: 11, fill: GR, anchor: 'start' });
+      cols.forEach(([, h], i) => s += R(29 + i * 42, y, 38, 18, { strokeWidth: 1.2, ...h })); });
+    s += lbl(112, 130, 'a mesma ordem, por décadas', { size: 12, fill: C.pen });
+    return svg(s, 'Três dias de Darwin, todos na mesma ordem: trabalho, caminhada, cartas, descanso', 200, 136);
+  },
+  // the time moves, the order stays: a client squeezed in shifts the evening, not the sequence
+  ordemNaoRelogio: () => {
+    const step = (x, y, k) => { let t = Ci(x, y, 24, { strokeWidth: 1.4, ...WHITE });
+      if (k === 0) t += qm(x, y + 1, 0.5);
+      if (k === 1) t += R(x - 6, y - 7, 12, 14, { strokeWidth: 1.1, ...HB });
+      if (k === 2) t += E(x, y - 1, 15, 10, { strokeWidth: 1.1 }) + Ci(x - 5, y + 7, 3, { strokeWidth: 0.9 });
+      if (k === 3) t += moon(x, y, 6);
+      return t; };
+    let s = lbl(4, 38, 'seg', { size: 11.5, fill: GR, anchor: 'start' }) + lbl(4, 88, 'ter', { size: 11.5, fill: GR, anchor: 'start' });
+    const a = [44, 84, 124, 164], b = [82, 114, 146, 180];
+    a.forEach((x, k) => s += step(x, 34, k)); b.forEach((x, k) => s += step(x, 84, k));
+    s += R(26, 74, 36, 20, { ...RED, ...HR, strokeWidth: 1.2 }) + lbl(44, 106, 'encaixe', { size: 11, fill: C.red });
+    a.forEach((x, k) => s += dash(L(x, 47, b[k], 71, { stroke: LG, strokeWidth: 1 }), '2 3'));
+    s += lbl(100, 128, 'a hora muda; a ordem fica', { size: 12.5, fill: C.pen });
+    return svg(s, 'Segunda e terça: perguntar, ler, lembrar, dormir; na terça um encaixe empurra tudo, mas a ordem é a mesma', 200, 134);
+  },
+  // the three first steps sit where cost is low and evidence is strong
+  custoBeneficio: () => {
+    let s = Pl([[30, 12], [30, 112], [192, 112]], { strokeWidth: 1.5 }) + head(30, 12, -Math.PI / 2, { strokeWidth: 1.4 }) + head(192, 112, 0, { strokeWidth: 1.4 });
+    s += lbl(36, 16, 'evidência', { size: 11.5, fill: GR, anchor: 'start' }) + lbl(190, 128, 'custo (minutos)', { size: 11.5, fill: GR, anchor: 'end' });
+    [[96, 88], [120, 66], [152, 44], [170, 96], [136, 100], [86, 104], [112, 92]].forEach(([x, y]) => s += Ci(x, y, 7, SOLID('#B5B0AA')));
+    [[50, 38, '1'], [66, 48, '2'], [46, 58, '3']].forEach(([x, y, t]) => s += Ci(x, y, 15, { ...PEN, strokeWidth: 1.4, ...WHITE }) + lbl(x, y + 4.5, t, { size: 11, fill: C.pen }));
+    s += dash(E(54, 48, 46, 42, { ...PEN, strokeWidth: 1.1 }), '3 3') + lbl(84, 30, 'comece aqui', { size: 12, fill: C.pen, anchor: 'start' });
+    return svg(s, 'Custo e evidência: as três primeiras coisas ficam onde custa pouco e a evidência é forte', 200, 134);
+  },
+  // 7h30: recall first, then check the notes and restudy only the gaps
+  lacunas: () => {
+    let s = R(8, 12, 70, 84, { strokeWidth: 1.4, ...WHITE });
+    [26, 38, 50, 62, 74, 86].forEach((y, i) => s += i === 2 || i === 4 ? dash(L(16, y, 62, y, { ...RED, strokeWidth: 1.4 }), '3 3') : L(16, y, 70 - (i % 2) * 10, y, { ...PEN, strokeWidth: 1.6, roughness: 0.5 }));
+    s += arr([[84, 54], [104, 54]], { strokeWidth: 1.4 });
+    s += R(112, 12, 80, 84, { strokeWidth: 1.4, ...WHITE });
+    [26, 38, 50, 62, 74, 86].forEach((y, i) => s += i === 2 || i === 4 ? R(118, y - 4, 66, 8, { ...RED, ...HR, strokeWidth: 1 }) : L(120, y, 184 - (i % 2) * 10, y, { stroke: GR, strokeWidth: 1.5, roughness: 0.5 }));
+    s += lbl(43, 112, 'de memória', { size: 12, fill: C.pen }) + lbl(152, 112, 'reestude só isto', { size: 12, fill: C.red });
+    return svg(s, 'Primeiro lembrar de memória, com duas lacunas; depois abrir as anotações e reestudar só as lacunas', 200, 120);
+  },
+  // the last coffee: at 2 pm it has mostly gone by 11 pm; at 6 pm it is still there
+  cafeMeiaVida: () => {
+    const X = t => 20 + (t - 8) * 10.6, Y = v => 100 - 68 * v;
+    const curve = t0 => { const pts = [[X(t0), Y(0)], [X(t0 + 0.8), Y(1)]]; for (let t = t0 + 2; t <= 24.01; t += 1.5) pts.push([X(t), Y(Math.exp(-0.1386 * (t - t0 - 0.8)))]); return pts; };
+    let s = Pl([[20, 100], [192, 100]], { strokeWidth: 1.4 }) + lbl(22, 18, 'cafeína', { size: 11.5, fill: GR, anchor: 'start' });
+    s += Cv(curve(14), { ...PEN, strokeWidth: 1.9 }) + Cv(curve(18), { ...RED, strokeWidth: 1.9 });
+    s += dash(L(X(23), 14, X(23), 100, { stroke: C.ink, strokeWidth: 1.1 }), '3 3') + moon(X(23) + 10, 18, 6);
+    [[8, '8h'], [14, '14h'], [18, '18h'], [23, '23h']].forEach(([t, l]) => s += lbl(X(t), 114, l, { size: 11, fill: GR }));
+    s += lbl(X(14) - 3, 52, 'café às 14h', { size: 11.5, fill: C.pen, anchor: 'end' }) + lbl(X(18.8) + 6, 30, 'às 18h', { size: 11.5, fill: C.red, anchor: 'start' });
+    return svg(s, 'Cafeína no sangue: o café das 14h já caiu bastante às 23h; o das 18h ainda está alto na hora de deitar', 200, 120);
+  },
+  // 20h: one study session drawn to scale
+  sessao20h: () => {
+    const X = m => 8 + m * 184 / 70;
+    let s = R(X(0), 34, X(5) - X(0), 20, { ...RED, ...HR, strokeWidth: 1.2 }) + R(X(5), 34, X(50) - X(5), 20, { strokeWidth: 1.4, ...HB });
+    s += R(X(50), 34, X(60) - X(50), 20, { strokeWidth: 1.2, ...WHITE }) + R(X(60), 34, X(70) - X(60), 20, { strokeWidth: 1.2, ...HG });
+    [18, 32, 47].forEach(m => s += L(X(m), 28, X(m), 60, { ...RED, strokeWidth: 1.8 }));
+    s += lbl(X(2.5), 24, '5', { size: 11.5, fill: C.ink }) + lbl(X(27.5) - 14, 22, '45 min de leitura', { size: 12, fill: C.ink });
+    s += lbl(X(55), 24, '10', { size: 11.5, fill: C.ink }) + lbl(X(65), 24, '10', { size: 11.5, fill: C.ink });
+    s += lbl(4, 74, 'perguntas', { size: 11, fill: C.red, anchor: 'start' }) + lbl(X(32), 74, 'paradas de 1 min', { size: 11, fill: C.red });
+    s += lbl(X(55), 74, 'despejo', { size: 11, fill: C.ink }) + lbl(X(65), 88, 'pausa', { size: 11, fill: GR });
+    return svg(s, 'A sessão das 20h em escala: 5 minutos de perguntas, 45 de leitura com paradas de 1 minuto, 10 de despejo e 10 de pausa', 200, 94);
+  },
+  // where the gain shows: in your language, fewer rereads and more memory; in English, speed too
+  ganhoOndeAparece: () => {
+    let s = lbl(74, 14, 'port.', { size: 12, fill: C.ink }) + lbl(110, 14, 'inglês', { size: 12, fill: C.ink });
+    const up = (x, y) => arr([[x, y + 9], [x, y - 9]], { strokeWidth: 1.8 }), down = (x, y) => arr([[x, y - 9], [x, y + 9]], { ...RED, strokeWidth: 1.8 });
+    [['velocidade', 38], ['releituras', 64], ['lembrança', 90]].forEach(([t, y]) => s += lbl(4, y + 4, t, { size: 12, fill: GR, anchor: 'start' }));
+    s += lbl(74, 44, '≈', { size: 20, fill: GR }) + up(110, 38) + down(74, 64) + down(110, 64) + up(74, 90) + up(110, 90);
+    return svg(s, 'Onde o ganho aparece: no português a velocidade quase não muda, as releituras caem e a lembrança sobe; no inglês a velocidade também sobe', 130, 104);
+  },
+  // four weeks as layers: each one sits on top of the ones before
+  quatroCamadas: () => {
+    const L4 = [['1 a base', HB], ['2 durante', HG], ['3 depois e noite', HR], ['4 a medida', WHITE]];
+    let s = '';
+    L4.forEach(([t, h], i) => { const y = 112 - i * 24, x = 14 + i * 7, w = 100 - i * 14;
+      s += R(x, y - 22, w, 22, { strokeWidth: 1.4, ...h }) + lbl(124, y - 6, t, { size: 12, fill: C.ink, anchor: 'start' }); });
+    s += arr([[8, 108], [8, 30]], { strokeWidth: 1.3 });
+    s += lbl(100, 132, 'uma camada por semana', { size: 12, fill: C.pen });
+    return svg(s, 'Quatro semanas como camadas: a base, durante a leitura, depois e à noite, e a medida, cada uma em cima das anteriores', 200, 138);
+  },
+  // worked example of the baseline: words / minutes, then next-day recall, then the effective rate
+  linhaBaseExemplo: () => {
+    let s = bookC(18, 26, 36, 50) + lbl(36, 96, '2.000 palavras', { size: 12, fill: C.ink });
+    s += clock(108, 50, 40, -90, 120) + lbl(108, 96, '8 min', { size: 12, fill: C.ink });
+    s += lbl(72, 118, '2.000 ÷ 8 = 250 ppm', { size: 13, fill: C.pen });
+    s += arr([[142, 56], [160, 56]], { strokeWidth: 1.5 });
+    s += moon(176, 22, 8) + lbl(190, 26, 'no dia seguinte, sem olhar:', { size: 11.5, fill: GR, anchor: 'start' });
+    [40, 52, 64, 76, 88].forEach((y, i) => s += lbl(176, y + 4, String(i + 1), { size: 11, fill: GR }) + L(186, y, 262 - (i % 2) * 14, y, { stroke: GR, strokeWidth: 1.5, roughness: 0.5 }) + (i === 3 ? cross(276, y, 0.45, { strokeWidth: 1.8 }) : check(275, y, 0.5, { strokeWidth: 1.7 })));
+    s += lbl(228, 118, '4 de 5 = 80%', { size: 13, fill: C.pen });
+    s += arr([[292, 56], [310, 56]], { strokeWidth: 1.5 });
+    s += E(364, 58, 96, 62, { ...PEN, strokeWidth: 1.6 }) + lbl(364, 54, '250 × 80%', { size: 14, fill: C.ink }) + lbl(364, 76, '= 200', { size: 18, fill: C.pen });
+    s += lbl(364, 118, 'taxa efetiva', { size: 13, fill: C.pen });
+    return svg(s, 'Exemplo da linha de base: 2.000 palavras em 8 minutos dão 250 ppm; no dia seguinte, 4 de 5 perguntas certas dão 80%; 250 vezes 80% dá uma taxa efetiva de 200', 420, 126);
+  },
+  // faster and forgetting: the effective rate drops
+  rapidoCai: () => {
+    let s = L(14, 118, 190, 118, { strokeWidth: 1.4 });
+    s += R(40, 58, 34, 60, { strokeWidth: 1.4, ...WHITE }) + R(40, 70, 34, 48, { strokeWidth: 1, ...HB }) + lbl(57, 52, '250 ppm', { size: 11.5, fill: GR }) + lbl(80, 80, '200', { size: 14, fill: C.pen, anchor: 'start' });
+    s += R(120, 22, 34, 96, { strokeWidth: 1.4, ...WHITE }) + R(120, 80, 34, 38, { strokeWidth: 1, ...HR }) + lbl(137, 16, '400 ppm', { size: 11.5, fill: GR }) + lbl(160, 96, '160', { size: 14, fill: C.red, anchor: 'start' });
+    s += arr([[104, 74], [116, 88]], { ...RED, strokeWidth: 1.4 });
+    s += lbl(57, 134, 'lembra 80%', { size: 11.5, fill: C.pen }) + lbl(137, 134, 'lembra 40%', { size: 11.5, fill: C.red });
+    return svg(s, 'Ler a 250 ppm e lembrar 80% dá 200; ler a 400 ppm e lembrar 40% dá 160: mais rápido e lembrando menos, a taxa cai', 200, 140);
+  },
+  // the closing test: 3 of 8 today is a start, and it goes up
+  oitoIdeias: () => {
+    let s = lbl(8, 18, 'hoje: 3 de 8', { size: 12, fill: GR, anchor: 'start' }) + lbl(8, 62, 'depois: sobe', { size: 12, fill: C.pen, anchor: 'start' });
+    for (let i = 0; i < 8; i++) { const x = 8 + i * 22;
+      s += R(x, 24, 18, 18, { strokeWidth: 1.2 }) + (i < 3 ? check(x + 8, 33, 0.55, { strokeWidth: 1.7 }) : '');
+      s += R(x, 68, 18, 18, { strokeWidth: 1.2 }) + (i < 6 ? check(x + 8, 77, 0.55, { strokeWidth: 1.7 }) : ''); }
+    return svg(s, 'As oito ideias: hoje você lembra de 3, e o número sobe', 200, 94);
+  },
+  // a used book versus a clean one on the shelf
+  livroUsado: () => {
+    let s = L(6, 100, 76, 100, { strokeWidth: 1.8 }) + bookC(18, 44, 26, 56) + bookC(46, 52, 16, 48, { h: HG }) + cross(62, 30, 1);
+    s += lbl(40, 120, 'limpo na estante', { size: 11.5, fill: C.red });
+    s += bookO(140, 40, 100) + Pg([[190, 42], [176, 42], [190, 56]], { strokeWidth: 1.2, ...HG }) + R(150, 26, 9, 14, { ...RED, ...HR, strokeWidth: 1 });
+    s += L(98, 58, 128, 58, { ...RED, strokeWidth: 1.4 }) + Cv([[96, 70], [104, 66], [110, 72], [118, 66], [124, 72]], { ...PEN, strokeWidth: 1.3 }) + Cv([[156, 74], [166, 68], [172, 76], [182, 70]], { ...PEN, strokeWidth: 1.3 });
+    s += lbl(140, 120, 'rabiscado e dobrado', { size: 11.5, fill: C.pen });
+    return svg(s, 'Um livro limpo na estante, riscado, e um livro aberto com pontas dobradas, marcador e rabiscos na margem', 200, 128);
+  },
+  // printable pages, small: the effective rate over the month
+  taxaSobe: () => {
+    let s = Pl([[16, 10], [16, 86], [124, 86]], { strokeWidth: 1.4 });
+    s += Cv([[24, 70], [52, 62], [82, 50], [114, 34]], { ...PEN, strokeWidth: 2 }) + dots([[24, 70], [114, 34]], 6, C.pen);
+    s += lbl(24, 104, 'sem. 1', { size: 13, fill: GR }) + lbl(112, 104, 'sem. 4', { size: 13, fill: GR }) + lbl(64, 24, 'taxa efetiva', { size: 13, fill: C.pen });
+    return svg(s, 'A taxa efetiva medida na semana 1 e na semana 4', 130, 112);
+  },
+  soInstalados: () => {
+    let s = '';
+    [0, 1, 2, 3, 4].forEach(i => { const y = 12 + i * 15, on = i < 3;
+      s += on ? R(8, y - 6, 11, 11, { strokeWidth: 1.2 }) + check(13, y - 1, 0.45, { strokeWidth: 1.7 }) + L(26, y, 118 - (i % 2) * 18, y, { stroke: C.ink, strokeWidth: 1.6, roughness: 0.5 })
+              : dash(R(8, y - 6, 11, 11, { stroke: LG, strokeWidth: 1 }), '2 2') + L(26, y, 110 - (i % 2) * 18, y, { stroke: LG, strokeWidth: 1.4, roughness: 0.5 }); });
+    s += lbl(164, 34, 'só o que', { size: 13, fill: C.pen }) + lbl(164, 50, 'já instalou', { size: 13, fill: C.pen }) + lbl(164, 76, 'o resto: depois', { size: 11.5, fill: GR });
+    return svg(s, 'Marque só os hábitos já instalados; os outros ficam para depois', 200, 84);
+  },
+  fichaPorCapitulo: () => {
+    let s = '';
+    [['cap. 2', 30, 6], ['cap. 5', 56, 24], ['cap. 9', 82, 42]].forEach(([t, x, y], i) => s += R(x, y, 88, 56, { strokeWidth: 1.4, ...WHITE }) + lbl(x + 24, y + 14, t, { size: 13, fill: C.pen })
+      + (i === 2 ? [28, 38, 48].map(v => L(x + 8, y + v, x + 80 - (v % 20), y + v, { stroke: GR, strokeWidth: 1.3 })).join('') : ''));
+    return svg(s, 'Uma ficha por capítulo importante', 200, 104);
+  },
+  // a yes/no question you can pass by recognition, and one that makes you search
+  perguntaBoa: () => {
+    let s = R(8, 6, 160, 30, { strokeWidth: 1.4, ...WHITE }) + lbl(16, 26, 'Darwin caminhava? (sim ou não)', { size: 12, fill: GR, anchor: 'start' }) + cross(184, 21, 0.9);
+    s += R(8, 44, 160, 46, { strokeWidth: 1.5, ...WHITE, stroke: C.pen }) + lbl(16, 63, 'Por que Darwin contava', { size: 12.5, fill: C.ink, anchor: 'start' }) + lbl(16, 80, 'as voltas com pedras?', { size: 12.5, fill: C.ink, anchor: 'start' }) + check(184, 67, 0.9);
+    s += lbl(88, 108, 'a boa obriga a buscar', { size: 12, fill: C.pen });
+    return svg(s, 'Uma pergunta de sim ou não, que dá para acertar só reconhecendo, e uma de por quê, que obriga a buscar a resposta', 200, 114);
+  },
+  // review gaps that grow: for a month and for a year
+  calendarioRevisoes: () => {
+    const X = d => 44 + Math.sqrt(d) * 26;
+    let s = L(X(0), 92, X(32), 92, { strokeWidth: 1.4 });
+    [[0, 'dia 0'], [1, '1'], [5, '5'], [28, '28']].forEach(([d, t]) => s += L(X(d), 88, X(d), 96, { strokeWidth: 1.1 }) + lbl(X(d), 108, t, { size: 11, fill: GR }));
+    const row = (y, days, c) => { let t = ''; days.forEach((d, i) => { t += Ci(X(d), y, 8, { stroke: c, strokeWidth: 1.5, ...WHITE }); if (i) t += Pa(`M${X(days[i - 1]) + 3} ${y - 5} Q${(X(days[i - 1]) + X(d)) / 2} ${y - 10 - i * 5} ${X(d) - 3} ${y - 5}`, { stroke: c, strokeWidth: 1.3 }); }); return t; };
+    s += lbl(4, 40, '1 mês', { size: 11.5, fill: C.ink, anchor: 'start' }) + row(36, [0, 1, 5], C.pen);
+    s += lbl(4, 74, '1 ano', { size: 11.5, fill: C.ink, anchor: 'start' }) + row(70, [0, 1, 5, 28], C.red);
+    s += lbl(110, 132, 'os intervalos crescem', { size: 12, fill: C.pen });
+    return svg(s, 'Revisões com intervalos que crescem: para um mês, no mesmo dia, no dia seguinte e uns 5 dias depois; para um ano, mais uma de 3 a 5 semanas depois', 200, 138);
+  },
+  // the three printable sheets working together: questions at night, answers in the morning, the score in the log
+  tresFolhas: () => {
+    const sheet = x => R(x, 40, 96, 62, { strokeWidth: 1.4, ...WHITE }) + L(x, 48, x + 96, 48, { ...RED, strokeWidth: 1 });
+    let s = moon(70, 20, 10) + sheet(22);
+    ['1. o que é…?', '2. por quê…?', '3. e se…?'].forEach((t, i) => s += lbl(30, 64 + i * 14, t, { size: 11.5, fill: C.ink, anchor: 'start' }));
+    s += lbl(70, 124, 'à noite: 3 perguntas', { size: 12.5, fill: C.pen }) + lbl(70, 140, 'na ficha do capítulo', { size: 11.5, fill: GR });
+    s += arr([[128, 72], [154, 72]], { strokeWidth: 1.4 });
+    s += sun(210, 20, 8) + sheet(162);
+    [0, 1, 2].forEach(i => { const y = 60 + i * 14;
+      s += lbl(170, y + 4, (i + 1) + '.', { size: 11.5, fill: C.ink, anchor: 'start' }) + Cv([[182, y], [196, y - 3], [210, y + 1], [226, y - 2], [234, y]], { ...PEN, strokeWidth: 1.2 });
+      s += i < 2 ? check(246, y - 1, 0.5, { strokeWidth: 1.6 }) : cross(246, y - 1, 0.42, { strokeWidth: 1.6 }); });
+    s += lbl(210, 124, 'de manhã, sem olhar', { size: 12.5, fill: C.pen }) + lbl(210, 140, '2 de 3 certas', { size: 11.5, fill: GR });
+    s += arr([[268, 72], [294, 72]], { strokeWidth: 1.4 });
+    s += R(302, 36, 110, 70, { strokeWidth: 1.4, ...WHITE }) + L(302, 52, 412, 52, { strokeWidth: 1 });
+    s += lbl(318, 48, 'data', { size: 10.5, fill: GR }) + lbl(386, 48, 'acerto', { size: 10.5, fill: GR });
+    [76, 92].forEach(y => s += L(306, y, 408, y, { stroke: LG, strokeWidth: 0.9 }));
+    s += lbl(318, 66, '3/11', { size: 12, fill: C.pen }) + lbl(386, 66, '67%', { size: 12.5, fill: C.pen }) + E(386, 62, 34, 18, { ...RED, strokeWidth: 1.2 });
+    s += lbl(357, 124, 'o acerto vai', { size: 12.5, fill: C.pen }) + lbl(357, 140, 'para o registro', { size: 11.5, fill: GR });
+    return svg(s, 'As folhas trabalhando juntas: à noite, três perguntas na ficha do capítulo; de manhã, as respostas sem olhar, duas de três certas; o acerto de 67% vai para o registro', 420, 146);
+  },
+  // how to mark up a page: underline the idea, a question mark, disagree in writing, fold the corner, sum up in one line
+  margemExemplo: () => {
+    let s = Pg([[100, 8], [272, 8], [290, 26], [290, 144], [100, 144]], { strokeWidth: 1.5, ...WHITE }) + Pg([[272, 8], [272, 26], [290, 26]], { strokeWidth: 1.2, ...HG });
+    for (let y = 24; y <= 112; y += 11) s += L(110, y, y === 24 ? 222 : 236, y, { stroke: LG, strokeWidth: 1.1, roughness: 0.4 });
+    s += L(110, 39, 200, 39, { ...PEN, strokeWidth: 1.8 }) + L(110, 50, 172, 50, { ...PEN, strokeWidth: 1.8 });
+    s += qm(260, 74, 0.8) + Ci(260, 76, 1.8, SOLID(C.red));
+    s += lbl(262, 100, 'não!', { size: 13, fill: C.red }) + Pa('M244 104 Q252 110 280 106', { ...RED, strokeWidth: 1.1 });
+    s += Cv([[112, 132], [132, 128], [152, 133], [176, 128], [200, 132], [224, 129]], { ...PEN, strokeWidth: 1.3 });
+    s += lbl(8, 34, 'sublinhe só', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(8, 48, 'a ideia', { size: 12, fill: C.pen, anchor: 'start' }) + arr([[62, 44], [104, 44]], { strokeWidth: 1.2 });
+    s += lbl(8, 124, 'resuma numa', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(8, 138, 'linha no pé', { size: 12, fill: C.pen, anchor: 'start' }) + arr([[72, 130], [104, 130]], { strokeWidth: 1.2 });
+    s += lbl(300, 22, 'dobre a ponta', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(300, 36, 'para voltar', { size: 12, fill: C.pen, anchor: 'start' });
+    s += arr([[298, 62], [274, 66]], { strokeWidth: 1.1 }) + arr([[298, 108], [284, 102]], { strokeWidth: 1.1 });
+    s += lbl(300, 70, '? onde ficou', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(300, 84, 'dúvida', { size: 12, fill: C.pen, anchor: 'start' });
+    s += lbl(300, 106, 'discorde', { size: 12, fill: C.pen, anchor: 'start' }) + lbl(300, 120, 'por escrito', { size: 12, fill: C.pen, anchor: 'start' });
+    return svg(s, 'Como rabiscar uma página: sublinhe só a ideia, ponto de interrogação onde ficou dúvida, "não!" na margem onde discorda, ponta dobrada para voltar e um resumo de uma linha no pé', 420, 150);
+  },
 };
 module.exports = D;
